@@ -338,6 +338,21 @@ function copyToPublic() {
             outputFolder: './dist/public/images/menu'
         },
         {
+            path: './static/public/images/rpg',
+            regex: /^.*\..*$/i,
+            outputFolder: './dist/public/images/rpg'
+        },
+        {
+            path: './static/public/images/rpg/portraits',
+            regex: /^.*\..*$/i,
+            outputFolder: './dist/public/images/rpg/portraits'
+        },
+        {
+            path: './static/public/images/rpg/areas',
+            regex: /^.*\..*$/i,
+            outputFolder: './dist/public/images/rpg/areas'
+        },
+        {
         path: './static/public',
         regex: /^mudslinger.*\.js$/i,
         outputFolder: './dist/public'

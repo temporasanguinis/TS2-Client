@@ -420,7 +420,7 @@ export class MenuBar {
         
         this.clickFuncs["theme-default"] = (val) => {
             this.client.detachUnloadListener();
-            TsClient.setTheme("metro", "light", "neat")
+            TsClient.setTheme("metro", "light", "neat", "")
         }
 
         this.clickFuncs["log-time"] = (val) => {
@@ -433,12 +433,17 @@ export class MenuBar {
 
         this.clickFuncs["theme-light"] = (val) => {
             this.client.detachUnloadListener();
-            TsClient.setTheme("metro", "light", "neat")
+            TsClient.setTheme("metro", "light", "neat", "")
         }
 
         this.clickFuncs["theme-dark"] = (val) => {
             this.client.detachUnloadListener();
-            TsClient.setTheme("metrodark", "dark", "material")
+            TsClient.setTheme("metrodark", "dark", "material", "")
+        }
+
+        this.clickFuncs["theme-medieval"] = (val) => {
+            this.client.detachUnloadListener();
+            TsClient.setTheme("metrodark", "dark", "material", "theme-medieval")
         }
 
         this.clickFuncs["connect"] = (val) => {

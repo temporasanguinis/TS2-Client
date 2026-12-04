@@ -1,0 +1,1963 @@
+@charset "UTF-8";
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&display=swap');
+
+/* ==========================================================================
+   TEMPORA SANGUINIS - MEDIEVAL FANTASY RPG THEME (body.theme-medieval)
+   Pure CSS theme + reusable opt-in RPG layout classes (.rpg-*) usable from
+   any TS2 layout via Control.cssClass in "Disposizione schermo".
+   ========================================================================== */
+
+body.theme-medieval {
+    --rpg-bg-deep: #0f0b08;
+    --rpg-bg-panel: #19120d;
+    --rpg-bg-surface: #231912;
+    --rpg-bg-elevated: #322419;
+    --rpg-parchment: #ede0c4;
+    --rpg-parchment-muted: #b8a37f;
+    --rpg-gold: #cfa14f;
+    --rpg-gold-bright: #f5d182;
+    --rpg-bronze: #77592d;
+    --rpg-bronze-dark: #453219;
+    --rpg-crimson: #941b20;
+    --rpg-crimson-bright: #e03e40;
+    --rpg-sapphire: #2762c4;
+    --rpg-emerald: #2d8a4e;
+    --rpg-font-display: 'Cinzel', 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
+    --rpg-font-serif: 'Crimson Pro', 'Palatino Linotype', Georgia, serif;
+    --rpg-font-mono: 'Consolas', 'Bitstream-Vera-Sans-Mono', monospace;
+    --rpg-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.065'/%3E%3C/svg%3E");
+    --rpg-corner-tl: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14'%3E%3Cpath d='M1 13V3a2 2 0 012-2h10' fill='none' stroke='%23cfa14f' stroke-width='1.6'/%3E%3Ccircle cx='3.5' cy='3.5' r='1.3' fill='%23f5d182'/%3E%3C/svg%3E");
+    --rpg-corner-tr: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14'%3E%3Cpath d='M13 13V3a2 2 0 00-2-2H1' fill='none' stroke='%23cfa14f' stroke-width='1.6'/%3E%3Ccircle cx='10.5' cy='3.5' r='1.3' fill='%23f5d182'/%3E%3C/svg%3E");
+    --rpg-corner-bl: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14'%3E%3Cpath d='M1 1v10a2 2 0 002 2h10' fill='none' stroke='%23cfa14f' stroke-width='1.6'/%3E%3Ccircle cx='3.5' cy='10.5' r='1.3' fill='%23f5d182'/%3E%3C/svg%3E");
+    --rpg-corner-br: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14'%3E%3Cpath d='M13 1v10a2 2 0 01-2 2H1' fill='none' stroke='%23cfa14f' stroke-width='1.6'/%3E%3Ccircle cx='10.5' cy='10.5' r='1.3' fill='%23f5d182'/%3E%3C/svg%3E");
+
+    background-color: var(--rpg-bg-deep) !important;
+    color: var(--rpg-parchment);
+}
+
+/* ==========================================================================
+   SCROLLBARS: BURNISHED BRONZE & ANTIQUE GOLD
+   ========================================================================== */
+body.theme-medieval div::-webkit-scrollbar {
+    width: 9px;
+    height: 9px;
+    background-color: #120d0a;
+}
+
+body.theme-medieval div::-webkit-scrollbar-track {
+    background: linear-gradient(90deg, #0e0a07, #1c150f, #0e0a07);
+    border-left: 1px solid #2b2016;
+}
+
+body.theme-medieval div::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #98733b 0%, #5e4420 50%, #866432 100%);
+    border-radius: 3px;
+    border: 1px solid #d4a654;
+    box-shadow: inset 0 1px 0 rgba(255, 232, 178, 0.35);
+}
+
+body.theme-medieval div::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #bf934c 0%, #7f5d2c 50%, #ae8440 100%);
+}
+
+body.theme-medieval div {
+    scrollbar-width: thin;
+    scrollbar-color: #8b6935 #120d0a;
+}
+
+body.theme-medieval ::-webkit-scrollbar-button:single-button:vertical:decrement {
+    border-color: transparent transparent var(--rpg-gold) transparent;
+}
+body.theme-medieval ::-webkit-scrollbar-button:single-button:vertical:increment {
+    border-color: var(--rpg-gold) transparent transparent transparent;
+}
+body.theme-medieval ::-webkit-scrollbar-button:single-button:horizontal:decrement {
+    border-color: transparent var(--rpg-gold) transparent transparent;
+}
+body.theme-medieval ::-webkit-scrollbar-button:single-button:horizontal:increment {
+    border-color: transparent transparent transparent var(--rpg-gold);
+}
+
+/* ==========================================================================
+   TOP MENU BAR: CARVED OAK, GRAIN & GILDED TRIM
+   ========================================================================== */
+body.theme-medieval #menuBar {
+    background:
+        var(--rpg-grain),
+        linear-gradient(180deg, #2d2117 0%, #1a130d 65%, #110c08 100%) !important;
+    border-bottom: 1px solid var(--rpg-bronze) !important;
+    box-shadow: 0 3px 14px rgba(0, 0, 0, 0.88), inset 0 -1px 0 rgba(245, 209, 130, 0.28);
+    color: var(--rpg-parchment) !important;
+    padding: 2px 8px;
+}
+
+body.theme-medieval #menuBar > ul > li {
+    font-family: var(--rpg-font-display) !important;
+    font-size: 11.5px !important;
+    letter-spacing: 0.08em;
+    color: var(--rpg-parchment) !important;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.95);
+    border-radius: 3px;
+    border: 1px solid transparent;
+    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+body.theme-medieval #menuBar > ul > li:hover,
+body.theme-medieval #menuBar .jqx-menu-item-top-hover {
+    background: linear-gradient(180deg, rgba(207, 161, 79, 0.26), rgba(119, 89, 45, 0.3)) !important;
+    color: var(--rpg-gold-bright) !important;
+    border-color: rgba(207, 161, 79, 0.52) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 232, 178, 0.25);
+}
+
+body.theme-medieval #currentTime {
+    font-family: var(--rpg-font-display);
+    font-size: 11px;
+    color: var(--rpg-gold-bright);
+    background: linear-gradient(180deg, #1b130d, #100b08);
+    border: 1px solid var(--rpg-bronze);
+    border-radius: 3px;
+    padding: 1px 7px;
+    letter-spacing: 0.08em;
+    box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.75);
+}
+
+body.theme-medieval #fullscreenButton {
+    color: var(--rpg-gold);
+}
+
+body.theme-medieval .jqx-menu-popup,
+body.theme-medieval .jqx-menu-dropdown,
+body.theme-medieval .jqx-menu-vertical {
+    background:
+        var(--rpg-grain),
+        linear-gradient(180deg, #251b13 0%, #16100b 100%) !important;
+    border: 1px solid var(--rpg-gold) !important;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.92), inset 0 0 0 2px rgba(245, 209, 130, 0.1) !important;
+    border-radius: 4px !important;
+    color: var(--rpg-parchment) !important;
+}
+
+body.theme-medieval .jqx-menu-item {
+    color: var(--rpg-parchment) !important;
+    border-radius: 2px;
+}
+
+body.theme-medieval .jqx-menu-item-hover,
+body.theme-medieval .jqx-menu-item-selected {
+    background: linear-gradient(90deg, rgba(148, 27, 32, 0.62), rgba(207, 161, 79, 0.28)) !important;
+    border-color: rgba(207, 161, 79, 0.5) !important;
+    color: var(--rpg-gold-bright) !important;
+}
+
+body.theme-medieval .jqx-menu-item-separator {
+    background-color: var(--rpg-bronze) !important;
+    opacity: 0.55;
+}
+
+/* ==========================================================================
+   MAIN LAYOUT COLUMNS & CENTER TERMINAL
+   ========================================================================== */
+body.theme-medieval .content-wrapper {
+    background-color: var(--rpg-bg-deep) !important;
+    color: var(--rpg-parchment) !important;
+}
+
+body.theme-medieval #column-left,
+body.theme-medieval #column-right {
+    background:
+        var(--rpg-grain),
+        radial-gradient(ellipse at top, rgba(207, 161, 79, 0.06), transparent 55%),
+        linear-gradient(180deg, #221811 0%, #17100b 55%, #110c09 100%) !important;
+}
+
+body.theme-medieval #column-left {
+    border-right: 2px solid var(--rpg-bronze) !important;
+    box-shadow: inset -1px 0 0 rgba(245, 209, 130, 0.2), 3px 0 16px rgba(0, 0, 0, 0.78);
+}
+
+body.theme-medieval #column-right {
+    border-left: 2px solid var(--rpg-bronze) !important;
+    box-shadow: inset 1px 0 0 rgba(245, 209, 130, 0.2), -3px 0 16px rgba(0, 0, 0, 0.78);
+}
+
+body.theme-medieval #column-left-top,
+body.theme-medieval #column-left-bottom,
+body.theme-medieval #column-right-top,
+body.theme-medieval #column-right-bottom {
+    background: transparent !important;
+    padding: 4px !important;
+    box-sizing: border-box;
+    min-height: 0;
+}
+
+body.theme-medieval #column-left-top {
+    border-bottom: 1px solid rgba(119, 89, 45, 0.55) !important;
+}
+
+body.theme-medieval #row-center {
+    box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.92), inset 0 0 0 1px rgba(119, 89, 45, 0.25);
+    border-bottom: 1px solid var(--rpg-bronze);
+}
+
+/* ==========================================================================
+   BOTTOM STATUS BAR & COMMAND INPUT (FIXED VERTICAL SIZING)
+   ========================================================================== */
+body.theme-medieval #row-bottom {
+    background:
+        var(--rpg-grain),
+        linear-gradient(180deg, #241a12 0%, #16100b 100%) !important;
+    border-top: 1px solid var(--rpg-bronze);
+    box-shadow: inset 0 1px 0 rgba(245, 209, 130, 0.18);
+    min-height: 28px;
+    padding: 2px 4px;
+    align-items: center;
+}
+
+body.theme-medieval #row-bottom-left,
+body.theme-medieval #row-bottom-right {
+    background: transparent !important;
+    border: none !important;
+    gap: 4px;
+    align-items: center;
+}
+
+body.theme-medieval #row-bottom-right {
+    position: relative !important;
+    right: auto !important;
+    margin-left: auto;
+    flex: none;
+}
+
+body.theme-medieval #row-bottom-left > *,
+body.theme-medieval #row-bottom-right > * {
+    float: none !important;
+    margin: 0 !important;
+}
+
+body.theme-medieval #row-input {
+    background:
+        var(--rpg-grain),
+        linear-gradient(180deg, #1b140e 0%, #110c08 100%) !important;
+    border-top: 1px solid var(--rpg-bronze-dark);
+    padding: 3px 5px;
+}
+
+body.theme-medieval #cmdCont {
+    align-items: center;
+    gap: 4px;
+}
+
+body.theme-medieval #btnHistory {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    color: transparent;
+    font-size: 0;
+    background: linear-gradient(180deg, #322419, #1c140e);
+    border: 1px solid var(--rpg-bronze);
+    border-radius: 3px;
+    padding: 0;
+    box-shadow: inset 0 1px 0 rgba(245, 209, 130, 0.22);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+body.theme-medieval #btnHistory::before {
+    content: "";
+    width: 14px;
+    height: 14px;
+    background-color: var(--rpg-gold-bright);
+    -webkit-mask: url(../images/rpg/quill.svg) center / contain no-repeat;
+    mask: url(../images/rpg/quill.svg) center / contain no-repeat;
+}
+
+body.theme-medieval #btnHistory:hover {
+    border-color: var(--rpg-gold-bright);
+    box-shadow: 0 0 7px rgba(207, 161, 79, 0.5);
+}
+
+body.theme-medieval #cmdInput {
+    background: linear-gradient(180deg, #120d09 0%, #1a130e 100%) !important;
+    color: #f6ebd2 !important;
+    border: 1px solid var(--rpg-bronze) !important;
+    border-radius: 4px !important;
+    box-shadow: inset 0 2px 7px rgba(0, 0, 0, 0.85), 0 1px 0 rgba(245, 209, 130, 0.16);
+    /* Zero vertical padding: CommandInput.inputChange() sets style.height = scrollHeight on content-box */
+    padding: 0 8px !important;
+    box-sizing: content-box !important;
+    min-height: 20px;
+    line-height: 20px;
+    font-weight: normal;
+    caret-color: var(--rpg-gold-bright);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+body.theme-medieval #cmdInput:focus {
+    outline: none !important;
+    border-color: var(--rpg-gold-bright) !important;
+    box-shadow: inset 0 2px 7px rgba(0, 0, 0, 0.9), 0 0 9px rgba(207, 161, 79, 0.38);
+}
+
+body.theme-medieval .checker {
+    filter: sepia(0.85) hue-rotate(-10deg) saturate(1.8) brightness(0.95);
+    opacity: 0.35;
+}
+
+body.theme-medieval #chkCmdSplit:checked + .checker,
+body.theme-medieval #chkCmdStack:checked + .checker,
+body.theme-medieval #chkCmdTriggers:checked + .checker,
+body.theme-medieval #chkCmdAliases:checked + .checker {
+    opacity: 0.95;
+    filter: sepia(1) hue-rotate(-5deg) saturate(2.5) brightness(1.18) drop-shadow(0 0 3px rgba(245, 209, 130, 0.55));
+}
+
+/* ==========================================================================
+   BASE MEDIEVAL HUD BUTTONS (DEFAULT STYLING FOR ALL LAYOUTS)
+   ========================================================================== */
+body.theme-medieval .content-wrapper button {
+    background: linear-gradient(180deg, #2d2219 0%, #1c1510 60%, #150f0b 100%) !important;
+    color: var(--rpg-parchment-muted) !important;
+    border: 1px solid #4e3a21 !important;
+    border-radius: 3px !important;
+    box-shadow: inset 0 1px 0 rgba(245, 209, 130, 0.14), inset 0 -1px 2px rgba(0, 0, 0, 0.72), 0 1px 3px rgba(0, 0, 0, 0.7);
+    font-family: var(--rpg-font-mono);
+    font-size: 10px !important;
+    padding: 3px 4px !important;
+    margin: 1.5px !important;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease, color 0.18s ease;
+}
+
+body.theme-medieval .content-wrapper button:hover {
+    background: linear-gradient(180deg, #423123 0%, #281d15 100%) !important;
+    border-color: var(--rpg-gold) !important;
+    color: var(--rpg-gold-bright) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 232, 178, 0.28), 0 0 6px rgba(207, 161, 79, 0.35) !important;
+}
+
+body.theme-medieval .content-wrapper button.toggled {
+    background: linear-gradient(180deg, #4f381b 0%, #2f200e 60%, #22170a 100%) !important;
+    color: var(--rpg-gold-bright) !important;
+    border: 1px solid var(--rpg-gold) !important;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 235, 180, 0.4),
+        inset 0 0 8px rgba(207, 161, 79, 0.25),
+        0 0 6px rgba(207, 161, 79, 0.35) !important;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9);
+}
+
+body.theme-medieval [data-ctrl-id="hp_and_btn"],
+body.theme-medieval [data-ctrl-id="mn_and_btn"],
+body.theme-medieval [data-ctrl-id="mv_and_btn"],
+body.theme-medieval [data-ctrl-id="tick_and_btn"] {
+    background: rgba(14, 10, 7, 0.62) !important;
+    border: 1px solid rgba(119, 89, 45, 0.38);
+    border-radius: 3px;
+    margin-top: 2px;
+    padding: 1px;
+}
+
+/* ==========================================================================
+   MEDIEVAL BOOK-BOOKMARK TABS (ControlType.Tabs — .layout-tabs)
+   ========================================================================== */
+body.theme-medieval .layout-tabs {
+    margin-top: 2px;
+}
+
+body.theme-medieval .layout-tabs-header {
+    align-items: flex-end;
+    gap: 3px;
+    padding: 2px 2px 0 2px;
+    border-bottom: 1px solid var(--rpg-bronze);
+}
+
+body.theme-medieval .content-wrapper .layout-tab-btn {
+    position: relative !important;
+    flex: 1 1 0;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    height: 22px !important;
+    padding: 2px 5px !important;
+    margin: 0 !important;
+    border-radius: 5px 5px 0 0 !important;
+    border: 1px solid var(--rpg-bronze) !important;
+    border-bottom: none !important;
+    background: linear-gradient(180deg, #3a2a1a 0%, #20160d 100%) !important;
+    color: var(--rpg-parchment) !important;
+    font-family: var(--rpg-font-display) !important;
+    font-size: 9px !important;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    opacity: 0.72;
+    box-shadow: none !important;
+    transition: opacity 0.18s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+body.theme-medieval .content-wrapper .layout-tab-btn:hover {
+    opacity: 0.94;
+}
+
+body.theme-medieval .content-wrapper .layout-tab-btn.active {
+    opacity: 1;
+    height: 24px !important;
+    margin-bottom: -1px !important;
+    border-color: var(--rpg-gold-bright) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 240, 200, 0.35), 0 -2px 8px rgba(0, 0, 0, 0.55) !important;
+    z-index: 2;
+}
+
+/* Colored Bookmark Tab Accents (set cssClass on tab child panels) */
+body.theme-medieval .content-wrapper .layout-tab-btn.rpg-tab-gold {
+    background: linear-gradient(180deg, #563e1c 0%, #2d1f0e 100%) !important;
+    border-color: #a67f3d !important;
+    color: #f6dfad !important;
+}
+body.theme-medieval .content-wrapper .layout-tab-btn.rpg-tab-bronze {
+    background: linear-gradient(180deg, #4b3120 0%, #27180f 100%) !important;
+    border-color: #9e6b44 !important;
+    color: #f0d3ba !important;
+}
+body.theme-medieval .content-wrapper .layout-tab-btn.rpg-tab-crimson {
+    background: linear-gradient(180deg, #631d21 0%, #340e11 100%) !important;
+    border-color: #b54549 !important;
+    color: #ffd0d1 !important;
+}
+body.theme-medieval .content-wrapper .layout-tab-btn.rpg-tab-emerald {
+    background: linear-gradient(180deg, #1d4d31 0%, #0f2b1b 100%) !important;
+    border-color: #4b9467 !important;
+    color: #c8f5d6 !important;
+}
+body.theme-medieval .content-wrapper .layout-tab-btn.rpg-tab-sapphire {
+    background: linear-gradient(180deg, #1e3b68 0%, #10203a 100%) !important;
+    border-color: #4c82cc !important;
+    color: #cde3ff !important;
+}
+
+body.theme-medieval .layout-tabs-body {
+    padding-top: 3px;
+}
+
+/* ==========================================================================
+   OPT-IN RPG HERO CARD, PORTRAITS (13 CLASSES) & MULTICLASS BADGES
+   ========================================================================== */
+body.theme-medieval .rpg-hero-card {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 6px !important;
+    margin-bottom: 4px !important;
+    background:
+        var(--rpg-corner-tl) top 3px left 3px / 11px 11px no-repeat,
+        var(--rpg-corner-tr) top 3px right 3px / 11px 11px no-repeat,
+        var(--rpg-corner-bl) bottom 3px left 3px / 11px 11px no-repeat,
+        var(--rpg-corner-br) bottom 3px right 3px / 11px 11px no-repeat,
+        var(--rpg-grain),
+        radial-gradient(ellipse at 25% 20%, rgba(207, 161, 79, 0.14), transparent 65%),
+        linear-gradient(180deg, #2b1f16 0%, #19120d 100%) !important;
+    border: 1px solid var(--rpg-bronze) !important;
+    border-radius: 4px !important;
+    box-shadow:
+        inset 0 1px 0 rgba(245, 209, 130, 0.22),
+        inset 0 -2px 8px rgba(0, 0, 0, 0.65),
+        0 3px 10px rgba(0, 0, 0, 0.65);
+}
+
+body.theme-medieval .rpg-hero-card > .ui-control-content {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: stretch;
+    gap: 8px;
+    white-space: normal !important;
+}
+
+body.theme-medieval .rpg-portrait {
+    position: relative;
+    width: 68px !important;
+    min-width: 68px;
+    height: 82px !important;
+    border-radius: 4px;
+    overflow: hidden;
+    cursor: pointer;
+    border: 2px solid var(--rpg-gold) !important;
+    background-color: #120d0a;
+    background-size: cover !important;
+    background-position: center top !important;
+    background-repeat: no-repeat !important;
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.78), 0 2px 8px rgba(0, 0, 0, 0.8), 0 0 0 1px #3b2a14;
+    flex: none;
+    transition: transform 0.16s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+body.theme-medieval .rpg-portrait:hover {
+    transform: translateY(-1px);
+    border-color: var(--rpg-gold-bright) !important;
+    box-shadow: 0 0 12px rgba(245, 209, 130, 0.48), 0 3px 10px rgba(0, 0, 0, 0.9);
+}
+
+body.theme-medieval .rpg-portrait::after {
+    content: "";
+    position: absolute;
+    right: 3px;
+    bottom: 3px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: rgba(16, 11, 7, 0.88) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f5d182' stroke-width='2'%3E%3Cpath d='M4 8h3l2-2h6l2 2h3v11H4z'/%3E%3Ccircle cx='12' cy='13' r='3.2'/%3E%3C/svg%3E") center / 11px 11px no-repeat;
+    border: 1px solid var(--rpg-gold);
+    opacity: 0;
+    transition: opacity 0.18s ease;
+}
+
+body.theme-medieval .rpg-portrait:hover::after {
+    opacity: 1;
+}
+
+/* 13 Tempora Sanguinis Class Portrait Presets — Male & Female (assign via cssClass) */
+body.theme-medieval .rpg-portrait-guerriero    { background-image: url(../images/rpg/portraits/guerriero.jpg); }
+body.theme-medieval .rpg-portrait-barbaro      { background-image: url(../images/rpg/portraits/barbaro.jpg); }
+body.theme-medieval .rpg-portrait-ladro        { background-image: url(../images/rpg/portraits/ladro.jpg); }
+body.theme-medieval .rpg-portrait-chierico     { background-image: url(../images/rpg/portraits/chierico.jpg); }
+body.theme-medieval .rpg-portrait-mago         { background-image: url(../images/rpg/portraits/mago.jpg); }
+body.theme-medieval .rpg-portrait-stregone     { background-image: url(../images/rpg/portraits/stregone.jpg); }
+body.theme-medieval .rpg-portrait-psionico     { background-image: url(../images/rpg/portraits/psionico.jpg); }
+body.theme-medieval .rpg-portrait-druido       { background-image: url(../images/rpg/portraits/druido.jpg); }
+body.theme-medieval .rpg-portrait-ranger       { background-image: url(../images/rpg/portraits/ranger.jpg); }
+body.theme-medieval .rpg-portrait-monaco       { background-image: url(../images/rpg/portraits/monaco.jpg); }
+body.theme-medieval .rpg-portrait-paladino     { background-image: url(../images/rpg/portraits/paladino.jpg); }
+body.theme-medieval .rpg-portrait-antipaladino { background-image: url(../images/rpg/portraits/antipaladino.jpg); }
+body.theme-medieval .rpg-portrait-bardo        { background-image: url(../images/rpg/portraits/bardo.jpg); }
+
+body.theme-medieval .rpg-portrait-guerriero-f    { background-image: url(../images/rpg/portraits/guerriero_f.jpg); }
+body.theme-medieval .rpg-portrait-barbaro-f      { background-image: url(../images/rpg/portraits/barbaro_f.jpg); }
+body.theme-medieval .rpg-portrait-ladro-f        { background-image: url(../images/rpg/portraits/ladro_f.jpg); }
+body.theme-medieval .rpg-portrait-chierico-f     { background-image: url(../images/rpg/portraits/chierico_f.jpg); }
+body.theme-medieval .rpg-portrait-mago-f         { background-image: url(../images/rpg/portraits/mago_f.jpg); }
+body.theme-medieval .rpg-portrait-stregone-f     { background-image: url(../images/rpg/portraits/stregone_f.jpg); }
+body.theme-medieval .rpg-portrait-psionico-f     { background-image: url(../images/rpg/portraits/psionico_f.jpg); }
+body.theme-medieval .rpg-portrait-druido-f       { background-image: url(../images/rpg/portraits/druido_f.jpg); }
+body.theme-medieval .rpg-portrait-ranger-f       { background-image: url(../images/rpg/portraits/ranger_f.jpg); }
+body.theme-medieval .rpg-portrait-monaco-f       { background-image: url(../images/rpg/portraits/monaco_f.jpg); }
+body.theme-medieval .rpg-portrait-paladino-f     { background-image: url(../images/rpg/portraits/paladino_f.jpg); }
+body.theme-medieval .rpg-portrait-antipaladino-f { background-image: url(../images/rpg/portraits/antipaladino_f.svg); }
+body.theme-medieval .rpg-portrait-bardo-f        { background-image: url(../images/rpg/portraits/bardo_f.svg); }
+
+body.theme-medieval .rpg-hero-info {
+    flex: 1 1 auto;
+    min-width: 0;
+    text-align: left !important;
+}
+
+body.theme-medieval .rpg-hero-info > .ui-control-content {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between;
+    gap: 2px;
+    white-space: normal !important;
+    height: 100%;
+}
+
+body.theme-medieval .rpg-hero-name > .ui-control-content {
+    font-family: var(--rpg-font-display) !important;
+    font-size: 13px !important;
+    font-weight: 700;
+    color: var(--rpg-gold-bright) !important;
+    letter-spacing: 0.05em;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.95);
+    border-bottom: 1px solid rgba(207, 161, 79, 0.3);
+    padding-bottom: 2px;
+    text-align: left;
+}
+
+body.theme-medieval .rpg-hero-sub > .ui-control-content {
+    font-family: var(--rpg-font-serif) !important;
+    font-style: italic;
+    font-size: 12px !important;
+    color: var(--rpg-parchment-muted) !important;
+    text-align: left;
+}
+
+body.theme-medieval .rpg-hero-stat > .ui-control-content {
+    font-family: var(--rpg-font-serif) !important;
+    font-size: 11.5px !important;
+    line-height: 1.25;
+    color: var(--rpg-parchment) !important;
+    text-align: left;
+    white-space: pre-line !important;
+}
+
+/* Multiclass Crest Column (up to 3 badges on right side of Hero Card) */
+body.theme-medieval .rpg-class-col {
+    flex: none;
+    padding-left: 5px;
+    border-left: 1px solid rgba(207, 161, 79, 0.25);
+}
+
+body.theme-medieval .rpg-class-col > .ui-control-content {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between;
+    gap: 3px;
+    height: 100%;
+}
+
+body.theme-medieval .content-wrapper .rpg-class-badge {
+    width: 24px !important;
+    min-width: 24px !important;
+    height: 24px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px !important;
+    font-family: var(--rpg-font-display) !important;
+    font-size: 10px !important;
+    font-weight: 700 !important;
+    color: var(--cls-color, var(--rpg-gold-bright)) !important;
+    background: radial-gradient(circle, color-mix(in srgb, var(--cls-color, #cfa14f) 24%, transparent), #18110c 85%) !important;
+    border: 1px solid color-mix(in srgb, var(--cls-color, #cfa14f) 70%, #4e3920) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 240, 200, 0.2), 0 1px 4px rgba(0, 0, 0, 0.75) !important;
+}
+
+body.theme-medieval .rpg-cls-w { --cls-color: #d8a35d; }
+body.theme-medieval .rpg-cls-b { --cls-color: #e0564b; }
+body.theme-medieval .rpg-cls-t { --cls-color: #b49bd6; }
+body.theme-medieval .rpg-cls-c { --cls-color: #fff0b8; }
+body.theme-medieval .rpg-cls-m { --cls-color: #6ab0ff; }
+body.theme-medieval .rpg-cls-s { --cls-color: #ff7e42; }
+body.theme-medieval .rpg-cls-i { --cls-color: #d47aff; }
+body.theme-medieval .rpg-cls-d { --cls-color: #6ce085; }
+body.theme-medieval .rpg-cls-r { --cls-color: #8fd46e; }
+body.theme-medieval .rpg-cls-k { --cls-color: #f0c265; }
+body.theme-medieval .rpg-cls-p { --cls-color: #ffe38f; }
+body.theme-medieval .rpg-cls-a { --cls-color: #d94149; }
+body.theme-medieval .rpg-cls-h { --cls-color: #f2a6d8; }
+body.theme-medieval .content-wrapper .rpg-cls-empty {
+    border-style: dashed !important;
+    border-color: var(--rpg-bronze-dark) !important;
+    background: linear-gradient(180deg, #241a12 0%, #140e0a 100%) !important;
+    color: var(--rpg-gold) !important;
+    opacity: 0.65;
+}
+body.theme-medieval .content-wrapper .rpg-class-badge {
+    cursor: pointer;
+    transition: transform 0.14s ease, border-color 0.2s ease, opacity 0.18s ease;
+}
+body.theme-medieval .content-wrapper .rpg-class-badge:hover {
+    opacity: 1;
+    transform: scale(1.06);
+    border-color: var(--rpg-gold-bright) !important;
+}
+
+/* Visual Picker Modal (Portrait & Class Selector — used by layout scripts) */
+.rpg-picker-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 99990;
+    background: rgba(6, 4, 3, 0.78);
+    backdrop-filter: blur(2px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.rpg-picker-card {
+    width: 590px;
+    max-width: 94vw;
+    max-height: 88vh;
+    display: flex;
+    flex-direction: column;
+    border-radius: 5px;
+    border: 2px solid #cfa14f;
+    background: linear-gradient(180deg, #281d14 0%, #150f0b 100%);
+    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.95), inset 0 0 0 1px rgba(245, 209, 130, 0.2);
+    color: #ede0c4;
+    overflow: hidden;
+}
+
+.rpg-picker-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 9px 14px;
+    background: linear-gradient(180deg, #3a291c 0%, #21160f 100%);
+    border-bottom: 1px solid #77592d;
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    color: #f5d182;
+}
+
+.rpg-picker-gender {
+    display: inline-flex;
+    gap: 4px;
+    margin-left: auto;
+}
+
+.rpg-picker-gender button {
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 10px;
+    letter-spacing: 0.05em;
+    padding: 3px 9px;
+    border-radius: 3px;
+    border: 1px solid #77592d;
+    background: #1a120d;
+    color: #b8a37f;
+    cursor: pointer;
+}
+
+.rpg-picker-gender button.active,
+.rpg-picker-gender button:hover {
+    background: linear-gradient(180deg, #563e1c 0%, #2d1f0e 100%);
+    border-color: #f5d182;
+    color: #f5d182;
+}
+
+.rpg-picker-close {
+    background: transparent;
+    border: 1px solid #77592d;
+    color: #ede0c4;
+    border-radius: 3px;
+    cursor: pointer;
+    padding: 2px 8px;
+}
+
+.rpg-picker-close:hover {
+    border-color: #f5d182;
+    color: #f5d182;
+}
+
+.rpg-picker-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    padding: 12px;
+    overflow-y: auto;
+}
+
+.rpg-picker-grid.rpg-picker-classes {
+    grid-template-columns: repeat(4, 1fr);
+}
+
+.rpg-picker-item {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    padding: 6px;
+    background: #1a120d;
+    border: 1px solid #453219;
+    border-radius: 4px;
+    color: #d8c7a8;
+    cursor: pointer;
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 9.5px;
+    letter-spacing: 0.03em;
+    transition: border-color 0.18s ease, transform 0.14s ease, box-shadow 0.2s ease;
+}
+
+.rpg-picker-item:hover,
+.rpg-picker-item.selected {
+    border-color: #f5d182;
+    color: #f5d182;
+    background: #2b1f15;
+    box-shadow: 0 0 10px rgba(207, 161, 79, 0.38);
+    transform: translateY(-1px);
+}
+
+.rpg-picker-item img {
+    width: 74px;
+    height: 94px;
+    object-fit: cover;
+    border-radius: 3px;
+    border: 1px solid #77592d;
+}
+
+.rpg-picker-code {
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    width: 18px;
+    height: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 9.5px;
+    font-weight: 700;
+    color: #f5d182;
+    background: rgba(17, 11, 7, 0.92);
+    border: 1px solid #cfa14f;
+    border-radius: 3px;
+}
+
+.rpg-picker-cls-badge {
+    width: 30px;
+    height: 30px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 13px;
+    font-weight: 700;
+    border: 1px solid currentColor;
+    background: rgba(0, 0, 0, 0.35);
+}
+
+/* ==========================================================================
+   OPT-IN RPG ICON SYSTEM (.rpg-icon + .rpg-icon-<name>)
+   ========================================================================== */
+body.theme-medieval .rpg-icon > .ui-control-content {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+    padding: 0 3px;
+}
+
+body.theme-medieval .rpg-icon > .ui-control-content::before {
+    content: "";
+    display: inline-block;
+    width: 13px;
+    height: 13px;
+    flex-shrink: 0;
+    background-color: currentColor;
+    -webkit-mask-position: center;
+    -webkit-mask-size: contain;
+    -webkit-mask-repeat: no-repeat;
+    mask-position: center;
+    mask-size: contain;
+    mask-repeat: no-repeat;
+    opacity: 0.92;
+    transition: transform 0.16s ease, background-color 0.2s ease;
+}
+
+body.theme-medieval .rpg-icon-hp > .ui-control-content::before        { -webkit-mask-image: url(../images/rpg/hp.svg); mask-image: url(../images/rpg/hp.svg); }
+body.theme-medieval .rpg-icon-mana > .ui-control-content::before      { -webkit-mask-image: url(../images/rpg/mana.svg); mask-image: url(../images/rpg/mana.svg); }
+body.theme-medieval .rpg-icon-move > .ui-control-content::before      { -webkit-mask-image: url(../images/rpg/move.svg); mask-image: url(../images/rpg/move.svg); }
+body.theme-medieval .rpg-icon-tick > .ui-control-content::before      { -webkit-mask-image: url(../images/rpg/tick.svg); mask-image: url(../images/rpg/tick.svg); }
+body.theme-medieval .rpg-icon-tank > .ui-control-content::before      { -webkit-mask-image: url(../images/rpg/tank.svg); mask-image: url(../images/rpg/tank.svg); }
+body.theme-medieval .rpg-icon-mob > .ui-control-content::before       { -webkit-mask-image: url(../images/rpg/mob.svg); mask-image: url(../images/rpg/mob.svg); }
+body.theme-medieval .rpg-icon-hero > .ui-control-content::before      { -webkit-mask-image: url(../images/rpg/hero.svg); mask-image: url(../images/rpg/hero.svg); }
+body.theme-medieval .rpg-icon-blunt > .ui-control-content::before     { -webkit-mask-image: url(../images/rpg/blunt.svg); mask-image: url(../images/rpg/blunt.svg); }
+body.theme-medieval .rpg-icon-slash > .ui-control-content::before     { -webkit-mask-image: url(../images/rpg/slash.svg); mask-image: url(../images/rpg/slash.svg); }
+body.theme-medieval .rpg-icon-pierce > .ui-control-content::before    { -webkit-mask-image: url(../images/rpg/pierce.svg); mask-image: url(../images/rpg/pierce.svg); }
+body.theme-medieval .rpg-icon-extra > .ui-control-content::before     { -webkit-mask-image: url(../images/rpg/extra.svg); mask-image: url(../images/rpg/extra.svg); }
+body.theme-medieval .rpg-icon-acid > .ui-control-content::before      { -webkit-mask-image: url(../images/rpg/acid.svg); mask-image: url(../images/rpg/acid.svg); }
+body.theme-medieval .rpg-icon-ele > .ui-control-content::before       { -webkit-mask-image: url(../images/rpg/ele.svg); mask-image: url(../images/rpg/ele.svg); }
+body.theme-medieval .rpg-icon-cold > .ui-control-content::before      { -webkit-mask-image: url(../images/rpg/cold.svg); mask-image: url(../images/rpg/cold.svg); }
+body.theme-medieval .rpg-icon-fire > .ui-control-content::before      { -webkit-mask-image: url(../images/rpg/fire.svg); mask-image: url(../images/rpg/fire.svg); }
+body.theme-medieval .rpg-icon-assist > .ui-control-content::before    { -webkit-mask-image: url(../images/rpg/assist.svg); mask-image: url(../images/rpg/assist.svg); }
+body.theme-medieval .rpg-icon-stop > .ui-control-content::before      { -webkit-mask-image: url(../images/rpg/stop.svg); mask-image: url(../images/rpg/stop.svg); }
+body.theme-medieval .rpg-icon-rescue > .ui-control-content::before    { -webkit-mask-image: url(../images/rpg/rescue.svg); mask-image: url(../images/rpg/rescue.svg); }
+body.theme-medieval .rpg-icon-bash > .ui-control-content::before      { -webkit-mask-image: url(../images/rpg/bash.svg); mask-image: url(../images/rpg/bash.svg); }
+body.theme-medieval .rpg-icon-stab > .ui-control-content::before      { -webkit-mask-image: url(../images/rpg/stab.svg); mask-image: url(../images/rpg/stab.svg); }
+body.theme-medieval .rpg-icon-fury > .ui-control-content::before      { -webkit-mask-image: url(../images/rpg/fury.svg); mask-image: url(../images/rpg/fury.svg); }
+body.theme-medieval .rpg-icon-cast > .ui-control-content::before      { -webkit-mask-image: url(../images/rpg/cast.svg); mask-image: url(../images/rpg/cast.svg); }
+body.theme-medieval .rpg-icon-cleric > .ui-control-content::before    { -webkit-mask-image: url(../images/rpg/cleric.svg); mask-image: url(../images/rpg/cleric.svg); }
+body.theme-medieval .rpg-icon-sanc > .ui-control-content::before      { -webkit-mask-image: url(../images/rpg/sanc.svg); mask-image: url(../images/rpg/sanc.svg); }
+body.theme-medieval .rpg-icon-shield > .ui-control-content::before    { -webkit-mask-image: url(../images/rpg/shield.svg); mask-image: url(../images/rpg/shield.svg); }
+body.theme-medieval .rpg-icon-group > .ui-control-content::before     { -webkit-mask-image: url(../images/rpg/group.svg); mask-image: url(../images/rpg/group.svg); }
+body.theme-medieval .rpg-icon-order > .ui-control-content::before     { -webkit-mask-image: url(../images/rpg/order.svg); mask-image: url(../images/rpg/order.svg); }
+body.theme-medieval .rpg-icon-compass > .ui-control-content::before   { -webkit-mask-image: url(../images/rpg/compass.svg); mask-image: url(../images/rpg/compass.svg); }
+body.theme-medieval .rpg-icon-loot > .ui-control-content::before      { -webkit-mask-image: url(../images/rpg/loot.svg); mask-image: url(../images/rpg/loot.svg); }
+body.theme-medieval .rpg-icon-antispalm > .ui-control-content::before { -webkit-mask-image: url(../images/rpg/antispalm.svg); mask-image: url(../images/rpg/antispalm.svg); }
+body.theme-medieval .rpg-icon-armi > .ui-control-content::before      { -webkit-mask-image: url(../images/rpg/armi.svg); mask-image: url(../images/rpg/armi.svg); }
+body.theme-medieval .rpg-icon-spells > .ui-control-content::before    { -webkit-mask-image: url(../images/rpg/spells.svg); mask-image: url(../images/rpg/spells.svg); }
+body.theme-medieval .rpg-icon-sector > .ui-control-content::before    { -webkit-mask-image: url(../images/rpg/sector.svg); mask-image: url(../images/rpg/sector.svg); }
+body.theme-medieval .rpg-icon-stance > .ui-control-content::before    { -webkit-mask-image: url(../images/rpg/stance.svg); mask-image: url(../images/rpg/stance.svg); }
+body.theme-medieval .rpg-icon-lag > .ui-control-content::before       { -webkit-mask-image: url(../images/rpg/lag.svg); mask-image: url(../images/rpg/lag.svg); }
+body.theme-medieval .rpg-icon-armor > .ui-control-content::before     { -webkit-mask-image: url(../images/rpg/armor.svg); mask-image: url(../images/rpg/armor.svg); }
+body.theme-medieval .rpg-icon-blink > .ui-control-content::before     { -webkit-mask-image: url(../images/rpg/blink.svg); mask-image: url(../images/rpg/blink.svg); }
+body.theme-medieval .rpg-icon-orb > .ui-control-content::before       { -webkit-mask-image: url(../images/rpg/orb.svg); mask-image: url(../images/rpg/orb.svg); }
+body.theme-medieval .rpg-icon-eye > .ui-control-content::before       { -webkit-mask-image: url(../images/rpg/eye.svg); mask-image: url(../images/rpg/eye.svg); }
+body.theme-medieval .rpg-icon-invis > .ui-control-content::before     { -webkit-mask-image: url(../images/rpg/invis.svg); mask-image: url(../images/rpg/invis.svg); }
+body.theme-medieval .rpg-icon-leaf > .ui-control-content::before      { -webkit-mask-image: url(../images/rpg/leaf.svg); mask-image: url(../images/rpg/leaf.svg); }
+body.theme-medieval .rpg-icon-scroll > .ui-control-content::before    { -webkit-mask-image: url(../images/rpg/scroll.svg); mask-image: url(../images/rpg/scroll.svg); }
+body.theme-medieval .rpg-icon-quill > .ui-control-content::before     { -webkit-mask-image: url(../images/rpg/quill.svg); mask-image: url(../images/rpg/quill.svg); }
+body.theme-medieval .rpg-icon-horn > .ui-control-content::before      { -webkit-mask-image: url(../images/rpg/horn.svg); mask-image: url(../images/rpg/horn.svg); }
+body.theme-medieval .rpg-icon-outdoor > .ui-control-content::before   { -webkit-mask-image: url(../images/rpg/outdoor.svg); mask-image: url(../images/rpg/outdoor.svg); }
+body.theme-medieval .rpg-icon-sit > .ui-control-content::before       { -webkit-mask-image: url(../images/rpg/sit.svg); mask-image: url(../images/rpg/sit.svg); }
+body.theme-medieval .rpg-icon-camera > .ui-control-content::before    { -webkit-mask-image: url(../images/rpg/camera.svg); mask-image: url(../images/rpg/camera.svg); }
+
+/* ==========================================================================
+   OPT-IN FORGED ICON GRIDS & SKILL / WEAPON / RESIST SOCKETS
+   ========================================================================== */
+body.theme-medieval .rpg-grid-6,
+body.theme-medieval .rpg-grid-4 {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 5px !important;
+    background: var(--rpg-grain), linear-gradient(180deg, #16100b 0%, #110c09 100%) !important;
+    border: 1px solid var(--rpg-bronze-dark) !important;
+    border-top: 1px solid var(--rpg-bronze) !important;
+    border-radius: 4px;
+    box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.8);
+}
+
+body.theme-medieval .rpg-grid-6 > .ui-control-content {
+    display: grid !important;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 4px;
+    white-space: normal !important;
+}
+
+body.theme-medieval .rpg-grid-4 > .ui-control-content {
+    display: grid !important;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
+    white-space: normal !important;
+}
+
+/* Full Forged Icon-Only Socket (36px) */
+body.theme-medieval .content-wrapper .rpg-slot {
+    position: relative !important;
+    width: 100% !important;
+    height: 36px !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    font-size: 0 !important;
+    color: transparent !important;
+    background:
+        radial-gradient(circle at 50% 30%, rgba(255, 224, 170, 0.08), transparent 70%),
+        linear-gradient(180deg, #2b2017 0%, #19120d 70%, #120d0a 100%) !important;
+    border: 1px solid #4e3a21 !important;
+    border-radius: 4px !important;
+    box-shadow: inset 0 1px 0 rgba(245, 209, 130, 0.16), inset 0 -2px 4px rgba(0, 0, 0, 0.8), 0 2px 4px rgba(0, 0, 0, 0.7) !important;
+    transition: transform 0.14s ease, border-color 0.18s ease, box-shadow 0.2s ease;
+}
+
+/* Compact Icon-Only Socket (28x24px for weapons/resists/status) */
+body.theme-medieval .content-wrapper .rpg-slot-sm {
+    position: relative !important;
+    width: 28px !important;
+    min-width: 28px !important;
+    max-width: 28px !important;
+    height: 24px !important;
+    padding: 0 !important;
+    margin: 1px 2px 1px 1px !important;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    font-size: 0 !important;
+    color: transparent !important;
+    border-radius: 4px !important;
+}
+
+body.theme-medieval .content-wrapper .rpg-slot > .ui-control-content,
+body.theme-medieval .content-wrapper .rpg-slot-sm > .ui-control-content {
+    font-size: 0 !important;
+    line-height: 0 !important;
+    padding: 0 !important;
+    gap: 0 !important;
+}
+
+body.theme-medieval .content-wrapper .rpg-slot > .ui-control-content *,
+body.theme-medieval .content-wrapper .rpg-slot-sm > .ui-control-content * {
+    display: none !important;
+}
+
+body.theme-medieval .content-wrapper .rpg-slot > .ui-control-content::before {
+    width: 19px;
+    height: 19px;
+    background-color: #9e8a6b;
+    opacity: 0.78;
+}
+
+body.theme-medieval .content-wrapper .rpg-slot-sm > .ui-control-content::before {
+    width: 15px;
+    height: 15px;
+    background-color: #cbbda2;
+    opacity: 0.72;
+}
+
+body.theme-medieval .content-wrapper .rpg-slot::after,
+body.theme-medieval .content-wrapper .rpg-slot-sm::after {
+    content: "";
+    position: absolute;
+    right: 2px;
+    bottom: 2px;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: #3d3023;
+    border: 1px solid #16100b;
+}
+
+body.theme-medieval .content-wrapper .rpg-slot:hover,
+body.theme-medieval .content-wrapper .rpg-slot-sm:hover {
+    transform: translateY(-1px);
+    border-color: var(--rpg-gold) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 236, 185, 0.35), 0 0 8px rgba(207, 161, 79, 0.4) !important;
+}
+
+body.theme-medieval .content-wrapper .rpg-slot:hover > .ui-control-content::before,
+body.theme-medieval .content-wrapper .rpg-slot-sm:hover > .ui-control-content::before {
+    background-color: var(--rpg-gold-bright);
+    opacity: 1;
+}
+
+body.theme-medieval .content-wrapper .rpg-slot.toggled,
+body.theme-medieval .content-wrapper .rpg-slot-sm.toggled {
+    background: radial-gradient(circle at 50% 40%, rgba(245, 209, 130, 0.34), rgba(110, 68, 18, 0.22) 65%, #22160a 100%) !important;
+    border: 1px solid var(--rpg-gold-bright) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 240, 195, 0.5), inset 0 0 10px rgba(245, 209, 130, 0.25), 0 0 8px rgba(207, 161, 79, 0.5) !important;
+}
+
+body.theme-medieval .content-wrapper .rpg-slot.toggled > .ui-control-content::before,
+body.theme-medieval .content-wrapper .rpg-slot-sm.toggled > .ui-control-content::before {
+    background-color: #ffe39e;
+    opacity: 1;
+    filter: drop-shadow(0 0 4px rgba(245, 209, 130, 0.7));
+}
+
+body.theme-medieval .content-wrapper .rpg-slot.toggled::after,
+body.theme-medieval .content-wrapper .rpg-slot-sm.toggled::after {
+    background: #ffe07d;
+    border-color: #8f6216;
+    box-shadow: 0 0 6px #ffd45c;
+}
+
+/* Elemental Resistance Socket Accents */
+body.theme-medieval .content-wrapper .rpg-resist-acid > .ui-control-content::before { background-color: #5cd65c; }
+body.theme-medieval .content-wrapper .rpg-resist-ele > .ui-control-content::before  { background-color: #6ab0ff; }
+body.theme-medieval .content-wrapper .rpg-resist-cold > .ui-control-content::before { background-color: #9be7ff; }
+body.theme-medieval .content-wrapper .rpg-resist-fire > .ui-control-content::before { background-color: #ff6e42; }
+
+body.theme-medieval .content-wrapper .rpg-resist-acid.toggled {
+    background: linear-gradient(180deg, #1d3c1e 0%, #102411 100%) !important;
+    border-color: #5cd65c !important;
+    box-shadow: inset 0 0 8px rgba(92, 214, 92, 0.3), 0 0 6px rgba(92, 214, 92, 0.35) !important;
+}
+body.theme-medieval .content-wrapper .rpg-resist-ele.toggled {
+    background: linear-gradient(180deg, #1a2d4d 0%, #0e192d 100%) !important;
+    border-color: #6ab0ff !important;
+    box-shadow: inset 0 0 8px rgba(106, 176, 255, 0.3), 0 0 6px rgba(106, 176, 255, 0.35) !important;
+}
+body.theme-medieval .content-wrapper .rpg-resist-cold.toggled {
+    background: linear-gradient(180deg, #183645 0%, #0d1f29 100%) !important;
+    border-color: #8ce2ff !important;
+    box-shadow: inset 0 0 8px rgba(140, 226, 255, 0.3), 0 0 6px rgba(140, 226, 255, 0.35) !important;
+}
+body.theme-medieval .content-wrapper .rpg-resist-fire.toggled {
+    background: linear-gradient(180deg, #4b1d15 0%, #2b0f0a 100%) !important;
+    border-color: #ff6e42 !important;
+    box-shadow: inset 0 0 8px rgba(255, 110, 66, 0.32), 0 0 6px rgba(255, 110, 66, 0.38) !important;
+}
+
+/* Compact Status Pill for Bottom Bar */
+body.theme-medieval .content-wrapper .rpg-status-pill {
+    background: linear-gradient(180deg, #281e16 0%, #16100b 100%) !important;
+    border: 1px solid #4e3a21 !important;
+    border-radius: 4px !important;
+    padding: 0 6px !important;
+    height: 23px !important;
+    display: inline-flex !important;
+    align-items: center;
+    box-shadow: inset 0 1px 0 rgba(245, 209, 130, 0.14), 0 1px 3px rgba(0, 0, 0, 0.72) !important;
+}
+
+body.theme-medieval .content-wrapper .rpg-status-pill:hover {
+    border-color: var(--rpg-gold) !important;
+}
+
+/* ==========================================================================
+   COMPACT BOTTOM BAR BUFF, SPELL & STATUS ICON SOCKETS (Pure JSON + CSS)
+   ========================================================================== */
+body.theme-medieval .content-wrapper .rpg-buff-slot {
+    position: relative !important;
+    width: 26px !important;
+    min-width: 26px !important;
+    max-width: 26px !important;
+    height: 24px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    font-size: 0 !important;
+    color: transparent !important;
+    background: linear-gradient(180deg, #2b2017 0%, #17110c 100%) !important;
+    border: 1px solid #4e3a21 !important;
+    border-radius: 4px !important;
+    box-shadow: inset 0 1px 0 rgba(245, 209, 130, 0.16), 0 1px 4px rgba(0, 0, 0, 0.75) !important;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.14s ease;
+}
+
+body.theme-medieval .content-wrapper .rpg-buff-slot:not([style*="display: none"]) {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+}
+
+body.theme-medieval .content-wrapper .rpg-buff-slot:hover {
+    transform: translateY(-1px);
+    border-color: var(--rpg-gold-bright) !important;
+}
+
+body.theme-medieval .content-wrapper .rpg-buff-slot > .ui-control-content {
+    font-size: 0 !important;
+    line-height: 0 !important;
+    padding: 0 !important;
+    gap: 0 !important;
+}
+
+body.theme-medieval .content-wrapper .rpg-buff-slot > .ui-control-content * {
+    display: none !important;
+}
+
+body.theme-medieval .content-wrapper .rpg-buff-slot > .ui-control-content::before {
+    width: 15px;
+    height: 15px;
+    background-color: #9e8a6b;
+    opacity: 0.75;
+}
+
+/* Sanctuary & Shield sockets: red warning dot when OFF, radiant glow when ON (.toggled) */
+body.theme-medieval .content-wrapper .rpg-buff-sanc:not(.toggled),
+body.theme-medieval .content-wrapper .rpg-buff-shield:not(.toggled) {
+    border-color: #6b2b2b !important;
+}
+
+body.theme-medieval .content-wrapper .rpg-buff-sanc:not(.toggled) > .ui-control-content::before,
+body.theme-medieval .content-wrapper .rpg-buff-shield:not(.toggled) > .ui-control-content::before {
+    background-color: #7d625a;
+    opacity: 0.45;
+}
+
+body.theme-medieval .content-wrapper .rpg-buff-sanc:not(.toggled)::after,
+body.theme-medieval .content-wrapper .rpg-buff-shield:not(.toggled)::after {
+    content: "";
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #e04245;
+    box-shadow: 0 0 4px #ff4d50;
+}
+
+body.theme-medieval .content-wrapper .rpg-buff-sanc.toggled {
+    background: radial-gradient(circle, rgba(255, 245, 200, 0.34), #2a2115 80%) !important;
+    border-color: #f8e6a8 !important;
+    box-shadow: 0 0 9px rgba(255, 236, 170, 0.55) !important;
+}
+body.theme-medieval .content-wrapper .rpg-buff-sanc.toggled > .ui-control-content::before {
+    background-color: #fff6d6;
+    opacity: 1;
+}
+
+body.theme-medieval .content-wrapper .rpg-buff-shield.toggled {
+    background: radial-gradient(circle, rgba(255, 102, 46, 0.38), #2d120c 82%) !important;
+    border-color: #ff7a45 !important;
+    box-shadow: 0 0 9px rgba(255, 102, 46, 0.55) !important;
+}
+body.theme-medieval .content-wrapper .rpg-buff-shield.toggled > .ui-control-content::before {
+    -webkit-mask-image: url(../images/rpg/fire.svg);
+    mask-image: url(../images/rpg/fire.svg);
+    background-color: #ffb278;
+    opacity: 1;
+}
+
+body.theme-medieval .content-wrapper .rpg-buff-sanc.blink,
+body.theme-medieval .content-wrapper .rpg-buff-shield.blink {
+    animation: rpg-low-hp 0.8s ease-in-out infinite !important;
+}
+
+/* Active Spells Icon Strip Container */
+body.theme-medieval .rpg-spells-bar {
+    background: linear-gradient(180deg, #1d1610 0%, #130e0a 100%) !important;
+    border: 1px solid var(--rpg-bronze-dark) !important;
+    border-radius: 4px !important;
+    padding: 0 3px !important;
+    height: 24px !important;
+    box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.8);
+}
+
+body.theme-medieval .rpg-spells-bar:not([style*="display: none"]) {
+    display: inline-flex !important;
+    align-items: center;
+}
+
+body.theme-medieval .rpg-spells-bar > .ui-control-content {
+    display: inline-flex !important;
+    flex-direction: row !important;
+    align-items: center;
+    gap: 3px;
+    white-space: nowrap !important;
+}
+
+/* Individual Spell Mini-Badges (19x19 colored aura icons) */
+body.theme-medieval .content-wrapper .rpg-spell-badge {
+    position: relative !important;
+    width: 19px !important;
+    min-width: 19px !important;
+    max-width: 19px !important;
+    height: 19px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    font-size: 0 !important;
+    color: transparent !important;
+    border-radius: 3px !important;
+    background: radial-gradient(circle, color-mix(in srgb, var(--spell-color, #cfa14f) 24%, transparent), #1b140e 85%) !important;
+    border: 1px solid color-mix(in srgb, var(--spell-color, #cfa14f) 68%, #2a1e12) !important;
+    box-shadow: 0 0 4px color-mix(in srgb, var(--spell-color, #cfa14f) 38%, transparent) !important;
+}
+
+body.theme-medieval .content-wrapper .rpg-spell-badge:not([style*="display: none"]) {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+}
+
+body.theme-medieval .content-wrapper .rpg-spell-badge > .ui-control-content {
+    font-size: 0 !important;
+    line-height: 0 !important;
+    padding: 0 !important;
+    gap: 0 !important;
+}
+
+body.theme-medieval .content-wrapper .rpg-spell-badge > .ui-control-content::before {
+    width: 13px;
+    height: 13px;
+    background-color: var(--spell-color, #f2ca77);
+    opacity: 1;
+}
+
+body.theme-medieval .rpg-spell-invis  { --spell-color: #c88cff; }
+body.theme-medieval .rpg-spell-ts     { --spell-color: #ffe380; }
+body.theme-medieval .rpg-spell-detect { --spell-color: #7ee3ff; }
+body.theme-medieval .rpg-spell-armor  { --spell-color: #d4a66a; }
+body.theme-medieval .rpg-spell-nature { --spell-color: #6ce085; }
+body.theme-medieval .rpg-spell-globe  { --spell-color: #5ee6b8; }
+body.theme-medieval .rpg-spell-blink  { --spell-color: #e48aff; }
+body.theme-medieval .rpg-spell-fire   { --spell-color: #ff8e52; }
+body.theme-medieval .rpg-spell-cold   { --spell-color: #9be7ff; }
+body.theme-medieval .rpg-spell-ele    { --spell-color: #7ab8ff; }
+body.theme-medieval .rpg-spell-acid   { --spell-color: #72e075; }
+
+/* Blink counter badge (shows %(TSBlink) number in corner like screenshot!) */
+body.theme-medieval .content-wrapper .rpg-spell-counter {
+    width: auto !important;
+    max-width: none !important;
+    min-width: 24px !important;
+    padding: 0 3px !important;
+    font-size: 9px !important;
+    font-family: var(--rpg-font-mono) !important;
+    font-weight: bold !important;
+    color: #f6ccff !important;
+}
+body.theme-medieval .content-wrapper .rpg-spell-counter > .ui-control-content {
+    font-size: 9px !important;
+    line-height: 1 !important;
+    gap: 2px !important;
+    padding: 0 2px !important;
+    color: #f6ccff !important;
+}
+
+/* Right Status Icon Sockets: Sector (Indoor/Outdoor), Stance (Stand/Sit), Lag (OK/Lag) */
+body.theme-medieval .content-wrapper .rpg-status-sector > .ui-control-content::before {
+    background-color: #c2ae8c;
+    opacity: 0.9;
+}
+body.theme-medieval .content-wrapper .rpg-status-sector.toggled > .ui-control-content::before {
+    -webkit-mask-image: url(../images/rpg/outdoor.svg);
+    mask-image: url(../images/rpg/outdoor.svg);
+    background-color: #8ee399;
+    opacity: 1;
+}
+
+body.theme-medieval .content-wrapper .rpg-status-stance > .ui-control-content::before {
+    background-color: #9be8a4;
+    opacity: 1;
+}
+body.theme-medieval .content-wrapper .rpg-status-stance.toggled {
+    border-color: #c9943d !important;
+}
+body.theme-medieval .content-wrapper .rpg-status-stance.toggled > .ui-control-content::before {
+    -webkit-mask-image: url(../images/rpg/sit.svg);
+    mask-image: url(../images/rpg/sit.svg);
+    background-color: #f5ca72;
+    opacity: 1;
+}
+
+body.theme-medieval .content-wrapper .rpg-status-lag > .ui-control-content::before {
+    background-color: #6ce085;
+    opacity: 1;
+}
+body.theme-medieval .content-wrapper .rpg-status-lag.toggled {
+    border-color: #e04245 !important;
+    box-shadow: 0 0 8px rgba(224, 66, 69, 0.65) !important;
+    animation: rpg-low-hp 0.7s ease-in-out infinite !important;
+}
+body.theme-medieval .content-wrapper .rpg-status-lag.toggled > .ui-control-content::before {
+    background-color: #ff8c8e;
+    opacity: 1;
+}
+
+/* ==========================================================================
+   OPT-IN SCULPTED MEDIEVAL VITAL & COMBAT GAUGES (--gauge-pct)
+   Specificity beats .content-wrapper button so liquid colors always show!
+   ========================================================================== */
+body.theme-medieval .content-wrapper .rpg-gauge {
+    --gauge-pct: 100%;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--rpg-bronze) !important;
+    border-radius: 3px !important;
+    box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.85), 0 1px 0 rgba(245, 209, 130, 0.16) !important;
+    color: #fff8e8 !important;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.98), 0 0 4px rgba(0, 0, 0, 0.85) !important;
+    font-weight: bold !important;
+    min-height: 22px;
+}
+
+/* HP Bar: Blood Ruby + 25% Graduation Ticks */
+body.theme-medieval .content-wrapper .rpg-gauge-hp {
+    background:
+        repeating-linear-gradient(90deg, transparent 0%, transparent calc(25% - 1px), rgba(0, 0, 0, 0.28) calc(25% - 1px), rgba(0, 0, 0, 0.28) 25%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.04) 46%, rgba(0, 0, 0, 0.28) 52%, rgba(0, 0, 0, 0.1) 100%),
+        linear-gradient(90deg, #be242b 0%, #831217 var(--gauge-pct), #221010 var(--gauge-pct), #150a0a 100%) !important;
+    border-color: #a65249 !important;
+}
+body.theme-medieval .content-wrapper .rpg-gauge-hp > .ui-control-content::before {
+    background-color: #ffa5a7;
+}
+body.theme-medieval .content-wrapper .rpg-gauge-hp.blink {
+    animation: rpg-low-hp 0.85s ease-in-out infinite !important;
+}
+
+@keyframes rpg-low-hp {
+    0%, 100% {
+        box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.8), 0 0 4px rgba(224, 62, 64, 0.55);
+        border-color: #c73439;
+    }
+    50% {
+        box-shadow: inset 0 0 10px rgba(255, 86, 86, 0.72), 0 0 13px rgba(255, 52, 52, 0.95);
+        border-color: #ff8285;
+    }
+}
+
+/* Prominent Central Hero HP Bar */
+body.theme-medieval .content-wrapper .rpg-gauge-hero {
+    min-width: 155px !important;
+    height: 24px !important;
+    padding: 0 8px !important;
+    font-family: var(--rpg-font-display) !important;
+    font-size: 11.5px !important;
+    letter-spacing: 0.04em;
+    border-color: #c99252 !important;
+}
+
+/* Mana Bar: Arcane Sapphire */
+body.theme-medieval .content-wrapper .rpg-gauge-mana {
+    background:
+        repeating-linear-gradient(90deg, transparent 0%, transparent calc(25% - 1px), rgba(0, 0, 0, 0.24) calc(25% - 1px), rgba(0, 0, 0, 0.24) 25%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.04) 46%, rgba(0, 0, 0, 0.26) 52%, rgba(0, 0, 0, 0.1) 100%),
+        linear-gradient(90deg, #2f6fd9 0%, #193f88 var(--gauge-pct), #0f1626 var(--gauge-pct), #0a0f1a 100%) !important;
+    border-color: #4f74b3 !important;
+}
+body.theme-medieval .content-wrapper .rpg-gauge-mana > .ui-control-content::before {
+    background-color: #a6d1ff;
+}
+
+/* Move Bar: Forest Stamina Emerald */
+body.theme-medieval .content-wrapper .rpg-gauge-move {
+    background:
+        repeating-linear-gradient(90deg, transparent 0%, transparent calc(25% - 1px), rgba(0, 0, 0, 0.22) calc(25% - 1px), rgba(0, 0, 0, 0.22) 25%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0.04) 46%, rgba(0, 0, 0, 0.24) 52%, rgba(0, 0, 0, 0.1) 100%),
+        linear-gradient(90deg, #339958 0%, #1d5d34 var(--gauge-pct), #101f15 var(--gauge-pct), #0a140d 100%) !important;
+    border-color: #4e8760 !important;
+    color: #f4fae9 !important;
+}
+body.theme-medieval .content-wrapper .rpg-gauge-move > .ui-control-content::before {
+    background-color: #a4f0bc;
+}
+
+/* Tick Bar: Burnished Gold Hourglass */
+body.theme-medieval .content-wrapper .rpg-gauge-tick {
+    background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.04) 46%, rgba(0, 0, 0, 0.25) 52%, rgba(0, 0, 0, 0.1) 100%),
+        linear-gradient(90deg, #bf9037 0%, #7d591c var(--gauge-pct), #1d160d var(--gauge-pct), #130e09 100%) !important;
+    border-color: #916f37 !important;
+    color: #fff4da !important;
+}
+body.theme-medieval .content-wrapper .rpg-gauge-tick > .ui-control-content::before {
+    background-color: #ffe29e;
+}
+
+/* Tank & Mob Combat Target Gauges */
+body.theme-medieval .content-wrapper .rpg-gauge-tank {
+    background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(0, 0, 0, 0.22) 100%),
+        linear-gradient(90deg, #2b7b48 0%, #1a4f2d var(--gauge-pct), #2a1414 var(--gauge-pct), #1b0d0d 100%) !important;
+    border-color: var(--rpg-bronze) !important;
+    padding: 0 5px !important;
+    height: 24px !important;
+    opacity: 0.45;
+}
+body.theme-medieval .content-wrapper .rpg-gauge-tank.toggled {
+    opacity: 1 !important;
+    border-color: var(--rpg-gold) !important;
+    box-shadow: 0 0 6px rgba(207, 161, 79, 0.35) !important;
+}
+
+body.theme-medieval .content-wrapper .rpg-gauge-mob {
+    background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(0, 0, 0, 0.24) 100%),
+        linear-gradient(90deg, #a92429 0%, #6b1216 var(--gauge-pct), #191311 var(--gauge-pct), #100c0b 100%) !important;
+    border-color: #6b3532 !important;
+    padding: 0 5px !important;
+    height: 24px !important;
+    opacity: 0.45;
+}
+body.theme-medieval .content-wrapper .rpg-gauge-mob.toggled {
+    opacity: 1 !important;
+    border-color: #e04c4c !important;
+    box-shadow: 0 0 6px rgba(224, 62, 64, 0.45) !important;
+}
+
+/* ==========================================================================
+   OPT-IN LEDGER, PLACEHOLDER CARDS & AREA SCENE VIEWER
+   ========================================================================== */
+body.theme-medieval .rpg-ledger {
+    background:
+        var(--rpg-corner-tl) top 2px left 2px / 9px 9px no-repeat,
+        var(--rpg-corner-tr) top 2px right 2px / 9px 9px no-repeat,
+        var(--rpg-grain),
+        radial-gradient(ellipse at top, rgba(207, 161, 79, 0.09), transparent 70%),
+        linear-gradient(180deg, #1f1711 0%, #130e0a 100%) !important;
+    border: 1px solid var(--rpg-bronze-dark) !important;
+    border-top: 2px solid var(--rpg-bronze) !important;
+    border-radius: 4px;
+    margin: 2px 0 !important;
+    padding: 5px 6px !important;
+    box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.78);
+    color: var(--rpg-parchment) !important;
+}
+
+body.theme-medieval .rpg-pane-card {
+    flex: 1 1 auto;
+    width: 100%;
+    min-height: 120px;
+    box-sizing: border-box;
+    border: 1px solid var(--rpg-bronze) !important;
+    border-radius: 4px;
+    padding: 16px 12px !important;
+    background:
+        var(--rpg-corner-tl) top 3px left 3px / 10px 10px no-repeat,
+        var(--rpg-corner-tr) top 3px right 3px / 10px 10px no-repeat,
+        var(--rpg-corner-bl) bottom 3px left 3px / 10px 10px no-repeat,
+        var(--rpg-corner-br) bottom 3px right 3px / 10px 10px no-repeat,
+        var(--rpg-grain),
+        radial-gradient(ellipse at center, rgba(207, 161, 79, 0.08), transparent 70%),
+        linear-gradient(180deg, #211710 0%, #120d09 100%) !important;
+    box-shadow: inset 0 2px 12px rgba(0, 0, 0, 0.8);
+}
+
+body.theme-medieval .rpg-pane-card > .ui-control-content {
+    display: flex !important;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 6px;
+    font-family: var(--rpg-font-serif) !important;
+    font-size: 13px !important;
+    line-height: 1.4;
+    color: var(--rpg-parchment-muted) !important;
+    white-space: pre-line !important;
+}
+
+body.theme-medieval .rpg-pane-card.rpg-icon > .ui-control-content::before {
+    width: 28px;
+    height: 28px;
+    background-color: var(--rpg-gold-bright);
+    margin-bottom: 4px;
+}
+
+/* Area Scene Viewer Box (between Social & Mapper) */
+body.theme-medieval .rpg-area-box {
+    position: relative;
+    flex: none !important;
+    width: 100%;
+    height: 128px !important;
+    margin: 3px 0 !important;
+    box-sizing: border-box;
+    border-radius: 4px;
+    overflow: hidden;
+    cursor: pointer;
+    border: 1px solid var(--rpg-bronze) !important;
+    background-color: #120d0a;
+    background-image:
+        linear-gradient(180deg, rgba(16, 11, 8, 0.22) 0%, transparent 38%, rgba(14, 9, 6, 0.92) 100%),
+        url(../images/rpg/area-sample.svg);
+    background-size: cover;
+    background-position: center;
+    box-shadow: inset 0 0 14px rgba(0, 0, 0, 0.85), 0 2px 10px rgba(0, 0, 0, 0.72);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+body.theme-medieval .rpg-area-box:hover {
+    border-color: var(--rpg-gold-bright) !important;
+    box-shadow: inset 0 0 14px rgba(0, 0, 0, 0.85), 0 0 10px rgba(207, 161, 79, 0.35);
+}
+
+.rpg-lightbox-card {
+    max-width: 88vw;
+    max-height: 88vh;
+    width: auto;
+}
+
+.rpg-lightbox-body {
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #0d0907;
+}
+
+.rpg-lightbox-body img {
+    max-width: 82vw;
+    max-height: 74vh;
+    object-fit: contain;
+    border-radius: 3px;
+    border: 1px solid #77592d;
+    display: block;
+}
+
+body.theme-medieval .rpg-area-box::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    background: linear-gradient(180deg, rgba(16, 11, 8, 0.22) 0%, transparent 38%, rgba(14, 9, 6, 0.92) 100%);
+}
+
+body.theme-medieval .rpg-area-box::after {
+    content: "";
+    position: absolute;
+    inset: 3px;
+    pointer-events: none;
+    z-index: 2;
+    background:
+        var(--rpg-corner-tl) top left / 11px 11px no-repeat,
+        var(--rpg-corner-tr) top right / 11px 11px no-repeat,
+        var(--rpg-corner-bl) bottom left / 11px 11px no-repeat,
+        var(--rpg-corner-br) bottom right / 11px 11px no-repeat;
+}
+
+body.theme-medieval .rpg-area-box > img.rpg-area-photo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    z-index: 0;
+    pointer-events: none;
+}
+
+body.theme-medieval .rpg-area-box > .ui-control-content {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 3;
+    padding: 5px 9px;
+    font-family: var(--rpg-font-display) !important;
+    font-size: 11px !important;
+    font-weight: 700;
+    color: var(--rpg-gold-bright) !important;
+    letter-spacing: 0.05em;
+    text-align: left;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.98);
+    white-space: nowrap !important;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* ==========================================================================
+   DOCKED & MODAL WINDOWS: ORNATE MEDIEVAL FRAMES & HERALDIC HEADERS
+   ========================================================================== */
+body.theme-medieval .jqx-window {
+    background:
+        var(--rpg-grain),
+        linear-gradient(180deg, #221811 0%, #150f0b 100%) !important;
+    border: 1px solid var(--rpg-bronze) !important;
+    box-shadow: 0 8px 26px rgba(0, 0, 0, 0.9), inset 0 0 0 1px rgba(245, 209, 130, 0.14) !important;
+    border-radius: 4px;
+}
+
+body.theme-medieval .jqx-window .jqx-widget-content {
+    background-color: #15100c !important;
+    color: var(--rpg-parchment) !important;
+}
+
+body.theme-medieval .jqx-window-header,
+body.theme-medieval .content-wrapper .jqx-window-header {
+    background:
+        var(--rpg-grain),
+        linear-gradient(180deg, #3a291c 0%, #241911 58%, #18100b 100%) !important;
+    border-bottom: 1px solid var(--rpg-bronze) !important;
+    border-top: 1px solid rgba(245, 209, 130, 0.24) !important;
+    color: var(--rpg-gold-bright) !important;
+    font-family: var(--rpg-font-display) !important;
+    font-size: 11px !important;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    padding: 4px 7px !important;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.95) !important;
+    box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.6);
+}
+
+body.theme-medieval .content-wrapper .customWindow {
+    border: 1px solid var(--rpg-bronze) !important;
+    border-radius: 4px;
+    margin-bottom: 4px;
+    overflow: hidden;
+    box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.75), 0 2px 6px rgba(0, 0, 0, 0.55);
+}
+
+/* Thematic Icons on Docked Window Headers */
+body.theme-medieval [id^="window-dock-"] .jqx-window-header > div:first-child {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+body.theme-medieval #window-dock-Social .jqx-window-header > div:first-child::before,
+body.theme-medieval #window-dock-Mapper .jqx-window-header > div:first-child::before,
+body.theme-medieval #window-dock-Gruppo .jqx-window-header > div:first-child::before,
+body.theme-medieval #window-dock-Group-Tell .jqx-window-header > div:first-child::before,
+body.theme-medieval #window-dock-Logs .jqx-window-header > div:first-child::before {
+    content: "";
+    display: inline-block;
+    width: 13px;
+    height: 13px;
+    flex-shrink: 0;
+    background-color: var(--rpg-gold-bright);
+    -webkit-mask-position: center;
+    -webkit-mask-size: contain;
+    -webkit-mask-repeat: no-repeat;
+    mask-position: center;
+    mask-size: contain;
+    mask-repeat: no-repeat;
+}
+
+body.theme-medieval #window-dock-Social .jqx-window-header > div:first-child::before,
+body.theme-medieval #window-dock-Logs .jqx-window-header > div:first-child::before {
+    -webkit-mask-image: url(../images/rpg/scroll.svg);
+    mask-image: url(../images/rpg/scroll.svg);
+}
+body.theme-medieval #window-dock-Mapper .jqx-window-header > div:first-child::before {
+    -webkit-mask-image: url(../images/rpg/compass.svg);
+    mask-image: url(../images/rpg/compass.svg);
+}
+body.theme-medieval #window-dock-Gruppo .jqx-window-header > div:first-child::before {
+    -webkit-mask-image: url(../images/rpg/group.svg);
+    mask-image: url(../images/rpg/group.svg);
+}
+body.theme-medieval #window-dock-Group-Tell .jqx-window-header > div:first-child::before {
+    -webkit-mask-image: url(../images/rpg/horn.svg);
+    mask-image: url(../images/rpg/horn.svg);
+}
+
+body.theme-medieval .customWindow .outputText {
+    background:
+        radial-gradient(ellipse at top, rgba(207, 161, 79, 0.04), transparent 55%),
+        linear-gradient(180deg, #100c09 0%, #15100c 100%) !important;
+    border: none !important;
+}
+
+body.theme-medieval .jqx-window input[type=text],
+body.theme-medieval .jqx-window input[type=password],
+body.theme-medieval .jqx-window input[type=number],
+body.theme-medieval .jqx-window select,
+body.theme-medieval .jqx-window textarea {
+    background-color: #140f0b !important;
+    color: var(--rpg-parchment) !important;
+    border: 1px solid var(--rpg-bronze-dark) !important;
+}
+
+body.theme-medieval .jqx-window input:focus,
+body.theme-medieval .jqx-window select:focus,
+body.theme-medieval .jqx-window textarea:focus {
+    border-color: var(--rpg-gold) !important;
+    box-shadow: 0 0 5px rgba(207, 161, 79, 0.35);
+}
+
+body.theme-medieval .jqx-window-content button {
+    background: linear-gradient(180deg, #3e2d1f 0%, #241911 100%) !important;
+    color: var(--rpg-parchment) !important;
+    border: 1px solid var(--rpg-bronze) !important;
+    border-radius: 3px;
+    font-family: var(--rpg-font-display) !important;
+    font-size: 10px;
+    letter-spacing: 0.04em;
+    box-shadow: inset 0 1px 0 rgba(245, 209, 130, 0.22), 0 1px 3px rgba(0, 0, 0, 0.75);
+}
+
+body.theme-medieval .jqx-window-content button:hover {
+    background: linear-gradient(180deg, #543d28 0%, #312115 100%) !important;
+    border-color: var(--rpg-gold-bright) !important;
+    color: var(--rpg-gold-bright) !important;
+}
+
+/* ==========================================================================
+   MAPPER TOOLBAR, CANVAS & MEDIEVAL FOOTER
+   ========================================================================== */
+body.theme-medieval #window-dock-Mapper .jqx-widget-content {
+    background: #18120d !important;
+}
+
+body.theme-medieval #window-dock-Mapper canvas {
+    box-shadow: inset 0 0 24px rgba(45, 28, 12, 0.55);
+}
+
+body.theme-medieval .content-wrapper #zonelist {
+    font-family: var(--rpg-font-display) !important;
+    color: var(--rpg-gold-bright) !important;
+    letter-spacing: 0.04em;
+}
+
+body.theme-medieval .content-wrapper #win-Mapper .bottomrow,
+body.theme-medieval .win-Mapper .bottomrow {
+    background:
+        var(--rpg-grain),
+        linear-gradient(180deg, #241911 0%, #140e0a 100%) !important;
+    border: none !important;
+    border-top: 1px solid var(--rpg-bronze) !important;
+    border-radius: 0 !important;
+    box-shadow: inset 0 1px 0 rgba(245, 209, 130, 0.16) !important;
+    padding: 3px 8px !important;
+    min-height: 22px;
+}
+
+body.theme-medieval .content-wrapper #win-Mapper #mapmessage,
+body.theme-medieval #win-Mapper #mapmessage {
+    font-family: var(--rpg-font-serif) !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    line-height: 20px !important;
+    padding: 1px 6px !important;
+    letter-spacing: 0.03em;
+    color: var(--rpg-parchment) !important;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.95);
+}
+
+body.theme-medieval .content-wrapper #win-Mapper .menuBar li {
+    color: var(--rpg-parchment-muted) !important;
+}
+
+body.theme-medieval .content-wrapper #win-Mapper .menuBar li:hover {
+    color: var(--rpg-gold-bright) !important;
+}
+
+body.theme-medieval .mappertoolbox {
+    background: linear-gradient(180deg, #2b1f15 0%, #17100b 100%) !important;
+    border: 1px solid var(--rpg-bronze) !important;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.85);
+}
+
+/* ==========================================================================
+   SECONDARY MODAL WINDOWS POLISH (Profiles, Triggers, Aliases, Help, Numpad,
+   Layout Editor, Voice, Tabs, Listbox, Dropdowns, Trees)
+   ========================================================================== */
+body.theme-medieval .jqx-window ul {
+    box-shadow: 0 0 1px 0 rgba(207, 161, 79, 0.55), -1px -1px 1px 0 rgba(119, 89, 45, 0.55) inset !important;
+}
+
+body.theme-medieval .jqx-window ul:hover {
+    box-shadow: 0 0 2px 0 rgba(245, 209, 130, 0.65), -1px -1px 2px 0 rgba(207, 161, 79, 0.5) inset !important;
+}
+
+body.theme-medieval .jqx-listbox,
+body.theme-medieval .jqx-dropdownlist-state-normal,
+body.theme-medieval .jqx-tree,
+body.theme-medieval .jqx-grid,
+body.theme-medieval ul.select {
+    background-color: #140f0b !important;
+    border-color: var(--rpg-bronze-dark) !important;
+    color: var(--rpg-parchment) !important;
+}
+
+body.theme-medieval .jqx-dropdownlist-state-focus,
+body.theme-medieval .jqx-dropdownlist-state-hover {
+    border-color: var(--rpg-gold) !important;
+}
+
+body.theme-medieval .jqx-listitem-state-hover,
+body.theme-medieval .jqx-tree-item-hover,
+body.theme-medieval ul.select li:hover {
+    background: rgba(207, 161, 79, 0.18) !important;
+    border-color: rgba(207, 161, 79, 0.45) !important;
+    color: var(--rpg-gold-bright) !important;
+}
+
+body.theme-medieval .jqx-listitem-state-selected,
+body.theme-medieval .jqx-tree-item-selected,
+body.theme-medieval ul.select li.selected {
+    background: linear-gradient(90deg, rgba(148, 27, 32, 0.65), rgba(168, 122, 38, 0.42)) !important;
+    border-color: var(--rpg-gold) !important;
+    color: #fff6dc !important;
+}
+
+body.theme-medieval .jqx-tabs-header,
+body.theme-medieval .jqx-widget-header {
+    background: linear-gradient(180deg, #2c2016 0%, #1a130d 100%) !important;
+    border-color: var(--rpg-bronze-dark) !important;
+    color: var(--rpg-parchment) !important;
+}
+
+body.theme-medieval .jqx-tabs-title-selected-top,
+body.theme-medieval .jqx-tabs-title-selected-top-metrodark,
+body.theme-medieval .jqx-tabs-title-selected-bottom,
+body.theme-medieval .jqx-tabs-title-selected-bottom-metrodark {
+    background: linear-gradient(180deg, #523b1c 0%, #2b1e0e 100%) !important;
+    border-color: var(--rpg-gold) !important;
+    color: var(--rpg-gold-bright) !important;
+}
+
+body.theme-medieval .jqx-splitter-splitbar-horizontal,
+body.theme-medieval .jqx-splitter-splitbar-vertical {
+    background: var(--rpg-bronze-dark) !important;
+    border-color: var(--rpg-bronze) !important;
+}
+
+body.theme-medieval .jqx-window label {
+    color: var(--rpg-parchment) !important;
+    opacity: 0.9;
+}
+
+/* Help Window */
+body.theme-medieval #helpIndex,
+body.theme-medieval #helpIndexInner {
+    background-color: #140f0b !important;
+    border-right: 1px solid var(--rpg-bronze-dark);
+}
+
+body.theme-medieval #helpContent {
+    color: var(--rpg-parchment);
+}
+
+body.theme-medieval #helpContent a,
+body.theme-medieval #helpIndex a {
+    color: var(--rpg-gold-bright) !important;
+}
+
+body.theme-medieval #helpContent blockquote {
+    background: #1f1710 !important;
+    border-left: 4px solid var(--rpg-gold) !important;
+    color: var(--rpg-parchment) !important;
+}
+
+body.theme-medieval #helpContent table {
+    border-color: var(--rpg-bronze-dark) !important;
+}
+
+body.theme-medieval #helpContent table th {
+    background-color: #2e2116 !important;
+    color: var(--rpg-gold-bright) !important;
+}
+
+body.theme-medieval #helpContent pre {
+    background: #0e0a07 !important;
+    border: 1px solid var(--rpg-bronze-dark);
+}
+
+/* Numpad Config Window */
+body.theme-medieval .numpad > .key {
+    background: linear-gradient(180deg, #2d2118 0%, #1a130d 100%) !important;
+    border: 1px solid var(--rpg-bronze) !important;
+    color: var(--rpg-parchment) !important;
+    box-shadow: inset 0 1px 0 rgba(245, 209, 130, 0.16), 0 2px 5px rgba(0, 0, 0, 0.7);
+}
+
+body.theme-medieval .numpad > .key:hover {
+    background: linear-gradient(180deg, #423020 0%, #261b12 100%) !important;
+    border-color: var(--rpg-gold-bright) !important;
+    color: var(--rpg-gold-bright) !important;
+}
+
+body.theme-medieval .numpad > .key.selected {
+    background: linear-gradient(180deg, #6e4e20 0%, #3d2a0f 100%) !important;
+    border-color: var(--rpg-gold-bright) !important;
+    color: #fff6dc !important;
+}
+
+/* Voice Chat Window */
+body.theme-medieval .voicetoolbar {
+    background: linear-gradient(180deg, #2b1f15 0%, #19120c 100%) !important;
+    border-bottom: 1px solid var(--rpg-bronze-dark);
+}
+
+body.theme-medieval .rooms > span,
+body.theme-medieval .user {
+    background-color: #1b140e !important;
+    border-color: var(--rpg-bronze-dark) !important;
+    color: var(--rpg-parchment) !important;
+}
+
+body.theme-medieval .rooms span.toggled {
+    background: linear-gradient(180deg, #523b1c 0%, #2c1f0e 100%) !important;
+    border-color: var(--rpg-gold) !important;
+    color: var(--rpg-gold-bright) !important;
+}
+
+/* Layout Editor Preview Elements */
+body.theme-medieval .uielement {
+    background-color: rgba(45, 33, 22, 0.75) !important;
+    border-color: var(--rpg-bronze) !important;
+    color: var(--rpg-parchment) !important;
+}
+
+body.theme-medieval .uielement.selected {
+    background-color: rgba(168, 122, 38, 0.42) !important;
+    border-color: var(--rpg-gold-bright) !important;
+}
+
+body.theme-medieval .jqx-tree .jqx-disableselect > div {
+    color: var(--rpg-parchment-muted) !important;
+}
+
+/* Notifications: Wax-Sealed Dark Parchment Toasts */
+body.theme-medieval .jqx-notification-info {
+    background:
+        var(--rpg-grain),
+        linear-gradient(180deg, #2f2217 0%, #1b140e 100%) !important;
+    border: 1px solid var(--rpg-gold) !important;
+    color: var(--rpg-parchment) !important;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.88);
+}
+
+body.theme-medieval .jqx-notification-warning {
+    background:
+        var(--rpg-grain),
+        linear-gradient(180deg, #4b1d18 0%, #2a0f0c 100%) !important;
+    border: 1px solid #d95b43 !important;
+    color: #ffe5cc !important;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.88);
+}
+
+/* Preloader & Gutter Splitters */
+body.theme-medieval .preloading {
+    background: radial-gradient(circle at center, #221710 0%, #0d0907 100%);
+    color: var(--rpg-gold);
+    font-family: var(--rpg-font-display);
+    letter-spacing: 0.08em;
+}
+
+body.theme-medieval .gutter {
+    background-color: var(--rpg-bronze) !important;
+}
