@@ -560,6 +560,13 @@ body.theme-medieval .rpg-portrait-race-brownie          { background-image: url(
 body.theme-medieval .rpg-portrait-race-scimmia          { background-image: url(../images/rpg/portraits/race_scimmia.jpg); }
 body.theme-medieval .rpg-portrait-race-goblin           { background-image: url(../images/rpg/portraits/race_goblin.jpg); }
 body.theme-medieval .rpg-portrait-race-halfling         { background-image: url(../images/rpg/portraits/race_halfling.jpg); }
+body.theme-medieval .rpg-portrait-race-panda            { background-image: url(../images/rpg/portraits/race_panda.jpg); }
+body.theme-medieval .rpg-portrait-race-mindflayer       { background-image: url(../images/rpg/portraits/race_mindflayer.jpg); }
+body.theme-medieval .rpg-portrait-race-titano           { background-image: url(../images/rpg/portraits/race_titano.jpg); }
+body.theme-medieval .rpg-portrait-race-puffo            { background-image: url(../images/rpg/portraits/race_puffo.jpg); }
+body.theme-medieval .rpg-portrait-race-skexie           { background-image: url(../images/rpg/portraits/race_skexie.jpg); }
+body.theme-medieval .rpg-portrait-race-elfo-oscuro      { background-image: url(../images/rpg/portraits/race_elfo_oscuro.jpg); }
+body.theme-medieval .rpg-portrait-race-uomo-lucertola   { background-image: url(../images/rpg/portraits/race_uomo_lucertola.jpg); }
 
 /* Female Reincarnable Race Portrait Presets */
 body.theme-medieval .rpg-portrait-race-elfo-f           { background-image: url(../images/rpg/portraits/race_elfo_f.jpg); }
