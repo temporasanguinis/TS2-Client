@@ -1,5 +1,5 @@
 {
-  "default": "images/rpg/area-sample.svg",
+  "default": "images/rpg/area-default.jpg",
   "zones": {
     "1": {
       "name": "La citta' di Midia",
@@ -23,7 +23,7 @@
     },
     "6": {
       "name": "Stabh's forgotten realms",
-      "image": ""
+      "image": "https://cdn.temporasanguinis.it/stabh.png"
     },
     "7": {
       "name": "Castel Destino (by Dryden)",
@@ -35,7 +35,7 @@
     },
     "9": {
       "name": "L'arena di Felix (Trad. by Kiruna)",
-      "image": ""
+      "image": "https://cdn.temporasanguinis.it/strutture\\felix.png"
     },
     "10": {
       "name": "Il laboratorio alchemico di Blackmouth (Trad. by Tyrant)",
@@ -91,15 +91,15 @@
     },
     "25": {
       "name": "Spiderhaunt di Celestian (trad. by Ash)",
-      "image": ""
+      "image": "https://cdn.temporasanguinis.it/foreste\\forestabuia7.jpg"
     },
     "26": {
       "name": "Darkenwood (Trad. by Tyrant)",
-      "image": ""
+      "image": "https://cdn.temporasanguinis.it/boscopini3.jpg"
     },
     "27": {
       "name": "Il regno di Aryador (by Aryhann)",
-      "image": ""
+      "image": "https://cdn.temporasanguinis.it/citta\\aryador.png"
     },
     "28": {
       "name": "Il fiume di Midia",
@@ -115,7 +115,7 @@
     },
     "35": {
       "name": "L'isola del destino di Vilian (Trad. by Martinus)",
-      "image": ""
+      "image": "https://cdn.temporasanguinis.it/strutture\\isoladestino.png"
     },
     "36": {
       "name": "I Cavalieri del Destino",
@@ -135,11 +135,11 @@
     },
     "41": {
       "name": "Le miniere di Falrhun (Trad. by Kiruna)",
-      "image": ""
+      "image": "https://cdn.temporasanguinis.it/falrhun.png"
     },
     "42": {
       "name": "Castel Mistamere (Trad. by Draman)",
-      "image": ""
+      "image": "https://cdn.temporasanguinis.it/castelloneve.jpg"
     },
     "43": {
       "name": "Gilda degli Eroi",
@@ -151,19 +151,19 @@
     },
     "46": {
       "name": "La giungla del culto del serpente",
-      "image": ""
+      "image": "https://cdn.temporasanguinis.it/giungla2.jpg"
     },
     "49": {
       "name": "Il tempio oscuro (by Logan)",
-      "image": ""
+      "image": "https://cdn.temporasanguinis.it/tempiooscuro2.jpg"
     },
     "50": {
       "name": "Alberone",
-      "image": ""
+      "image": "https://cdn.temporasanguinis.it/foreste\\alberone.png"
     },
     "51": {
       "name": "La foresta di Rhowyn",
-      "image": ""
+      "image": "https://cdn.temporasanguinis.it/rhowyn1.jpg"
     },
     "52": {
       "name": "Il castello di Camelot (by Dryden)",
@@ -171,7 +171,7 @@
     },
     "53": {
       "name": "I possedimenti del Barone Etnegar",
-      "image": ""
+      "image": "https://cdn.temporasanguinis.it/strutture\\etnegar.png"
     },
     "54": {
       "name": "Il grande deserto dell'est",
@@ -179,23 +179,23 @@
     },
     "55": {
       "name": "Asgard",
-      "image": ""
+      "image": "https://cdn.temporasanguinis.it/strutture\\asgard.png"
     },
     "58": {
       "name": "La torre delle viverne (Trad. by Rayden)",
-      "image": ""
+      "image": "https://cdn.temporasanguinis.it/strutture\\viverne.png"
     },
     "59": {
       "name": "Le estensioni del Tempio di Midia",
-      "image": ""
+      "image": "https://cdn.temporasanguinis.it/santuari\\tempio6.jpg"
     },
     "60": {
       "name": "I Campi d'Addestramento",
-      "image": ""
+      "image": "https://cdn.temporasanguinis.it/strutture\\campiarena.png"
     },
     "61": {
       "name": "L'Arena",
-      "image": ""
+      "image": "https://cdn.temporasanguinis.it/strutture\\arena.png"
     },
     "62": {
       "name": "Gilda dei Gladiatori",
@@ -235,7 +235,7 @@
     },
     "73": {
       "name": "Rayden's Castle Black Heart",
-      "image": ""
+      "image": "https://cdn.temporasanguinis.it/strutture\\blackheart.png"
     },
     "74": {
       "name": "Ingresso e Castello di Tricksty",
@@ -243,7 +243,7 @@
     },
     "75": {
       "name": "I crepacci dei giganti dei ghiacci (by Tyrant)",
-      "image": ""
+      "image": "https://cdn.temporasanguinis.it/crepacci2.jpg"
     },
     "76": {
       "name": "Gilda delle Amazzoni",
@@ -251,11 +251,11 @@
     },
     "77": {
       "name": "Ingresso Valle dei Maghi",
-      "image": ""
+      "image": "https://cdn.temporasanguinis.it/strutture\\terrearide.png"
     },
     "78": {
       "name": "L'Avamposto di Giove",
-      "image": ""
+      "image": "https://cdn.temporasanguinis.it/strutture\\giove.png"
     },
     "79": {
       "name": "La vecchia citta' di Thalos",
@@ -267,11 +267,11 @@
     },
     "81": {
       "name": "La valle maledetta (by Tyrant)",
-      "image": ""
+      "image": "https://cdn.temporasanguinis.it/palude.jpg"
     },
     "82": {
       "name": "Il tempio del dio dimenticato (by Dryden)",
-      "image": ""
+      "image": "https://cdn.temporasanguinis.it/diodimenticato.jpg"
     },
     "83": {
       "name": "La piramide maledetta di Akin-Ra (Trad. by Tyrant)",
@@ -291,7 +291,7 @@
     },
     "87": {
       "name": "La Valle di Myrran by Fulgore",
-      "image": ""
+      "image": "https://cdn.temporasanguinis.it/valle1.jpg"
     },
     "88": {
       "name": "La tenuta nera (by Fulgore)",
@@ -315,15 +315,15 @@
     },
     "93": {
       "name": "La terra dei quickling",
-      "image": ""
+      "image": "https://cdn.temporasanguinis.it/foresta4.jpg"
     },
     "94": {
       "name": "La terra capovolta (Trad. by Tyrant)",
-      "image": ""
+      "image": "https://cdn.temporasanguinis.it/roo5.jpg"
     },
     "95": {
       "name": "Wonderland",
-      "image": ""
+      "image": "https://cdn.temporasanguinis.it/strutture\\wonderland.png"
     },
     "97": {
       "name": "La Foresta degli elfi (Trad. by Martinus)",
@@ -331,7 +331,7 @@
     },
     "98": {
       "name": "Medness",
-      "image": ""
+      "image": "https://cdn.temporasanguinis.it/medness\\medness3.jpg"
     },
     "99": {
       "name": "Gilda dei Pazzi",
@@ -339,7 +339,7 @@
     },
     "100": {
       "name": "La fortezza dei giganti delle colline",
-      "image": ""
+      "image": "https://cdn.temporasanguinis.it/fortezzagiganti1.jpg"
     },
     "101": {
       "name": "Il castello maledetto di Adamant",
@@ -347,7 +347,7 @@
     },
     "102": {
       "name": "Le Terre del Grande Lag",
-      "image": ""
+      "image": "https://cdn.temporasanguinis.it/strutture\\lag.png"
     },
     "103": {
       "name": "La cittadella delle nuvole (by Radagast)",
@@ -363,7 +363,7 @@
     },
     "106": {
       "name": "Rhyiana (Trad. by Tyrant)",
-      "image": ""
+      "image": "https://cdn.temporasanguinis.it/strutture\\rhyiana.png"
     },
     "107": {
       "name": "Fortezza Astrale",
@@ -375,7 +375,7 @@
     },
     "109": {
       "name": "Nightingale's Utopya",
-      "image": ""
+      "image": "https://cdn.temporasanguinis.it/strutture\\villaggio.png"
     },
     "111": {
       "name": "Atlantide, The Lost World (by Mordor)",
@@ -407,11 +407,11 @@
     },
     "118": {
       "name": "Il sentiero tra le colline (Trad by Auriel)",
-      "image": "valle.jpg"
+      "image": "https://cdn.temporasanguinis.it/valle.jpg"
     },
     "119": {
       "name": "Caverne Sotterranee (Trad. by Rayden)",
-      "image": ""
+      "image": "https://cdn.temporasanguinis.it/foreste\\caverna13.jpg"
     },
     "121": {
       "name": "Il regno dei nani di Gilimdor (Trad. by Nalith)",
@@ -423,11 +423,11 @@
     },
     "123": {
       "name": "la Foresta Misteriosa (trad by Gambit)",
-      "image": ""
+      "image": "https://cdn.temporasanguinis.it/foreste\\forestabuia4.jpg"
     },
     "124": {
       "name": "Ade (tradotta da Gothic)",
-      "image": ""
+      "image": "https://cdn.temporasanguinis.it/strutture\\ade.png"
     },
     "125": {
       "name": "il Monte Olimpo",
@@ -435,23 +435,23 @@
     },
     "127": {
       "name": "Il liv. inf. delle fogne",
-      "image": ""
+      "image": "https://cdn.temporasanguinis.it/fogne\\fogne4.jpg"
     },
     "128": {
       "name": "Le gallerie del sottomondo (Trad. by Tyrant)",
-      "image": ""
+      "image": "https://cdn.temporasanguinis.it/fogne\\fogne23.jpg"
     },
     "129": {
       "name": "Labirinto Fogne",
-      "image": ""
+      "image": "https://cdn.temporasanguinis.it/fogne\\fogne29.jpg"
     },
     "130": {
       "name": "La foresta di Sommerlund (by Tyrant)",
-      "image": ""
+      "image": "https://cdn.temporasanguinis.it/foreste\\bosco34.jpg"
     },
     "131": {
       "name": "Il Regno di Diebs (by Fulgore)",
-      "image": ""
+      "image": "https://cdn.temporasanguinis.it/strutture\\diebs.png"
     },
     "132": {
       "name": "L'antro degli esperimenti (by Tyrant)",
@@ -467,7 +467,7 @@
     },
     "136": {
       "name": "La foresta di Mirkwood (Trad. by Nalith)",
-      "image": ""
+      "image": "https://cdn.temporasanguinis.it/strutture\\mirkwood.png"
     },
     "137": {
       "name": "Dryden's Evil Church",
@@ -475,7 +475,7 @@
     },
     "139": {
       "name": "Il tempio dei Druidi Banditi (Trad. by Tyrant)",
-      "image": ""
+      "image": "https://cdn.temporasanguinis.it/druidibanditi.jpg"
     },
     "140": {
       "name": "Le caverne dei trogloditi (Trad. by Nalith)",
@@ -495,11 +495,11 @@
     },
     "145": {
       "name": "Il boschetto",
-      "image": ""
+      "image": "https://cdn.temporasanguinis.it/namor.jpg"
     },
     "146": {
       "name": "Sotto la Scacchiera",
-      "image": ""
+      "image": "https://cdn.temporasanguinis.it/campiarena\\sotterraneiarena10.png"
     },
     "147": {
       "name": "Piramide dei serpenti - parte alta",
@@ -511,7 +511,7 @@
     },
     "149": {
       "name": "L'avamposto abbandonato di Rhyodin (Trad. by Stellos, Kiruna & Nalith)",
-      "image": ""
+      "image": "https://cdn.temporasanguinis.it/strutture\\rhyodin.png"
     },
     "150": {
       "name": "Cavalieri dello Zodiaco (by Tornado)",
@@ -523,7 +523,7 @@
     },
     "152": {
       "name": "Moria livelli 3-4",
-      "image": ""
+      "image": "https://cdn.temporasanguinis.it/midia\\caverna8.jpg"
     },
     "153": {
       "name": "Le Terre Libere di Uhmea",
@@ -547,7 +547,7 @@
     },
     "159": {
       "name": "La torre di Isengard (by Ashur e Auriel)",
-      "image": ""
+      "image": "https://cdn.temporasanguinis.it/strutture\\isengard.png"
     },
     "161": {
       "name": "Corno Tozzo",
@@ -599,7 +599,7 @@
     },
     "186": {
       "name": "Il bosco dei druidi di Namor (Trad. by Stellos)",
-      "image": ""
+      "image": "https://cdn.temporasanguinis.it/namor.jpg"
     },
     "187": {
       "name": "La terra incantata di Naiti (by Nis)",
@@ -651,7 +651,7 @@
     },
     "205": {
       "name": "La Tomba di Lilith",
-      "image": ""
+      "image": "https://cdn.temporasanguinis.it/cripta10.jpg"
     },
     "206": {
       "name": "La baia grande di Targis (By Nalith)",

@@ -83,12 +83,13 @@ body.theme-medieval ::-webkit-scrollbar-button:single-button:horizontal:incremen
    ========================================================================== */
 body.theme-medieval #menuBar {
     background:
+        url(../images/rpg/ts-emblem.png) left 8px center / 20px 20px no-repeat,
         var(--rpg-grain),
         linear-gradient(180deg, #2d2117 0%, #1a130d 65%, #110c08 100%) !important;
     border-bottom: 1px solid var(--rpg-bronze) !important;
     box-shadow: 0 3px 14px rgba(0, 0, 0, 0.88), inset 0 -1px 0 rgba(245, 209, 130, 0.28);
     color: var(--rpg-parchment) !important;
-    padding: 2px 8px;
+    padding: 2px 8px 2px 34px;
 }
 
 body.theme-medieval #menuBar > ul > li {
@@ -539,8 +540,34 @@ body.theme-medieval .rpg-portrait-druido-f       { background-image: url(../imag
 body.theme-medieval .rpg-portrait-ranger-f       { background-image: url(../images/rpg/portraits/ranger_f.jpg); }
 body.theme-medieval .rpg-portrait-monaco-f       { background-image: url(../images/rpg/portraits/monaco_f.jpg); }
 body.theme-medieval .rpg-portrait-paladino-f     { background-image: url(../images/rpg/portraits/paladino_f.jpg); }
-body.theme-medieval .rpg-portrait-antipaladino-f { background-image: url(../images/rpg/portraits/antipaladino_f.svg); }
-body.theme-medieval .rpg-portrait-bardo-f        { background-image: url(../images/rpg/portraits/bardo_f.svg); }
+body.theme-medieval .rpg-portrait-antipaladino-f { background-image: url(../images/rpg/portraits/antipaladino_f.jpg); }
+body.theme-medieval .rpg-portrait-bardo-f        { background-image: url(../images/rpg/portraits/bardo_f.jpg); }
+
+/* Reincarnable Race Portrait Presets */
+body.theme-medieval .rpg-portrait-race-elfo             { background-image: url(../images/rpg/portraits/race_elfo.jpg); }
+body.theme-medieval .rpg-portrait-race-umano            { background-image: url(../images/rpg/portraits/race_umano.jpg); }
+body.theme-medieval .rpg-portrait-race-nano             { background-image: url(../images/rpg/portraits/race_nano.jpg); }
+body.theme-medieval .rpg-portrait-race-gnomo            { background-image: url(../images/rpg/portraits/race_gnomo.jpg); }
+body.theme-medieval .rpg-portrait-race-orco             { background-image: url(../images/rpg/portraits/race_orco.jpg); }
+body.theme-medieval .rpg-portrait-race-troll            { background-image: url(../images/rpg/portraits/race_troll.jpg); }
+body.theme-medieval .rpg-portrait-race-gigante          { background-image: url(../images/rpg/portraits/race_gigante.jpg); }
+body.theme-medieval .rpg-portrait-race-gigante-fuoco    { background-image: url(../images/rpg/portraits/race_gigante_fuoco.jpg); }
+body.theme-medieval .rpg-portrait-race-gigante-ghiaccio { background-image: url(../images/rpg/portraits/race_gigante_ghiaccio.jpg); }
+body.theme-medieval .rpg-portrait-race-gigante-tempeste { background-image: url(../images/rpg/portraits/race_gigante_tempeste.jpg); }
+body.theme-medieval .rpg-portrait-race-angelo           { background-image: url(../images/rpg/portraits/race_angelo.jpg); }
+body.theme-medieval .rpg-portrait-race-demone           { background-image: url(../images/rpg/portraits/race_demone.jpg); }
+body.theme-medieval .rpg-portrait-race-brownie          { background-image: url(../images/rpg/portraits/race_brownie.jpg); }
+body.theme-medieval .rpg-portrait-race-scimmia          { background-image: url(../images/rpg/portraits/race_scimmia.jpg); }
+body.theme-medieval .rpg-portrait-race-goblin           { background-image: url(../images/rpg/portraits/race_goblin.jpg); }
+body.theme-medieval .rpg-portrait-race-halfling         { background-image: url(../images/rpg/portraits/race_halfling.jpg); }
+
+/* Female Reincarnable Race Portrait Presets */
+body.theme-medieval .rpg-portrait-race-elfo-f           { background-image: url(../images/rpg/portraits/race_elfo_f.jpg); }
+body.theme-medieval .rpg-portrait-race-umano-f          { background-image: url(../images/rpg/portraits/race_umano_f.jpg); }
+body.theme-medieval .rpg-portrait-race-nano-f           { background-image: url(../images/rpg/portraits/race_nano_f.jpg); }
+body.theme-medieval .rpg-portrait-race-gnomo-f          { background-image: url(../images/rpg/portraits/race_gnomo_f.jpg); }
+body.theme-medieval .rpg-portrait-race-halfling-f       { background-image: url(../images/rpg/portraits/race_halfling_f.jpg); }
+body.theme-medieval .rpg-portrait-race-angelo-f         { background-image: url(../images/rpg/portraits/race_angelo_f.jpg); }
 
 body.theme-medieval .rpg-hero-info {
     flex: 1 1 auto;
@@ -1500,7 +1527,7 @@ body.theme-medieval .rpg-area-box {
     background-color: #120d0a;
     background-image:
         linear-gradient(180deg, rgba(16, 11, 8, 0.22) 0%, transparent 38%, rgba(14, 9, 6, 0.92) 100%),
-        url(../images/rpg/area-sample.svg);
+        url(../images/rpg/area-default.jpg);
     background-size: cover;
     background-position: center;
     box-shadow: inset 0 0 14px rgba(0, 0, 0, 0.85), 0 2px 10px rgba(0, 0, 0, 0.72);
@@ -1952,7 +1979,9 @@ body.theme-medieval .jqx-notification-warning {
 
 /* Preloader & Gutter Splitters */
 body.theme-medieval .preloading {
-    background: radial-gradient(circle at center, #221710 0%, #0d0907 100%);
+    background:
+        url(../images/rpg/ts-emblem.png) center calc(50% - 56px) / 72px 72px no-repeat,
+        radial-gradient(circle at center, #221710 0%, #0d0907 100%);
     color: var(--rpg-gold);
     font-family: var(--rpg-font-display);
     letter-spacing: 0.08em;
