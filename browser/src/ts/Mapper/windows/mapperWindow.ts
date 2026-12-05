@@ -1,4 +1,4 @@
-import { ExitDir, Favorite, MapDatabase, Mapper, MapperOptions, MapVersion, Room, RoomExit, Zone } from "../mapper";
+import { ExitDir, Favorite, MapDatabase, Mapper, MapperOptions, MapStyle, MapVersion, Room, RoomExit, Zone } from "../mapper";
 import { Messagebox, MessageboxResult, messagebox, Button, Notification } from "../../App/messagebox";
 import { isNumeric } from "jquery";
 import { IBaseWindow, WindowManager } from "../../App/windowManager";
@@ -284,6 +284,14 @@ export class MapperWindow implements IBaseWindow {
                                         <li class='custom jqx-item jqx-menu-item jqx-rc-all' role='menuitem'>&lt;nesuno&gt;</li> 
                                     </ul>
                                 </li>
+                                <li id="mapStyleMenu" class='custom'>Stile mappa
+                                    <ul class='custom'>
+                                        <li class='custom' data-option-type="mapper" data-option-name="style-auto">Automatico (da tema)</li>
+                                        <li class='custom' data-option-type="mapper" data-option-name="style-classic">Classico</li>
+                                        <li class='custom' data-option-type="mapper" data-option-name="style-parchment">Pergamena</li>
+                                        <li class='custom' data-option-type="mapper" data-option-name="style-rpg-tiles">RPG Top-Down (Tiles)</li>
+                                    </ul>
+                                </li>
                                 <li  class='custom' data-option-type="mapper" data-option-name="legend">Leggenda</li>
                                 <li type='separator'></li>
                                 <li  class='custom' data-option-type="mapper" data-option-name="info">Informazioni</li>
@@ -376,6 +384,7 @@ export class MapperWindow implements IBaseWindow {
         this.$zoneList = $("#zonelist", this.$win);
         <JQuery>((<any>this.$zoneList)).jqxDropDownList({autoItemsHeight: false,searchMode:'containsignorecase', width:'100%',filterable:true, itemHeight: 20, filterPlaceHolder:'Filtra per nome:',scrollBarSize:8});
         mnu.jqxMenu('setItemOpenDirection', 'favorites', 'left', 'up');
+        mnu.jqxMenu('setItemOpenDirection', 'mapStyleMenu', 'left', 'up');
         this.$zoom = $("#zoom", this.$win);
         this.$level = $("#level", this.$win);
         
@@ -883,6 +892,18 @@ export class MapperWindow implements IBaseWindow {
                     case "export":
                         this.exportImage()
                         break;
+                    case "style-auto":
+                    case "style-classic":
+                    case "style-parchment":
+                    case "style-rpg-tiles": {
+                        const newStyle = name.replace("style-", "") as MapStyle;
+                        this.mapper.getOptions().mapStyle = newStyle;
+                        this.mapper.saveOptions();
+                        if (this.drawing) {
+                            this.drawing.refresh();
+                        }
+                        break;
+                    }
                     case "sync":
                         this.roomSeen = false
                         this.requestRemap = false
@@ -1171,6 +1192,7 @@ nel canale #mappe del Discord di Tempora Sanguinis.`, "display: block;unicode-bi
                         zone.imageOffset = z.imageOffset
                         zone.image = z.image
                         zone.musicUrl = z.musicUrl
+                        zone.tileset = z.tileset
                         this.mapper.saveZone(zone) 
                         this.mapper.zoneId = zone.id
                         this.mapper.OnZonesListChanged()
