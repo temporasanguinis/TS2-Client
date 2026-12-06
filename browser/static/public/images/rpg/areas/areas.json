@@ -1,0 +1,1183 @@
+{
+  "default": "images/rpg/area-default.jpg",
+  "zones": {
+    "1": {
+      "name": "La citta' di Midia",
+      "image": "https://cdn.temporasanguinis.it/midia/midia18.jpg"
+    },
+    "2": {
+      "name": "HAON-DOR-LIGHT",
+      "image": "https://cdn.temporasanguinis.it/foreste/bosco34.jpg"
+    },
+    "3": {
+      "name": "Le antiche terre greche",
+      "image": "https://cdn.temporasanguinis.it/grecia/grecia21.jpg"
+    },
+    "4": {
+      "name": "Morrowindl Ingresso (by Gabriel)",
+      "image": "https://cdn.temporasanguinis.it/morrowindl2.jpg"
+    },
+    "5": {
+      "name": "Daemion's manor",
+      "image": "https://cdn.temporasanguinis.it/daemion.png"
+    },
+    "6": {
+      "name": "Stabh's forgotten realms",
+      "image": "https://cdn.temporasanguinis.it/stabh.png"
+    },
+    "7": {
+      "name": "Castel Destino (by Dryden)",
+      "image": "https://cdn.temporasanguinis.it/casteldestino1.jpg"
+    },
+    "8": {
+      "name": "La Scacchiera",
+      "image": "https://cdn.temporasanguinis.it/scacchiera.jpg"
+    },
+    "9": {
+      "name": "L'arena di Felix (Trad. by Kiruna)",
+      "image": "https://cdn.temporasanguinis.it/strutture/felix.png"
+    },
+    "10": {
+      "name": "Il laboratorio alchemico di Blackmouth (Trad. by Tyrant)",
+      "image": "https://cdn.temporasanguinis.it/torre1.jpg"
+    },
+    "11": {
+      "name": "La montagna titanica (by Dryden)",
+      "image": "https://cdn.temporasanguinis.it/titanica2.jpg"
+    },
+    "12": {
+      "name": "Il villaggio gitano (Trad. by Rayden)",
+      "image": "https://cdn.temporasanguinis.it/gitani4.jpg"
+    },
+    "15": {
+      "name": "La citta' di New Thalos (Trad. by Gambit)",
+      "image": "https://cdn.temporasanguinis.it/deserto/nuovathalos38.jpg"
+    },
+    "16": {
+      "name": "La fortezza di Kaneloon",
+      "image": "https://cdn.temporasanguinis.it/kaneloon.jpg"
+    },
+    "17": {
+      "name": "Incantevole Foresta by Yeden",
+      "image": "https://cdn.temporasanguinis.it/foreste/bosco31.jpg"
+    },
+    "18": {
+      "name": "Iperborea by AlAzif",
+      "image": "https://cdn.temporasanguinis.it/commoron/commoron17.png"
+    },
+    "19": {
+      "name": "Arctica (Trad. by Tyrant)",
+      "image": "https://cdn.temporasanguinis.it/ghiacci/artica93.jpeg"
+    },
+    "20": {
+      "name": "Krall's ancient sleeping forest",
+      "image": "https://cdn.temporasanguinis.it/krall/krall4.jpg"
+    },
+    "21": {
+      "name": "Le Fogne di Midia",
+      "image": "https://cdn.temporasanguinis.it/fogne/fogne1.jpg"
+    },
+    "22": {
+      "name": "L'abisso dei demoni (Trad. by Rayden)",
+      "image": "https://cdn.temporasanguinis.it/abisso/abisso15.jpg"
+    },
+    "23": {
+      "name": "La fortezza dei giganti del fuoco",
+      "image": "https://cdn.temporasanguinis.it/gigantifuoco2.jpg"
+    },
+    "24": {
+      "name": "Gilda Dei Demoni",
+      "image": ""
+    },
+    "25": {
+      "name": "Spiderhaunt di Celestian (trad. by Ash)",
+      "image": "https://cdn.temporasanguinis.it/foreste/forestabuia7.jpg"
+    },
+    "26": {
+      "name": "Darkenwood (Trad. by Tyrant)",
+      "image": "https://cdn.temporasanguinis.it/boscopini3.jpg"
+    },
+    "27": {
+      "name": "Il regno di Aryador (by Aryhann)",
+      "image": "https://cdn.temporasanguinis.it/citta/aryador.png"
+    },
+    "28": {
+      "name": "Il fiume di Midia",
+      "image": "https://cdn.temporasanguinis.it/fiume5.jpg"
+    },
+    "32": {
+      "name": "La citta' abbandonata di Orshingal (Trad. by Tyrant)",
+      "image": "https://cdn.temporasanguinis.it/cittaabbandonata1.jpg"
+    },
+    "34": {
+      "name": "Mordilnia",
+      "image": "https://cdn.temporasanguinis.it/mordilnia3.jpg"
+    },
+    "35": {
+      "name": "L'isola del destino di Vilian (Trad. by Martinus)",
+      "image": "https://cdn.temporasanguinis.it/strutture/isoladestino.png"
+    },
+    "36": {
+      "name": "I Cavalieri del Destino",
+      "image": ""
+    },
+    "38": {
+      "name": "La parte sud di Midia",
+      "image": "https://cdn.temporasanguinis.it/midia/midiasud13.jpg"
+    },
+    "39": {
+      "name": "Le Terre Meridionali",
+      "image": ""
+    },
+    "40": {
+      "name": "Le terre oscure di Lyth (Trad. by Gothic)",
+      "image": "https://cdn.temporasanguinis.it/lyth3.jpg"
+    },
+    "41": {
+      "name": "Le miniere di Falrhun (Trad. by Kiruna)",
+      "image": "https://cdn.temporasanguinis.it/falrhun.png"
+    },
+    "42": {
+      "name": "Castel Mistamere (Trad. by Draman)",
+      "image": "https://cdn.temporasanguinis.it/castelloneve.jpg"
+    },
+    "43": {
+      "name": "Gilda degli Eroi",
+      "image": ""
+    },
+    "44": {
+      "name": "La nuova contea",
+      "image": "https://cdn.temporasanguinis.it/contea4.jpg"
+    },
+    "46": {
+      "name": "La giungla del culto del serpente",
+      "image": "https://cdn.temporasanguinis.it/giungla2.jpg"
+    },
+    "49": {
+      "name": "Il tempio oscuro (by Logan)",
+      "image": "https://cdn.temporasanguinis.it/tempiooscuro2.jpg"
+    },
+    "50": {
+      "name": "Alberone",
+      "image": "https://cdn.temporasanguinis.it/foreste/alberone.png"
+    },
+    "51": {
+      "name": "La foresta di Rhowyn",
+      "image": "https://cdn.temporasanguinis.it/rhowyn1.jpg"
+    },
+    "52": {
+      "name": "Il castello di Camelot (by Dryden)",
+      "image": "https://cdn.temporasanguinis.it/camelot2.jpg"
+    },
+    "53": {
+      "name": "I possedimenti del Barone Etnegar",
+      "image": "https://cdn.temporasanguinis.it/strutture/etnegar.png"
+    },
+    "54": {
+      "name": "Il grande deserto dell'est",
+      "image": "https://cdn.temporasanguinis.it/deserto/deserto4.jpg"
+    },
+    "55": {
+      "name": "Asgard",
+      "image": "https://cdn.temporasanguinis.it/strutture/asgard.png"
+    },
+    "58": {
+      "name": "La torre delle viverne (Trad. by Rayden)",
+      "image": "https://cdn.temporasanguinis.it/strutture/viverne.png"
+    },
+    "59": {
+      "name": "Le estensioni del Tempio di Midia",
+      "image": "https://cdn.temporasanguinis.it/santuari/tempio6.jpg"
+    },
+    "60": {
+      "name": "I Campi d'Addestramento",
+      "image": "https://cdn.temporasanguinis.it/strutture/campiarena.png"
+    },
+    "61": {
+      "name": "L'Arena",
+      "image": "https://cdn.temporasanguinis.it/strutture/arena.png"
+    },
+    "62": {
+      "name": "Gilda dei Gladiatori",
+      "image": ""
+    },
+    "63": {
+      "name": "Drowcity (by Alexander e Rayden)",
+      "image": "https://cdn.temporasanguinis.it/drow2.png"
+    },
+    "65": {
+      "name": "Il tempio dei Ninja (by Dryden)",
+      "image": "https://cdn.temporasanguinis.it/ninja3.jpg"
+    },
+    "66": {
+      "name": "Gilda Casato di Loth",
+      "image": ""
+    },
+    "67": {
+      "name": "La Via Per Avalon",
+      "image": "https://cdn.temporasanguinis.it/lagocristallo1.jpg"
+    },
+    "68": {
+      "name": "Il villaggio dei mezzogiganti (by Dryden)",
+      "image": "https://cdn.temporasanguinis.it/mezzogiganti5.jpg"
+    },
+    "70": {
+      "name": "Il cimitero di Midia (Trad. by Rurik)",
+      "image": "https://cdn.temporasanguinis.it/cimitero2.jpg"
+    },
+    "71": {
+      "name": "Cavalierato di Solamnia",
+      "image": ""
+    },
+    "72": {
+      "name": "Piano astrale",
+      "image": "https://cdn.temporasanguinis.it/astral/astral.jpg"
+    },
+    "73": {
+      "name": "Rayden's Castle Black Heart",
+      "image": "https://cdn.temporasanguinis.it/strutture/blackheart.png"
+    },
+    "74": {
+      "name": "Ingresso e Castello di Tricksty",
+      "image": "https://cdn.temporasanguinis.it/ossidiana1.jpg"
+    },
+    "75": {
+      "name": "I crepacci dei giganti dei ghiacci (by Tyrant)",
+      "image": "https://cdn.temporasanguinis.it/crepacci2.jpg"
+    },
+    "76": {
+      "name": "Gilda delle Amazzoni",
+      "image": ""
+    },
+    "77": {
+      "name": "Ingresso Valle dei Maghi",
+      "image": "https://cdn.temporasanguinis.it/strutture/terrearide.png"
+    },
+    "78": {
+      "name": "L'Avamposto di Giove",
+      "image": "https://cdn.temporasanguinis.it/foreste/giove2.png"
+    },
+    "79": {
+      "name": "La vecchia citta' di Thalos",
+      "image": "https://cdn.temporasanguinis.it/oldthalos3.jpg"
+    },
+    "80": {
+      "name": "L'Hoeur (Trad. by Nalith)",
+      "image": "https://cdn.temporasanguinis.it/torrehoeur.jpg"
+    },
+    "81": {
+      "name": "La valle maledetta (by Tyrant)",
+      "image": "https://cdn.temporasanguinis.it/palude.jpg"
+    },
+    "82": {
+      "name": "Il tempio del dio dimenticato (by Dryden)",
+      "image": "https://cdn.temporasanguinis.it/diodimenticato.jpg"
+    },
+    "83": {
+      "name": "La piramide maledetta di Akin-Ra (Trad. by Tyrant)",
+      "image": "https://cdn.temporasanguinis.it/piramide1.jpg"
+    },
+    "84": {
+      "name": "L'Alta Torre della Magia (Trad. by Daemion)",
+      "image": "https://cdn.temporasanguinis.it/torremagia1.jpg"
+    },
+    "85": {
+      "name": "Sauria (Trad. by Tyrant)",
+      "image": "https://cdn.temporasanguinis.it/sauria2.jpg"
+    },
+    "86": {
+      "name": "Confraternita di midia",
+      "image": "https://cdn.temporasanguinis.it/santuari/tempio14.jpg"
+    },
+    "87": {
+      "name": "La Valle di Myrran by Fulgore",
+      "image": "https://cdn.temporasanguinis.it/valle1.jpg"
+    },
+    "88": {
+      "name": "La tenuta nera (by Fulgore)",
+      "image": "https://cdn.temporasanguinis.it/strutture/fulgore.png"
+    },
+    "89": {
+      "name": "L'avamposto degli Orchi(Fortezza invasa)",
+      "image": "https://cdn.temporasanguinis.it/avampostokazad.jpg"
+    },
+    "90": {
+      "name": "La torre di tortura degli alieni (Trad. by Tyrant)",
+      "image": "https://cdn.temporasanguinis.it/alieni/deserto4.png"
+    },
+    "91": {
+      "name": "Gilda Dark",
+      "image": ""
+    },
+    "92": {
+      "name": "Ravenloft (by Martinus & Tyrant)",
+      "image": "https://cdn.temporasanguinis.it/ravenloft6.jpg"
+    },
+    "93": {
+      "name": "La terra dei quickling",
+      "image": "https://cdn.temporasanguinis.it/foresta4.jpg"
+    },
+    "94": {
+      "name": "La terra capovolta (Trad. by Tyrant)",
+      "image": "https://cdn.temporasanguinis.it/roo5.jpg"
+    },
+    "95": {
+      "name": "Wonderland",
+      "image": "https://cdn.temporasanguinis.it/strutture/wonderland.png"
+    },
+    "97": {
+      "name": "La Foresta degli elfi (Trad. by Martinus)",
+      "image": "https://cdn.temporasanguinis.it/foreste/boscoelfi6.jpg"
+    },
+    "98": {
+      "name": "Medness",
+      "image": "https://cdn.temporasanguinis.it/medness/medness3.jpg"
+    },
+    "99": {
+      "name": "Gilda dei Pazzi",
+      "image": ""
+    },
+    "100": {
+      "name": "La fortezza dei giganti delle colline",
+      "image": "https://cdn.temporasanguinis.it/fortezzagiganti1.jpg"
+    },
+    "101": {
+      "name": "Il castello maledetto di Adamant",
+      "image": "https://cdn.temporasanguinis.it/adamant/avatar1.jpg"
+    },
+    "102": {
+      "name": "Le Terre del Grande Lag",
+      "image": "https://cdn.temporasanguinis.it/strutture/lag.png"
+    },
+    "103": {
+      "name": "La cittadella delle nuvole (by Radagast)",
+      "image": "https://cdn.temporasanguinis.it/cittadellanuvole1.jpg"
+    },
+    "104": {
+      "name": "Nightingale's Geldor",
+      "image": "https://cdn.temporasanguinis.it/geldor8.jpg"
+    },
+    "105": {
+      "name": "Il Palazzo degli Skexie",
+      "image": "https://cdn.temporasanguinis.it/strutture/skexie.png"
+    },
+    "106": {
+      "name": "Rhyiana (Trad. by Tyrant)",
+      "image": "https://cdn.temporasanguinis.it/strutture/rhyiana.png"
+    },
+    "107": {
+      "name": "Fortezza Astrale",
+      "image": "https://cdn.temporasanguinis.it/astral/astral10.jpg"
+    },
+    "108": {
+      "name": "La roccaforte dei giganti dei ghiacci (by Tyrant)",
+      "image": "https://cdn.temporasanguinis.it/ghiacci/artica100.jpeg"
+    },
+    "109": {
+      "name": "Nightingale's Utopya",
+      "image": "https://cdn.temporasanguinis.it/strutture/villaggio.png"
+    },
+    "111": {
+      "name": "Atlantide, The Lost World (by Mordor)",
+      "image": "https://cdn.temporasanguinis.it/atlantide/atlantide35.jpg"
+    },
+    "112": {
+      "name": "I Sotterranei dei Campi",
+      "image": "https://cdn.temporasanguinis.it/campiarena/sotterraneiarena3.png"
+    },
+    "113": {
+      "name": "I quartieri alti di Midia (by Nalith)",
+      "image": "https://cdn.temporasanguinis.it/Midiaalta/palazzoconsiglio6.jpg"
+    },
+    "114": {
+      "name": "HAON-DOR-DARK",
+      "image": "https://cdn.temporasanguinis.it/foresta12.jpg"
+    },
+    "115": {
+      "name": "Il vulcano White Plume",
+      "image": "https://cdn.temporasanguinis.it/natura/vulcano5.jpg"
+    },
+    "116": {
+      "name": "Le montagne orientali",
+      "image": "https://cdn.temporasanguinis.it/natura/montagna1.png"
+    },
+    "117": {
+      "name": "Il sentiero nella valle (Trad. by Auriel)",
+      "image": "https://cdn.temporasanguinis.it/strutture/valley.png"
+    },
+    "118": {
+      "name": "Il sentiero tra le colline (Trad by Auriel)",
+      "image": "https://cdn.temporasanguinis.it/valle.jpg"
+    },
+    "119": {
+      "name": "Caverne Sotterranee (Trad. by Rayden)",
+      "image": "https://cdn.temporasanguinis.it/foreste/caverna13.jpg"
+    },
+    "121": {
+      "name": "Il regno dei nani di Gilimdor (Trad. by Nalith)",
+      "image": "https://cdn.temporasanguinis.it/nani/nani43.png"
+    },
+    "122": {
+      "name": "Le montagne di Myrran",
+      "image": "https://cdn.temporasanguinis.it/montagna9.jpg"
+    },
+    "123": {
+      "name": "la Foresta Misteriosa (trad by Gambit)",
+      "image": "https://cdn.temporasanguinis.it/foreste/forestabuia4.jpg"
+    },
+    "124": {
+      "name": "Ade (tradotta da Gothic)",
+      "image": "https://cdn.temporasanguinis.it/strutture/ade.png"
+    },
+    "125": {
+      "name": "il Monte Olimpo",
+      "image": "https://cdn.temporasanguinis.it/grecia/olimpo5.jpeg"
+    },
+    "127": {
+      "name": "Il liv. inf. delle fogne",
+      "image": "https://cdn.temporasanguinis.it/fogne/fogne4.jpg"
+    },
+    "128": {
+      "name": "Le gallerie del sottomondo (Trad. by Tyrant)",
+      "image": "https://cdn.temporasanguinis.it/fogne/fogne23.jpg"
+    },
+    "129": {
+      "name": "Labirinto Fogne",
+      "image": "https://cdn.temporasanguinis.it/fogne/fogne29.jpg"
+    },
+    "130": {
+      "name": "La foresta di Sommerlund (by Tyrant)",
+      "image": "https://cdn.temporasanguinis.it/foreste/bosco34.jpg"
+    },
+    "131": {
+      "name": "Il Regno di Diebs (by Fulgore)",
+      "image": "https://cdn.temporasanguinis.it/strutture/diebs.png"
+    },
+    "132": {
+      "name": "L'antro degli esperimenti (by Tyrant)",
+      "image": "https://cdn.temporasanguinis.it/antro/antro16.jpg"
+    },
+    "134": {
+      "name": "Il tempio degli elementi",
+      "image": "https://cdn.temporasanguinis.it/strutture/tempio.png"
+    },
+    "135": {
+      "name": "Le terre infestate di Arachnos (Trad. by Tyrant)",
+      "image": "https://cdn.temporasanguinis.it/arachnos9.jpg"
+    },
+    "136": {
+      "name": "La foresta di Mirkwood (Trad. by Nalith)",
+      "image": "https://cdn.temporasanguinis.it/strutture/mirkwood.png"
+    },
+    "137": {
+      "name": "Dryden's Evil Church",
+      "image": "https://cdn.temporasanguinis.it/strutture/chiesamale.png"
+    },
+    "139": {
+      "name": "Il tempio dei Druidi Banditi (Trad. by Tyrant)",
+      "image": "https://cdn.temporasanguinis.it/druidibanditi.jpg"
+    },
+    "140": {
+      "name": "Le caverne dei trogloditi (Trad. by Nalith)",
+      "image": "https://cdn.temporasanguinis.it/trogloditi.png"
+    },
+    "141": {
+      "name": "Il Tribunale di Midia",
+      "image": "https://cdn.temporasanguinis.it/strutture/tribunale.png"
+    },
+    "143": {
+      "name": "Il Monastero dei Monaci",
+      "image": "https://cdn.temporasanguinis.it/monastero3.jpg"
+    },
+    "144": {
+      "name": "Gilda dei Mercenari",
+      "image": ""
+    },
+    "145": {
+      "name": "Il boschetto",
+      "image": "https://cdn.temporasanguinis.it/namor.jpg"
+    },
+    "146": {
+      "name": "Sotto la Scacchiera",
+      "image": "https://cdn.temporasanguinis.it/campiarena/sotterraneiarena10.png"
+    },
+    "147": {
+      "name": "Piramide dei serpenti - parte alta",
+      "image": "https://cdn.temporasanguinis.it/piramideserpenti4.jpg"
+    },
+    "148": {
+      "name": "La piramide dei serpenti - parte bassa",
+      "image": "https://cdn.temporasanguinis.it/piramideserpenti1.jpg"
+    },
+    "149": {
+      "name": "L'avamposto abbandonato di Rhyodin (Trad. by Stellos, Kiruna & Nalith)",
+      "image": "https://cdn.temporasanguinis.it/strutture/rhyodin.png"
+    },
+    "150": {
+      "name": "Cavalieri dello Zodiaco (by Tornado)",
+      "image": "https://cdn.temporasanguinis.it/grecia/dodicicase8.jpg"
+    },
+    "151": {
+      "name": "Dryden's Cave of Doom",
+      "image": "https://cdn.temporasanguinis.it/strutture/cavedestino.png"
+    },
+    "152": {
+      "name": "Moria livelli 3-4",
+      "image": "https://cdn.temporasanguinis.it/midia/caverna8.jpg"
+    },
+    "153": {
+      "name": "Le Terre Libere di Uhmea",
+      "image": "https://cdn.temporasanguinis.it/strutture/uhmea.png"
+    },
+    "154": {
+      "name": "La Scuola-MUD di TS",
+      "image": "https://cdn.temporasanguinis.it/scuola/scuola1.jpg"
+    },
+    "155": {
+      "name": "L'isola di Deadhame (Trad. by Tyrant)",
+      "image": "https://cdn.temporasanguinis.it/deadhame2.jpg"
+    },
+    "157": {
+      "name": "Il labirinto sopra le nuvole (by Martinus)",
+      "image": "https://cdn.temporasanguinis.it/labirintonuvole2.jpg"
+    },
+    "158": {
+      "name": "Brea e Gran Burrone (by Tornado)",
+      "image": "https://cdn.temporasanguinis.it/granburrone1.jpg"
+    },
+    "159": {
+      "name": "La torre di Isengard (by Ashur e Auriel)",
+      "image": "https://cdn.temporasanguinis.it/strutture/isengard.png"
+    },
+    "161": {
+      "name": "Corno Tozzo",
+      "image": "https://cdn.temporasanguinis.it/citta/cornotozzo6.jpg"
+    },
+    "162": {
+      "name": "Il mercato rionale",
+      "image": "https://cdn.temporasanguinis.it/mercato1.jpg"
+    },
+    "163": {
+      "name": "La foresta nascosta di Wildedhil (by Fulgore)",
+      "image": "https://cdn.temporasanguinis.it/foresta10.jpg"
+    },
+    "166": {
+      "name": "Giungla by Irash",
+      "image": "https://cdn.temporasanguinis.it/giungla2.jpg"
+    },
+    "170": {
+      "name": "Il Villaggio dei Brownie (by Phentol, Kandlash, Yasmin, Kendall)",
+      "image": "https://cdn.temporasanguinis.it/villaggiobrownie2.jpg"
+    },
+    "176": {
+      "name": "La citta' di Salus (by WaiLer)",
+      "image": "https://cdn.temporasanguinis.it/cittamontagna3.jpg"
+    },
+    "177": {
+      "name": "Le terre meridionali e il villaggio di Toewin (by Nalith)",
+      "image": "https://cdn.temporasanguinis.it/toewin1.jpg"
+    },
+    "178": {
+      "name": "La Carrozza",
+      "image": "https://cdn.temporasanguinis.it/strutture/carrozza.png"
+    },
+    "179": {
+      "name": "Monte Rotto",
+      "image": "https://cdn.temporasanguinis.it/monterotto/monterotto6.jpg"
+    },
+    "180": {
+      "name": "La Metropolitana (by Ash)",
+      "image": "https://cdn.temporasanguinis.it/strutture/metro.png"
+    },
+    "183": {
+      "name": "Midraash",
+      "image": "https://cdn.temporasanguinis.it/Midiaalta/midraash34.jpg"
+    },
+    "184": {
+      "name": "Il labirinto del tempio di Midia (Trad. by Kash)",
+      "image": "https://cdn.temporasanguinis.it/labirinto1.jpg"
+    },
+    "186": {
+      "name": "Il bosco dei druidi di Namor (Trad. by Stellos)",
+      "image": "https://cdn.temporasanguinis.it/namor.jpg"
+    },
+    "187": {
+      "name": "La terra incantata di Naiti (by Nis)",
+      "image": "https://cdn.temporasanguinis.it/foreste/naiti.png"
+    },
+    "188": {
+      "name": "La Via Lattea (by Phentol, Kandlash, Yasmin, Kendall)",
+      "image": "https://cdn.temporasanguinis.it/foreste/vialattea.png"
+    },
+    "194": {
+      "name": "I portali dimensionali (By Fulgore)",
+      "image": ""
+    },
+    "196": {
+      "name": "Gli abissi di Kaltenland (by Tyrant)",
+      "image": "https://cdn.temporasanguinis.it/ghiacci/artica90.jpeg"
+    },
+    "197": {
+      "name": "La citta di Menzoberrazan (by Tyrant)",
+      "image": "https://cdn.temporasanguinis.it/strutture/menzo.png"
+    },
+    "198": {
+      "name": "Il palazzo delle nebbie eterne di Agarhal (by Nalith)",
+      "image": "https://cdn.temporasanguinis.it/palazzonebbia2.jpg"
+    },
+    "199": {
+      "name": "La citta' costiera di Rhila (by Nalith)",
+      "image": "https://cdn.temporasanguinis.it/rhila/rhila29.jpg"
+    },
+    "200": {
+      "name": "La gabbia dei combattimenti di Gan'har (by Auriel & Nalith)",
+      "image": "https://cdn.temporasanguinis.it/gabbia1.jpg"
+    },
+    "201": {
+      "name": "Mordor's Dark Land (by Samak, Dimitri, Auriel)",
+      "image": "https://cdn.temporasanguinis.it/mordor1.jpg"
+    },
+    "202": {
+      "name": "Tamriel, l'isola di Summerset (by Auriel)",
+      "image": ""
+    },
+    "203": {
+      "name": "Tamriel, Cyrodiil (by Auriel)",
+      "image": "https://cdn.temporasanguinis.it/cyrodiil/temple.jpeg"
+    },
+    "204": {
+      "name": "Tamriel, Skyrim (by Auriel)",
+      "image": ""
+    },
+    "205": {
+      "name": "La Tomba di Lilith",
+      "image": "https://cdn.temporasanguinis.it/cripta10.jpg"
+    },
+    "206": {
+      "name": "La baia grande di Targis (By Nalith)",
+      "image": "https://cdn.temporasanguinis.it/mare3.jpg"
+    },
+    "209": {
+      "name": "La citta' di Comp (by Nalith)",
+      "image": "https://cdn.temporasanguinis.it/comp12.jpg"
+    },
+    "210": {
+      "name": "Le prigioni di Orfaler (by Nalith)",
+      "image": "https://cdn.temporasanguinis.it/prigione1.jpg"
+    },
+    "211": {
+      "name": "La faglia di Worden (by Nalith)",
+      "image": "https://cdn.temporasanguinis.it/giungla5.jpg"
+    },
+    "212": {
+      "name": "Le caverne dimenticate di Kaligrin (by Nalith)",
+      "image": "https://cdn.temporasanguinis.it/nani/kali71.jpg"
+    },
+    "213": {
+      "name": "Le caverne dimenticate di Kaligrin (by Nalith)",
+      "image": "https://cdn.temporasanguinis.it/nani/kali71.jpg"
+    },
+    "214": {
+      "name": "I luoghi segreti (by Nalith)",
+      "image": ""
+    },
+    "215": {
+      "name": "La citta' di Lankar",
+      "image": "https://cdn.temporasanguinis.it/lankar2.jpg"
+    },
+    "216": {
+      "name": "L'acquitrino di Irselt (by Nalith & Guybrush)",
+      "image": "https://cdn.temporasanguinis.it/acquitrino2.jpg"
+    },
+    "217": {
+      "name": "Il museo di Tempora Sanguinis (by Tyrant)",
+      "image": ""
+    },
+    "218": {
+      "name": "Newbie Immort Area (Area da rifare)",
+      "image": ""
+    },
+    "219": {
+      "name": "Varco dimensionale (by Auriel)",
+      "image": ""
+    },
+    "220": {
+      "name": "Gilda Elementi",
+      "image": ""
+    },
+    "221": {
+      "name": "La torre dei Draconici (by Dryden)",
+      "image": ""
+    },
+    "222": {
+      "name": "Il villaggio minerario di Balsat (by Nalith & Jullod)",
+      "image": "https://cdn.temporasanguinis.it/balsat/balsat5.jpg"
+    },
+    "223": {
+      "name": "La torre dei Draconici (by Dryden)",
+      "image": ""
+    },
+    "224": {
+      "name": "La Fortezza di Graymark",
+      "image": ""
+    }
+  },
+  "rooms": {
+    "55": {
+      "name": "La Reception",
+      "image": ""
+    },
+    "15000": {
+      "name": "Il sentiero meridionale",
+      "image": "https://cdn.temporasanguinis.it/Toewin/toewin31.jpg"
+    },
+    "15002": {
+      "name": "Il sentiero meridionale",
+      "image": "https://cdn.temporasanguinis.it/Toewin/toewin31.jpg"
+    },
+    "15003": {
+      "name": "Il sentiero meridionale",
+      "image": "https://cdn.temporasanguinis.it/Toewin/toewin31.jpg"
+    },
+    "15004": {
+      "name": "Il sentiero meridionale",
+      "image": "https://cdn.temporasanguinis.it/Toewin/toewin31.jpg"
+    },
+    "15005": {
+      "name": "Il sentiero meridionale",
+      "image": "https://cdn.temporasanguinis.it/Toewin/toewin31.jpg"
+    },
+    "15006": {
+      "name": "Il sentiero meridionale",
+      "image": "https://cdn.temporasanguinis.it/Toewin/toewin31.jpg"
+    },
+    "15007": {
+      "name": "Il sentiero meridionale",
+      "image": "https://cdn.temporasanguinis.it/Toewin/toewin31.jpg"
+    },
+    "15008": {
+      "name": "Il sentiero meridionale",
+      "image": "https://cdn.temporasanguinis.it/Toewin/toewin31.jpg"
+    },
+    "15010": {
+      "name": "Tra i campi di grano",
+      "image": "https://cdn.temporasanguinis.it/campi2.jpg"
+    },
+    "15011": {
+      "name": "Tra i campi di grano",
+      "image": "https://cdn.temporasanguinis.it/campi2.jpg"
+    },
+    "15012": {
+      "name": "Tra i campi di grano",
+      "image": "https://cdn.temporasanguinis.it/campi2.jpg"
+    },
+    "15013": {
+      "name": "Tra i campi di grano",
+      "image": "https://cdn.temporasanguinis.it/campi2.jpg"
+    },
+    "15014": {
+      "name": "Tra i campi di grano",
+      "image": "https://cdn.temporasanguinis.it/campi2.jpg"
+    },
+    "15015": {
+      "name": "Tra i campi di grano",
+      "image": "https://cdn.temporasanguinis.it/campi2.jpg"
+    },
+    "15016": {
+      "name": "Tra i campi di grano",
+      "image": "https://cdn.temporasanguinis.it/campi2.jpg"
+    },
+    "15017": {
+      "name": "Tra i campi di grano",
+      "image": "https://cdn.temporasanguinis.it/campi2.jpg"
+    },
+    "15018": {
+      "name": "Tra i campi di grano",
+      "image": "https://cdn.temporasanguinis.it/campi2.jpg"
+    },
+    "15019": {
+      "name": "Tra i campi di grano",
+      "image": "https://cdn.temporasanguinis.it/campi2.jpg"
+    },
+    "15020": {
+      "name": "Uno spiazzo oltre i campi coltivati",
+      "image": "https://cdn.temporasanguinis.it/campi2.jpg"
+    },
+    "15083": {
+      "name": "Il sentiero meridionale",
+      "image": "https://cdn.temporasanguinis.it/Toewin/toewin31.jpg"
+    },
+    "15084": {
+      "name": "Il sentiero meridionale",
+      "image": "https://cdn.temporasanguinis.it/Toewin/toewin31.jpg"
+    },
+    "15085": {
+      "name": "Il sentiero meridionale",
+      "image": "https://cdn.temporasanguinis.it/Toewin/toewin31.jpg"
+    },
+    "15086": {
+      "name": "Il sentiero meridionale",
+      "image": "https://cdn.temporasanguinis.it/Toewin/toewin31.jpg"
+    },
+    "15087": {
+      "name": "Un bivio lungo il sentiero meridionale",
+      "image": "https://cdn.temporasanguinis.it/Toewin/toewin31.jpg"
+    },
+    "15088": {
+      "name": "Il sentiero meridionale",
+      "image": "https://cdn.temporasanguinis.it/Toewin/toewin31.jpg"
+    },
+    "15090": {
+      "name": "Tra i campi di orzo",
+      "image": "https://cdn.temporasanguinis.it/campi5.jpg"
+    },
+    "15091": {
+      "name": "Tra i campi di orzo",
+      "image": "https://cdn.temporasanguinis.it/campi5.jpg"
+    },
+    "15092": {
+      "name": "Tra i campi di orzo del pianoro",
+      "image": "https://cdn.temporasanguinis.it/campi5.jpg"
+    },
+    "15093": {
+      "name": "Tra i campi di orzo",
+      "image": "https://cdn.temporasanguinis.it/campi5.jpg"
+    },
+    "15094": {
+      "name": "Tra i campi di orzo",
+      "image": "https://cdn.temporasanguinis.it/campi5.jpg"
+    },
+    "15095": {
+      "name": "Un casolare tra i campi della piana",
+      "image": "https://cdn.temporasanguinis.it/campi5.jpg"
+    },
+    "15096": {
+      "name": "Un campo incolto",
+      "image": "https://cdn.temporasanguinis.it/campi5.jpg"
+    },
+    "15097": {
+      "name": "Un campo bruciato",
+      "image": "https://cdn.temporasanguinis.it/campi5.jpg"
+    },
+    "15098": {
+      "name": "Tra i campi di orzo",
+      "image": "https://cdn.temporasanguinis.it/campi5.jpg"
+    },
+    "15099": {
+      "name": "Tra i campi di orzo verso le colline",
+      "image": "https://cdn.temporasanguinis.it/campi5.jpg"
+    },
+    "15124": {
+      "name": "Tra i campi di orzo verso le colline",
+      "image": "https://cdn.temporasanguinis.it/campi5.jpg"
+    },
+    "15125": {
+      "name": "Tra i campi di orzo verso le colline",
+      "image": "https://cdn.temporasanguinis.it/campi5.jpg"
+    },
+    "15135": {
+      "name": "Il sentiero tra le colline rocciose",
+      "image": "https://cdn.temporasanguinis.it/natura/stradamontagna4.png"
+    },
+    "15136": {
+      "name": "Il sentiero tra le colline rocciose",
+      "image": "https://cdn.temporasanguinis.it/natura/stradamontagna4.png"
+    },
+    "15138": {
+      "name": "Il sentiero tra le colline rocciose",
+      "image": "https://cdn.temporasanguinis.it/natura/stradamontagna4.png"
+    },
+    "15139": {
+      "name": "Il sentiero tra le colline rocciose",
+      "image": "https://cdn.temporasanguinis.it/natura/stradamontagna4.png"
+    },
+    "15141": {
+      "name": "Il sentiero tra le colline rocciose",
+      "image": "https://cdn.temporasanguinis.it/natura/stradamontagna4.png"
+    },
+    "15143": {
+      "name": "Il sentiero tra le colline rocciose",
+      "image": "https://cdn.temporasanguinis.it/natura/stradamontagna4.png"
+    },
+    "15146": {
+      "name": "Il sentiero di Gal-Sandar",
+      "image": "https://cdn.temporasanguinis.it/natura/stradamontagna4.png"
+    },
+    "15147": {
+      "name": "Il sentiero di Gal-Sandar",
+      "image": "https://cdn.temporasanguinis.it/natura/stradamontagna4.png"
+    },
+    "15151": {
+      "name": "Un ampio sentiero ai piedi delle montagne",
+      "image": "https://cdn.temporasanguinis.it/natura/stradamontagna4.png"
+    },
+    "15156": {
+      "name": "Tra i campi di grano",
+      "image": "https://cdn.temporasanguinis.it/campi3.jpg"
+    },
+    "18618": {
+      "name": "Vicino un enorme barricata",
+      "image": "https://cdn.temporasanguinis.it/strutture/wildhelorchi.png"
+    },
+    "18619": {
+      "name": "Vicino un enorme barricata",
+      "image": "https://cdn.temporasanguinis.it/strutture/wildhelorchi.png"
+    },
+    "18620": {
+      "name": "Il corridoio nella barricata",
+      "image": "https://cdn.temporasanguinis.it/strutture/wildhelorchi.png"
+    },
+    "18621": {
+      "name": "Il corridoio nella barricata",
+      "image": "https://cdn.temporasanguinis.it/strutture/wildhelorchi.png"
+    },
+    "18622": {
+      "name": "Il corridoio nella barricata",
+      "image": "https://cdn.temporasanguinis.it/strutture/wildhelorchi.png"
+    },
+    "18623": {
+      "name": "Dentro un accampamento orchesco",
+      "image": "https://cdn.temporasanguinis.it/strutture/wildhelorchi.png"
+    },
+    "18624": {
+      "name": "Dentro un accampamento orchesco",
+      "image": "https://cdn.temporasanguinis.it/strutture/wildhelorchi.png"
+    },
+    "18625": {
+      "name": "Dentro un accampamento orchesco",
+      "image": "https://cdn.temporasanguinis.it/strutture/wildhelorchi.png"
+    },
+    "18626": {
+      "name": "Dentro un accampamento orchesco",
+      "image": "https://cdn.temporasanguinis.it/strutture/wildhelorchi.png"
+    },
+    "18627": {
+      "name": "Dentro un accampamento orchesco",
+      "image": "https://cdn.temporasanguinis.it/strutture/wildhelorchi.png"
+    },
+    "18628": {
+      "name": "Dentro un accampamento orchesco",
+      "image": "https://cdn.temporasanguinis.it/strutture/wildhelorchi.png"
+    },
+    "18629": {
+      "name": "Una tenda orchesca",
+      "image": "https://cdn.temporasanguinis.it/strutture/wildhelorchi.png"
+    },
+    "18630": {
+      "name": "Una tenda orchesca",
+      "image": "https://cdn.temporasanguinis.it/strutture/wildhelorchi.png"
+    },
+    "18631": {
+      "name": "Una tenda orchesca",
+      "image": "https://cdn.temporasanguinis.it/strutture/wildhelorchi.png"
+    },
+    "18632": {
+      "name": "Una tenda orchesca",
+      "image": "https://cdn.temporasanguinis.it/strutture/wildhelorchi.png"
+    },
+    "18633": {
+      "name": "Una tenda orchesca",
+      "image": "https://cdn.temporasanguinis.it/strutture/wildhelorchi.png"
+    },
+    "18634": {
+      "name": "Una tenda orchesca",
+      "image": "https://cdn.temporasanguinis.it/strutture/wildhelorchi.png"
+    },
+    "18635": {
+      "name": "Una capanna orchesca",
+      "image": "https://cdn.temporasanguinis.it/strutture/wildhelorchi.png"
+    },
+    "18636": {
+      "name": "Una capanna orchesca",
+      "image": "https://cdn.temporasanguinis.it/strutture/wildhelorchi.png"
+    },
+    "18637": {
+      "name": "Una capanna orchesca",
+      "image": "https://cdn.temporasanguinis.it/strutture/wildhelorchi.png"
+    },
+    "18638": {
+      "name": "Una capanna orchesca",
+      "image": "https://cdn.temporasanguinis.it/strutture/wildhelorchi.png"
+    },
+    "18639": {
+      "name": "Una casa orchesca",
+      "image": "https://cdn.temporasanguinis.it/strutture/wildhelorchi.png"
+    },
+    "18640": {
+      "name": "Un buio nascondiglio!",
+      "image": "https://cdn.temporasanguinis.it/strutture/wildhelorchi.png"
+    },
+    "18657": {
+      "name": "Un sentiero sotto un arco di alberi",
+      "image": "https://cdn.temporasanguinis.it/strutture/wildhelfi.png"
+    },
+    "18658": {
+      "name": "Un sentiero sotto un arco di alberi",
+      "image": "https://cdn.temporasanguinis.it/strutture/wildhelfi.png"
+    },
+    "18659": {
+      "name": "Un sentiero sotto un arco di alberi",
+      "image": "https://cdn.temporasanguinis.it/strutture/wildhelfi.png"
+    },
+    "18660": {
+      "name": "Un sentiero sotto un arco di alberi",
+      "image": "https://cdn.temporasanguinis.it/strutture/wildhelfi.png"
+    },
+    "18661": {
+      "name": "Un sentiero sotto un arco di alberi",
+      "image": "https://cdn.temporasanguinis.it/strutture/wildhelfi.png"
+    },
+    "18662": {
+      "name": "Un sentiero sotto un arco di alberi",
+      "image": "https://cdn.temporasanguinis.it/strutture/wildhelfi.png"
+    },
+    "18663": {
+      "name": "Un sentiero sotto un arco di alberi",
+      "image": "https://cdn.temporasanguinis.it/strutture/wildhelfi.png"
+    },
+    "18664": {
+      "name": "Un sentiero sotto un arco di alberi",
+      "image": "https://cdn.temporasanguinis.it/strutture/wildhelfi.png"
+    },
+    "18665": {
+      "name": "Un sentiero sotto un arco di alberi",
+      "image": "https://cdn.temporasanguinis.it/strutture/wildhelfi.png"
+    },
+    "18666": {
+      "name": "Un sentiero sotto un arco di alberi",
+      "image": "https://cdn.temporasanguinis.it/strutture/wildhelfi.png"
+    },
+    "18667": {
+      "name": "Un sentiero sotto un arco di alberi",
+      "image": "https://cdn.temporasanguinis.it/strutture/wildhelfi.png"
+    },
+    "18668": {
+      "name": "Un sentiero sotto un arco di alberi",
+      "image": "https://cdn.temporasanguinis.it/strutture/wildhelfi.png"
+    },
+    "18672": {
+      "name": "Un sentiero sotto un arco di alberi",
+      "image": "https://cdn.temporasanguinis.it/strutture/wildhelfi.png"
+    },
+    "18673": {
+      "name": "Un sentiero sotto un arco di alberi",
+      "image": "https://cdn.temporasanguinis.it/strutture/wildhelfi.png"
+    },
+    "18674": {
+      "name": "Sotto un enorme albero",
+      "image": "https://cdn.temporasanguinis.it/strutture/wildhelfi.png"
+    },
+    "18675": {
+      "name": "Sotto un enorme albero",
+      "image": "https://cdn.temporasanguinis.it/strutture/wildhelfi.png"
+    },
+    "18676": {
+      "name": "Sotto un enorme albero",
+      "image": "https://cdn.temporasanguinis.it/strutture/wildhelfi.png"
+    },
+    "18677": {
+      "name": "Sotto un enorme albero",
+      "image": "https://cdn.temporasanguinis.it/strutture/wildhelfi.png"
+    },
+    "18678": {
+      "name": "Sotto un enorme albero",
+      "image": "https://cdn.temporasanguinis.it/strutture/wildhelfi.png"
+    },
+    "18679": {
+      "name": "Sotto un enorme albero",
+      "image": "https://cdn.temporasanguinis.it/strutture/wildhelfi.png"
+    },
+    "18680": {
+      "name": "Sotto un enorme albero",
+      "image": "https://cdn.temporasanguinis.it/strutture/wildhelfi.png"
+    },
+    "18681": {
+      "name": "Sotto un enorme albero",
+      "image": "https://cdn.temporasanguinis.it/strutture/wildhelfi.png"
+    },
+    "18682": {
+      "name": "Tra i rami di un enorme albero",
+      "image": "https://cdn.temporasanguinis.it/strutture/wildhelfi.png"
+    },
+    "18683": {
+      "name": "Tra i rami di un enorme albero",
+      "image": "https://cdn.temporasanguinis.it/strutture/wildhelfi.png"
+    },
+    "18684": {
+      "name": "Tra i rami di un enorme albero",
+      "image": "https://cdn.temporasanguinis.it/strutture/wildhelfi.png"
+    },
+    "18685": {
+      "name": "Tra i rami di un enorme albero",
+      "image": "https://cdn.temporasanguinis.it/strutture/wildhelfi.png"
+    },
+    "18686": {
+      "name": "Tra i rami di un enorme albero",
+      "image": "https://cdn.temporasanguinis.it/strutture/wildhelfi.png"
+    },
+    "18687": {
+      "name": "Tra i rami di un enorme albero",
+      "image": "https://cdn.temporasanguinis.it/strutture/wildhelfi.png"
+    },
+    "18688": {
+      "name": "Tra i rami di un enorme albero",
+      "image": "https://cdn.temporasanguinis.it/strutture/wildhelfi.png"
+    },
+    "18689": {
+      "name": "Tra i rami di un enorme albero",
+      "image": "https://cdn.temporasanguinis.it/strutture/wildhelfi.png"
+    },
+    "18690": {
+      "name": "La cima di un enorme albero",
+      "image": "https://cdn.temporasanguinis.it/strutture/wildhelfi.png"
+    },
+    "18691": {
+      "name": "La cima di un enorme albero",
+      "image": "https://cdn.temporasanguinis.it/strutture/wildhelfi.png"
+    },
+    "18692": {
+      "name": "La cima di un enorme albero",
+      "image": "https://cdn.temporasanguinis.it/strutture/wildhelfi.png"
+    },
+    "18693": {
+      "name": "La cima di un enorme albero",
+      "image": "https://cdn.temporasanguinis.it/strutture/wildhelfi.png"
+    },
+    "18694": {
+      "name": "La cima di un enorme albero",
+      "image": "https://cdn.temporasanguinis.it/strutture/wildhelfi.png"
+    },
+    "18695": {
+      "name": "La cima di un enorme albero",
+      "image": "https://cdn.temporasanguinis.it/strutture/wildhelfi.png"
+    },
+    "18696": {
+      "name": "La cima di un enorme albero",
+      "image": "https://cdn.temporasanguinis.it/strutture/wildhelfi.png"
+    },
+    "18697": {
+      "name": "La cima di un enorme albero",
+      "image": "https://cdn.temporasanguinis.it/strutture/wildhelfi.png"
+    },
+    "18698": {
+      "name": "Una torre di guardia orchesca",
+      "image": "https://cdn.temporasanguinis.it/strutture/wildhelorchi.png"
+    },
+    "18699": {
+      "name": "Una torre di guardia orchesca",
+      "image": "https://cdn.temporasanguinis.it/strutture/wildhelorchi.png"
+    },
+    "19650": {
+      "name": "Le prime fortificazioni della citta'",
+      "image": "https://cdn.temporasanguinis.it/foreste/sommerlund2.png"
+    },
+    "19651": {
+      "name": "Le prime fortificazioni della citta'",
+      "image": "https://cdn.temporasanguinis.it/foreste/sommerlund2.png"
+    },
+    "19673": {
+      "name": "Le baracche di Fogwood",
+      "image": "https://cdn.temporasanguinis.it/foreste/sommerlund2.png"
+    }
+  }
+}

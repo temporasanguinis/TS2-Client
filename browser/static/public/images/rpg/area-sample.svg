@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#14182a"/>
+      <stop offset="48%" stop-color="#3a2936"/>
+      <stop offset="82%" stop-color="#8b4d32"/>
+      <stop offset="100%" stop-color="#d48c46"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="62%" cy="66%" r="36%">
+      <stop offset="0%" stop-color="#ffe8b0" stop-opacity="0.9"/>
+      <stop offset="45%" stop-color="#e39242" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#8b4d32" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="wallLight" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#d8ccb4"/>
+      <stop offset="55%" stop-color="#9e8f77"/>
+      <stop offset="100%" stop-color="#5d5142"/>
+    </linearGradient>
+    <linearGradient id="wallDark" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#5e5245"/>
+      <stop offset="100%" stop-color="#261e18"/>
+    </linearGradient>
+    <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2c2118"/>
+      <stop offset="100%" stop-color="#120c08"/>
+    </linearGradient>
+    <radialGradient id="torch" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffefaa" stop-opacity="0.95"/>
+      <stop offset="50%" stop-color="#ff8c2e" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#ff6600" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <!-- Twilight Sky & Sun Glow -->
+  <rect width="420" height="200" fill="url(#sky)"/>
+  <rect width="420" height="200" fill="url(#sun)"/>
+  <!-- Subtle stars -->
+  <circle cx="48" cy="24" r="1.1" fill="#fff4d6" opacity="0.7"/>
+  <circle cx="96" cy="18" r="0.9" fill="#fff4d6" opacity="0.5"/>
+  <circle cx="152" cy="30" r="1.2" fill="#fff4d6" opacity="0.6"/>
+  <circle cx="332" cy="22" r="1" fill="#fff4d6" opacity="0.65"/>
+  <circle cx="384" cy="36" r="0.9" fill="#fff4d6" opacity="0.5"/>
+  <!-- Distant Mountains & Mist -->
+  <path d="M0 142 L58 98 L112 124 L178 86 L248 118 L314 82 L378 112 L420 96 L420 200 L0 200 Z" fill="#2c232b" opacity="0.72"/>
+  <path d="M0 150 Q110 128 210 140 T420 134 L420 200 L0 200 Z" fill="#3b2b27" opacity="0.65"/>
+  <!-- Midia: The White Citadel Silhouette -->
+  <!-- Left Spire & Keep -->
+  <path d="M98 156 L98 76 L114 48 L130 76 L130 156 Z" fill="url(#wallLight)" opacity="0.88"/>
+  <path d="M114 48 L130 76 L130 156 L114 156 Z" fill="#6b5d4e" opacity="0.55"/>
+  <!-- Central Grand Cathedral Dome & Tower -->
+  <path d="M184 156 L184 62 L208 26 L232 62 L232 156 Z" fill="url(#wallLight)"/>
+  <path d="M208 26 L232 62 L232 156 L208 156 Z" fill="#5b4e41" opacity="0.52"/>
+  <rect x="206" y="14" width="4" height="14" fill="#f5d182"/>
+  <rect x="202" y="18" width="12" height="3" fill="#f5d182"/>
+  <!-- Right Watchtower -->
+  <path d="M276 156 L276 70 L294 42 L312 70 L312 156 Z" fill="url(#wallLight)" opacity="0.9"/>
+  <path d="M294 42 L312 70 L312 156 L294 156 Z" fill="#5e5043" opacity="0.55"/>
+  <!-- Connecting City Walls & Battlements -->
+  <path d="M62 160 L62 108 L74 108 L74 114 L84 114 L84 108 L96 108 L96 114 L152 114 L152 104 L164 104 L164 110 L176 110 L176 104 L244 104 L244 112 L258 112 L258 106 L272 106 L272 114 L334 114 L334 106 L348 106 L348 160 Z" fill="url(#wallDark)"/>
+  <!-- Glowing Archway Gate -->
+  <path d="M192 162 L192 128 A16 16 0 0 1 224 128 L224 162 Z" fill="#18100c" stroke="#cfa14f" stroke-width="1.5"/>
+  <ellipse cx="208" cy="144" rx="14" ry="18" fill="url(#torch)" opacity="0.7"/>
+  <!-- Warm Lit Windows -->
+  <rect x="108" y="88" width="4" height="9" rx="2" fill="#ffd984"/>
+  <rect x="204" y="72" width="8" height="14" rx="4" fill="#ffe194"/>
+  <rect x="290" y="84" width="4" height="9" rx="2" fill="#ffd984"/>
+  <rect x="164" y="126" width="4" height="7" rx="1" fill="#ffbe63"/>
+  <rect x="252" y="126" width="4" height="7" rx="1" fill="#ffbe63"/>
+  <!-- Foreground Road & Trees -->
+  <path d="M0 156 L420 156 L420 200 L0 200 Z" fill="url(#ground)"/>
+  <path d="M196 156 L220 156 L264 200 L152 200 Z" fill="#3a2c20" opacity="0.8"/>
+  <!-- Gate Torches -->
+  <circle cx="186" cy="134" r="14" fill="url(#torch)"/>
+  <circle cx="230" cy="134" r="14" fill="url(#torch)"/>
+  <circle cx="186" cy="134" r="2.2" fill="#fff5cc"/>
+  <circle cx="230" cy="134" r="2.2" fill="#fff5cc"/>
+  <!-- Foreground Pine Silhouettes -->
+  <path d="M-8 195 L18 112 L44 195 Z M28 198 L50 132 L72 198 Z M354 198 L378 124 L402 198 Z M386 196 L412 108 L434 196 Z" fill="#120d0a"/>
+</svg>

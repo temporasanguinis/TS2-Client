@@ -1,0 +1,808 @@
+{
+  "version": 6,
+  "requiresClientMajor": 2,
+  "requiresClientMinor": 0,
+  "requiresClientRevision": 11,
+  "customized": true,
+  "color": "",
+  "background": "",
+  "panes": [
+    {
+      "position": 1,
+      "id": "row-top-left",
+      "background": "",
+      "height": "",
+      "autoexpand": false,
+      "items": []
+    },
+    {
+      "position": 2,
+      "id": "row-top-right",
+      "background": "",
+      "height": "",
+      "autoexpand": false,
+      "items": [
+        {
+          "id": "pannello_staffe_altodestra",
+          "h": 20,
+          "paneId": null,
+          "type": 1,
+          "visible": "staffa",
+          "css": "z-index:2;margin:0;border:0;padding:0;position:absolute;top:5px;right:20px",
+          "items": [
+            {
+              "paneId": null,
+              "parent": null,
+              "color": "white",
+              "background": "darkgreen",
+              "type": 0,
+              "stack": 2,
+              "content": " Usa ",
+              "commands": "usastaffa",
+              "is_script": false
+            },
+            {
+              "paneId": null,
+              "parent": null,
+              "color": "white",
+              "background": "darkred",
+              "type": 3,
+              "stack": 2,
+              "content": " Staffa: %(staffa) ",
+              "commands": "staffe",
+              "is_script": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "position": 3,
+      "id": "column-right-top",
+      "background": "",
+      "width": "320px",
+      "autoexpand": false,
+      "items": [
+        {
+          "type": 2,
+          "paneId": "",
+          "content": "Voice chat",
+          "h": 170,
+          "visible": "voiceChat"
+        },
+        {
+          "paneId": null,
+          "type": 2,
+          "position": 0,
+          "content": "Social",
+          "is_script": true
+        },
+        {
+          "id": "rpg_area_scene",
+          "paneId": null,
+          "type": 1,
+          "position": 0,
+          "cssClass": "rpg-area-box",
+          "content": "%(areaLabel,%(areaLabel),La Citta' di Midia)",
+          "is_script": true,
+          "commands": "const box=document.querySelector('[data-ctrl-id=\"rpg_area_scene\"]');if(!box)return;const ph=box.querySelector('img.rpg-area-photo');let last=ph&&ph.src?ph.src:'';if(!last){const bg=getComputedStyle(box).backgroundImage||'';const m=bg.match(/url\\([\"']?([^\"')]+)[\"']?\\)/g);last=m&&m.length?m[m.length-1].replace(/^url\\([\"']?|[\"']?\\)$/g,''):'';}if(!last)return;const old=document.getElementById('ts2-rpg-picker');if(old)old.remove();const ov=document.createElement('div');ov.id='ts2-rpg-picker';ov.className='rpg-picker-overlay';ov.onclick=e=>{if(e.target===ov)ov.remove();};const card=document.createElement('div');card.className='rpg-picker-card rpg-lightbox-card';const head=document.createElement('div');head.className='rpg-picker-head';const ttl=document.createElement('span');ttl.textContent=getvar('areaLabel')||box.textContent.trim()||'Immagine Zona';head.appendChild(ttl);const cls=document.createElement('button');cls.className='rpg-picker-close';cls.textContent='X';cls.onclick=()=>ov.remove();head.appendChild(cls);const body=document.createElement('div');body.className='rpg-lightbox-body';const img=document.createElement('img');img.src=last;img.alt=ttl.textContent;body.appendChild(img);card.appendChild(head);card.appendChild(body);ov.appendChild(card);document.body.appendChild(ov);",
+          "tooltip": "Clicca per ingrandire l'immagine della zona / stanza"
+        }
+      ]
+    },
+    {
+      "position": 4,
+      "id": "column-right-bottom",
+      "background": "",
+      "width": "320px",
+      "autoexpand": false,
+      "items": [
+        {
+          "paneId": null,
+          "type": 2,
+          "position": 0,
+          "content": "Mapper",
+          "is_script": true
+        }
+      ]
+    },
+    {
+      "position": 5,
+      "id": "row-bottom-left",
+      "background": "",
+      "height": "",
+      "autoexpand": false,
+      "items": [
+        {
+          "type": 1,
+          "paneId": "",
+          "content": "",
+          "gauge": "TSSigDivini-riservaDivini,traguardoDivini",
+          "css": "position:absolute;left:22px;top:20px;right:105px;bottom:-25px;pointer-events:none;",
+          "background": null,
+          "color": "rgba(200,150,0,0.25)",
+          "blink": "TSSigDivini-riservaDivini>traguardoDivini*0.975",
+          "tooltip": "Indica la percentuale al traguardo di divini assegnato",
+          "visible": "traguardoDivini",
+          "commands": null,
+          "checkbox": "TSSigDivini-riservaDivini>=traguardoDivini"
+        },
+        {
+          "id": "hero_hp_bar",
+          "paneId": null,
+          "color": "rgba(0,0,0,0.33)",
+          "type": 1,
+          "cssClass": "rpg-gauge rpg-gauge-hp rpg-gauge-hero rpg-icon rpg-icon-hero",
+          "content": "%(TSPersonaggio) %(TSHp)/%(TSMaxHp) %(afk,%c0008AFK,)",
+          "css": "position:relative;",
+          "gauge": "TSHp,TSMaxHp",
+          "style": null,
+          "background": "#882222",
+          "commands": "afk",
+          "tooltip": "Premendo qui cambi lo stato di AFK",
+          "blink": "TSHp<TSMaxHp/4"
+        },
+        {
+          "type": 1,
+          "paneId": null,
+          "content": "Room:%(TSRoom) Inv:%(Inv,%(Inv),0) Stealth:%(Stealth,<On>,<Off>) Snoop:%(Snoop,%(Snoop),<Off>)",
+          "visible": "Immortal"
+        },
+        {
+          "id": "buff_sanc",
+          "paneId": null,
+          "type": 1,
+          "cssClass": "rpg-buff-slot rpg-buff-sanc rpg-icon rpg-icon-sanc",
+          "content": "Sanc",
+          "css": "position:relative;",
+          "commands": "sanc",
+          "checkbox": "sancato",
+          "blink": "scadenzaSanc",
+          "tooltip": "Santuario (clicca per castare sanc / verda)",
+          "visible": "!Immortal"
+        },
+        {
+          "id": "buff_shield",
+          "paneId": null,
+          "type": 1,
+          "cssClass": "rpg-buff-slot rpg-buff-shield rpg-icon rpg-icon-shield",
+          "content": "Scudo",
+          "css": "position:relative;",
+          "commands": "fs",
+          "checkbox": "scudato",
+          "blink": "scadenzaScudo",
+          "tooltip": "Scudo elementale (clicca per castare fs)",
+          "visible": "!Immortal"
+        },
+        {
+          "id": "buff_spells_strip",
+          "paneId": null,
+          "type": 1,
+          "stack": 1,
+          "cssClass": "rpg-spells-bar",
+          "content": "",
+          "commands": "spells",
+          "tooltip": "Incantesimi attivi (clicca per inviare 'spells')",
+          "visible": "!Immortal",
+          "items": [
+            {
+              "id": "spell_invis",
+              "paneId": null,
+              "type": 1,
+              "cssClass": "rpg-spell-badge rpg-spell-invis rpg-icon rpg-icon-invis",
+              "content": "I",
+              "visible": "hasInvis",
+              "tooltip": "Invisibilita' attiva"
+            },
+            {
+              "id": "spell_ts",
+              "paneId": null,
+              "type": 1,
+              "cssClass": "rpg-spell-badge rpg-spell-ts rpg-icon rpg-icon-eye",
+              "content": "T",
+              "visible": "hasTrueSight",
+              "tooltip": "True Sight attivo"
+            },
+            {
+              "id": "spell_detect",
+              "paneId": null,
+              "type": 1,
+              "cssClass": "rpg-spell-badge rpg-spell-detect rpg-icon rpg-icon-compass",
+              "content": "D",
+              "visible": "hasDetect",
+              "tooltip": "Detect attivo"
+            },
+            {
+              "id": "spell_armor",
+              "paneId": null,
+              "type": 1,
+              "cssClass": "rpg-spell-badge rpg-spell-armor rpg-icon rpg-icon-armor",
+              "content": "A",
+              "visible": "hasArmor",
+              "tooltip": "Armor / Barkskin attivo"
+            },
+            {
+              "id": "spell_nature",
+              "paneId": null,
+              "type": 1,
+              "cssClass": "rpg-spell-badge rpg-spell-nature rpg-icon rpg-icon-leaf",
+              "content": "N",
+              "visible": "hasNature",
+              "tooltip": "Nature's Protection attivo"
+            },
+            {
+              "id": "spell_globe",
+              "paneId": null,
+              "type": 1,
+              "cssClass": "rpg-spell-badge rpg-spell-globe rpg-icon rpg-icon-orb",
+              "content": "G",
+              "visible": "hasGlobe",
+              "tooltip": "Globe / Grow attivo"
+            },
+            {
+              "id": "spell_blink",
+              "paneId": null,
+              "type": 1,
+              "cssClass": "rpg-spell-badge rpg-spell-blink rpg-spell-counter rpg-icon rpg-icon-blink",
+              "content": "%(TSBlink)",
+              "visible": "TSBlink>0",
+              "tooltip": "Blink rimanenti: %(TSBlink)"
+            },
+            {
+              "id": "spell_list_btn",
+              "paneId": null,
+              "type": 1,
+              "cssClass": "rpg-spell-badge rpg-icon rpg-icon-spells",
+              "content": "S",
+              "tooltip": "Incantesimi attivi (%(TSSpells)) — clicca per comando 'spells'"
+            }
+          ]
+        },
+        {
+          "id": "combat_tank",
+          "paneId": null,
+          "color": "rgb(25, 150, 25)",
+          "background": "darkred",
+          "type": 1,
+          "cssClass": "rpg-gauge rpg-gauge-tank rpg-icon rpg-icon-tank",
+          "content": "%c0015%(tankKey,11): %(tankPercent<50,%c5000%c1011%(TSTankCond,-11),%c0007%(TSTankCond,-11))",
+          "css": "position:relative;font-size:11px;min-width:135px;",
+          "gauge": "tankPercent,tankMax",
+          "commands": "if (this.TSTank!=this.TSPersonaggio) send('assist ' + this.tankKey)",
+          "visible": null,
+          "is_script": true,
+          "checkbox": "TSTank!='*'",
+          "tooltip": "Assisti il tank"
+        },
+        {
+          "id": "combat_mob",
+          "paneId": null,
+          "color": "rgb(25, 150, 25)",
+          "background": "black",
+          "type": 1,
+          "cssClass": "rpg-gauge rpg-gauge-mob rpg-icon rpg-icon-mob",
+          "content": "%c0015%(mobKey,11): %c0007%(TSMobCond,-11)",
+          "css": "position:relative;font-size:11px;min-width:135px;",
+          "gauge": "mobPercent,mobMax",
+          "commands": "send('attack ' + this.mobKey)",
+          "visible": null,
+          "is_script": true,
+          "checkbox": "TSMob!='*'",
+          "tooltip": "Attacca l'avversario"
+        }
+      ]
+    },
+    {
+      "position": 6,
+      "id": "row-bottom-right",
+      "background": "",
+      "height": "",
+      "autoexpand": false,
+      "items": [
+        {
+          "id": "status_sector",
+          "paneId": null,
+          "type": 0,
+          "cssClass": "rpg-buff-slot rpg-status-sector rpg-icon rpg-icon-sector",
+          "content": "Settore",
+          "commands": "if (this.healtype==\"C\") { if (this.TSSettore!=\"Chiuso\") { send(\"cast 'control w' worse\") } } else if (this.healtype==\"D\") { if (this.TSSettore!=\"Chiuso\") { send(\"cast 'control w' worse\") } else { send(\"bloom\") } }",
+          "checkbox": "TSSettore!='Chiuso'",
+          "is_script": true,
+          "tooltip": "Settore: %(TSSettore) (clicca per bloom / control weather)"
+        },
+        {
+          "id": "status_stance",
+          "paneId": null,
+          "type": 0,
+          "cssClass": "rpg-buff-slot rpg-status-stance rpg-icon rpg-icon-stance",
+          "content": "Posizione",
+          "commands": "if (this.TSPosizione!='In piedi') { send('stand') } else { send('sit') }",
+          "checkbox": "TSPosizione!='In piedi'",
+          "is_script": true,
+          "tooltip": "Posizione: %(TSPosizione) (clicca per stand / sit)"
+        },
+        {
+          "id": "status_lag",
+          "paneId": null,
+          "type": 1,
+          "cssClass": "rpg-buff-slot rpg-status-lag rpg-icon rpg-icon-lag",
+          "content": "Lag",
+          "checkbox": "TSLag=='+'",
+          "tooltip": "Stato: %(TSLag==+,Laggato,Reattivo)"
+        },
+        {
+          "id": "tap_ui",
+          "w": 150,
+          "h": 150,
+          "paneId": null,
+          "type": 1,
+          "css": "margin:0;border:0;padding:0;position:absolute;top:-150px;right:0;background-image:url(css/images/clickUI-small.png) !important;opacity:0.7;",
+          "stack": 0,
+          "content": "",
+          "visible": "ClickControls",
+          "items": [
+            { "parent": null, "background": "transparent", "w": 40, "h": 40, "x": 5, "y": 5, "paneId": null, "type": 0, "css": "position:absolute;margin:0;border:0;outline:none !important;background-image:none !important;", "stack": 0, "content": "", "commands": "attack", "tooltip": "Assisti gruppo o attacca il primo mob" },
+            { "parent": null, "background": "transparent", "w": 40, "h": 40, "x": 55, "y": 5, "paneId": null, "type": 0, "css": "position:absolute;margin:0;border:0;outline:none !important;background-image:none !important;", "stack": 0, "content": "", "commands": "nord" },
+            { "parent": null, "background": "transparent", "w": 40, "h": 40, "x": 105, "y": 5, "paneId": null, "type": 0, "css": "position:absolute;margin:0;border:0;outline:none !important;background-image:none !important;", "stack": 0, "content": "", "commands": "up" },
+            { "parent": null, "background": "transparent", "w": 40, "h": 40, "x": 5, "y": 55, "paneId": null, "type": 0, "css": "position:absolute;margin:0;border:0;outline:none !important;background-image:none !important;", "stack": 0, "content": "", "commands": "west" },
+            { "parent": null, "background": "transparent", "w": 40, "h": 40, "x": 55, "y": 55, "paneId": null, "type": 0, "css": "position:absolute;margin:0;border:0;outline:none !important;background-image:none !important;", "stack": 0, "content": "", "commands": "stoporfleeorlook", "tooltip": "Stoppa o flea, o se fuori combat guarda" },
+            { "parent": null, "background": "transparent", "w": 40, "h": 40, "x": 105, "y": 55, "paneId": null, "type": 0, "css": "position:absolute;margin:0;border:0;outline:none !important;background-image:none !important;", "stack": 0, "content": "", "commands": "est" },
+            { "parent": null, "background": "transparent", "w": 40, "h": 40, "x": 5, "y": 105, "paneId": null, "type": 0, "css": "position:absolute;margin:0;border:0;outline:none !important;background-image:none !important;", "stack": 0, "content": "", "commands": "casta", "tooltip": "Cura o casta" },
+            { "parent": null, "background": "transparent", "w": 40, "h": 40, "x": 55, "y": 105, "paneId": null, "type": 0, "css": "position:absolute;margin:0;border:0;outline:none !important;background-image:none !important;", "stack": 0, "content": "", "commands": "sud" },
+            { "parent": null, "background": "transparent", "w": 40, "h": 40, "x": 105, "y": 105, "paneId": null, "type": 0, "css": "position:absolute;margin:0;border:0;outline:none !important;background-image:none !important;", "stack": 0, "content": "", "commands": "down" }
+          ]
+        }
+      ]
+    },
+    {
+      "position": 7,
+      "id": "column-left-top",
+      "background": "",
+      "width": "290px",
+      "autoexpand": false,
+      "items": [
+        {
+          "id": "hero_card",
+          "paneId": null,
+          "type": 1,
+          "stack": 1,
+          "cssClass": "rpg-hero-card",
+          "content": "",
+          "tooltip": "Scheda Eroe (personalizza ritratto e classi in Disposizione schermo)",
+          "items": [
+            {
+              "id": "hero_portrait",
+              "paneId": null,
+              "type": 1,
+              "cssClass": "rpg-portrait %(heroPortrait,%(heroPortrait),rpg-portrait-mago)",
+              "content": "",
+              "is_script": true,
+              "commands": "const presetsM=[['W','Guerriero','rpg-portrait-guerriero','images/rpg/portraits/guerriero.jpg'],['B','Barbaro','rpg-portrait-barbaro','images/rpg/portraits/barbaro.jpg'],['T','Ladro','rpg-portrait-ladro','images/rpg/portraits/ladro.jpg'],['C','Chierico','rpg-portrait-chierico','images/rpg/portraits/chierico.jpg'],['M','Mago','rpg-portrait-mago','images/rpg/portraits/mago.jpg'],['M','Stregone','rpg-portrait-stregone','images/rpg/portraits/stregone.jpg'],['I','Psionico','rpg-portrait-psionico','images/rpg/portraits/psionico.jpg'],['D','Druido','rpg-portrait-druido','images/rpg/portraits/druido.jpg'],['R','Ranger','rpg-portrait-ranger','images/rpg/portraits/ranger.jpg'],['K','Monaco','rpg-portrait-monaco','images/rpg/portraits/monaco.jpg'],['P','Paladino','rpg-portrait-paladino','images/rpg/portraits/paladino.jpg'],['A','Antipaladino','rpg-portrait-antipaladino','images/rpg/portraits/antipaladino.jpg'],['H','Bardo','rpg-portrait-bardo','images/rpg/portraits/bardo.jpg']];const presetsF=[['W','Guerriera','rpg-portrait-guerriero-f','images/rpg/portraits/guerriero_f.jpg'],['B','Barbara','rpg-portrait-barbaro-f','images/rpg/portraits/barbaro_f.jpg'],['T','Ladra','rpg-portrait-ladro-f','images/rpg/portraits/ladro_f.jpg'],['C','Chierica','rpg-portrait-chierico-f','images/rpg/portraits/chierico_f.jpg'],['M','Maga','rpg-portrait-mago-f','images/rpg/portraits/mago_f.jpg'],['M','Stregona','rpg-portrait-stregone-f','images/rpg/portraits/stregone_f.jpg'],['I','Psionica','rpg-portrait-psionico-f','images/rpg/portraits/psionico_f.jpg'],['D','Druida','rpg-portrait-druido-f','images/rpg/portraits/druido_f.jpg'],['R','Ranger','rpg-portrait-ranger-f','images/rpg/portraits/ranger_f.jpg'],['K','Monaca','rpg-portrait-monaco-f','images/rpg/portraits/monaco_f.jpg'],['P','Paladina','rpg-portrait-paladino-f','images/rpg/portraits/paladino_f.jpg'],['A','Antipaladina','rpg-portrait-antipaladino-f','images/rpg/portraits/antipaladino_f.jpg'],['H','Barda','rpg-portrait-bardo-f','images/rpg/portraits/bardo_f.jpg']];const presetsR=[['','Elfo','rpg-portrait-race-elfo','images/rpg/portraits/race_elfo.jpg'],['','Umano','rpg-portrait-race-umano','images/rpg/portraits/race_umano.jpg'],['','Nano','rpg-portrait-race-nano','images/rpg/portraits/race_nano.jpg'],['','Gnomo','rpg-portrait-race-gnomo','images/rpg/portraits/race_gnomo.jpg'],['','Halfling','rpg-portrait-race-halfling','images/rpg/portraits/race_halfling.jpg'],['','Brownie','rpg-portrait-race-brownie','images/rpg/portraits/race_brownie.jpg'],['','Goblin','rpg-portrait-race-goblin','images/rpg/portraits/race_goblin.jpg'],['','Scimmia','rpg-portrait-race-scimmia','images/rpg/portraits/race_scimmia.jpg'],['','Orco','rpg-portrait-race-orco','images/rpg/portraits/race_orco.jpg'],['','Troll','rpg-portrait-race-troll','images/rpg/portraits/race_troll.jpg'],['','Gigante','rpg-portrait-race-gigante','images/rpg/portraits/race_gigante.jpg'],['','Gig. Fuoco','rpg-portrait-race-gigante-fuoco','images/rpg/portraits/race_gigante_fuoco.jpg'],['','Gig. Ghiaccio','rpg-portrait-race-gigante-ghiaccio','images/rpg/portraits/race_gigante_ghiaccio.jpg'],['','Gig. Tempeste','rpg-portrait-race-gigante-tempeste','images/rpg/portraits/race_gigante_tempeste.jpg'],['','Angelo','rpg-portrait-race-angelo','images/rpg/portraits/race_angelo.jpg'],['','Demone','rpg-portrait-race-demone','images/rpg/portraits/race_demone.jpg'],['','Elfo Oscuro','rpg-portrait-race-elfo-oscuro','images/rpg/portraits/race_elfo_oscuro.jpg'],['','Titano','rpg-portrait-race-titano','images/rpg/portraits/race_titano.jpg'],['','Panda','rpg-portrait-race-panda','images/rpg/portraits/race_panda.jpg'],['','Mindflayer','rpg-portrait-race-mindflayer','images/rpg/portraits/race_mindflayer.jpg'],['','Skexie','rpg-portrait-race-skexie','images/rpg/portraits/race_skexie.jpg'],['','Uomo Lucertola','rpg-portrait-race-uomo-lucertola','images/rpg/portraits/race_uomo_lucertola.jpg'],['','Puffo','rpg-portrait-race-puffo','images/rpg/portraits/race_puffo.jpg']];const presetsRF=[['','Elfa','rpg-portrait-race-elfo-f','images/rpg/portraits/race_elfo_f.jpg'],['','Umana','rpg-portrait-race-umano-f','images/rpg/portraits/race_umano_f.jpg'],['','Nana','rpg-portrait-race-nano-f','images/rpg/portraits/race_nano_f.jpg'],['','Gnoma','rpg-portrait-race-gnomo-f','images/rpg/portraits/race_gnomo_f.jpg'],['','Halfling F','rpg-portrait-race-halfling-f','images/rpg/portraits/race_halfling_f.jpg'],['','Angelo F','rpg-portrait-race-angelo-f','images/rpg/portraits/race_angelo_f.jpg']];const old=document.getElementById('ts2-rpg-picker');if(old)old.remove();const cur=getvar('heroPortrait')||'rpg-portrait-mago';let tab=cur.includes('-race-')?(cur.endsWith('-f')?'RF':'R'):(cur.endsWith('-f')?'F':'M');const ov=document.createElement('div');ov.id='ts2-rpg-picker';ov.className='rpg-picker-overlay';ov.onclick=e=>{if(e.target===ov)ov.remove();};const card=document.createElement('div');card.className='rpg-picker-card';const head=document.createElement('div');head.className='rpg-picker-head';head.innerHTML='<span>SCEGLI RITRATTO</span>';const gWrap=document.createElement('div');gWrap.className='rpg-picker-gender';const btnM=document.createElement('button');btnM.type='button';btnM.textContent='Classi M';const btnF=document.createElement('button');btnF.type='button';btnF.textContent='Classi F';const btnR=document.createElement('button');btnR.type='button';btnR.textContent='Razze M';const btnRF=document.createElement('button');btnRF.type='button';btnRF.textContent='Razze F';gWrap.appendChild(btnM);gWrap.appendChild(btnF);gWrap.appendChild(btnR);gWrap.appendChild(btnRF);head.appendChild(gWrap);const clsBtn=document.createElement('button');clsBtn.className='rpg-picker-close';clsBtn.textContent='X';clsBtn.onclick=()=>ov.remove();head.appendChild(clsBtn);card.appendChild(head);const grid=document.createElement('div');grid.className='rpg-picker-grid';const render=()=>{btnM.className=tab==='M'?'active':'';btnF.className=tab==='F'?'active':'';btnR.className=tab==='R'?'active':'';btnRF.className=tab==='RF'?'active':'';grid.innerHTML='';const list=tab==='M'?presetsM:(tab==='F'?presetsF:(tab==='R'?presetsR:presetsRF));for(const p of list){const b=document.createElement('button');b.type='button';b.className='rpg-picker-item'+(cur===p[2]?' selected':'');b.innerHTML=(p[0]?'<span class=\"rpg-picker-code\">'+p[0]+'</span>':'')+'<img src=\"'+p[3]+'\" alt=\"'+p[1]+'\"><span>'+p[1]+'</span>';b.onclick=()=>{setvar('heroPortrait',p[2]);ov.remove();};grid.appendChild(b);}};btnM.onclick=()=>{tab='M';render();};btnF.onclick=()=>{tab='F';render();};btnR.onclick=()=>{tab='R';render();};btnRF.onclick=()=>{tab='RF';render();};render();card.appendChild(grid);ov.appendChild(card);document.body.appendChild(ov);",
+              "tooltip": "Clicca per scegliere il ritratto (Classi M/F o Razze) di Tempora Sanguinis"
+            },
+            {
+              "id": "hero_info",
+              "paneId": null,
+              "type": 1,
+              "stack": 3,
+              "position": 2,
+              "cssClass": "rpg-hero-info",
+              "content": "",
+              "items": [
+                {
+                  "paneId": null,
+                  "type": 1,
+                  "cssClass": "rpg-hero-name",
+                  "content": "%(TSPersonaggio,%(TSPersonaggio),Avventuriero)"
+                },
+                {
+                  "paneId": null,
+                  "type": 1,
+                  "cssClass": "rpg-hero-sub",
+                  "content": "%(TSAlign,%(TSAlign),Tempora Sanguinis)"
+                },
+                {
+                  "paneId": null,
+                  "type": 1,
+                  "cssClass": "rpg-hero-stat",
+                  "content": "HP: %(TSHp)/%(TSMaxHp)\nMana: %(TSMana)/%(TSMaxMana)\nMove: %(TSMov)/%(TSMaxMov)"
+                }
+              ]
+            },
+            {
+              "id": "hero_classes",
+              "paneId": null,
+              "type": 1,
+              "stack": 3,
+              "cssClass": "rpg-class-col",
+              "content": "",
+              "items": [
+                {
+                  "id": "hero_class_1",
+                  "paneId": null,
+                  "type": 1,
+                  "cssClass": "rpg-class-badge %(heroClass1Css,%(heroClass1Css),rpg-cls-empty)",
+                  "content": "%(heroClass1,%(heroClass1),+)",
+                  "is_script": true,
+                  "commands": "const slot=1;const list=[['W','Guerriero','rpg-cls-w','#d8a35d'],['B','Barbaro','rpg-cls-b','#e0564b'],['T','Ladro','rpg-cls-t','#b49bd6'],['C','Chierico','rpg-cls-c','#fff0b8'],['M','Mago','rpg-cls-m','#6ab0ff'],['M','Stregone','rpg-cls-s','#ff7e42'],['I','Psionico','rpg-cls-i','#d47aff'],['D','Druido','rpg-cls-d','#6ce085'],['R','Ranger','rpg-cls-r','#8fd46e'],['K','Monaco','rpg-cls-k','#f0c265'],['P','Paladino','rpg-cls-p','#ffe38f'],['A','Antipaladino','rpg-cls-a','#d94149'],['H','Bardo','rpg-cls-h','#f2a6d8'],['','Nessuna','rpg-cls-empty','#9e8a6b']];const old=document.getElementById('ts2-rpg-picker');if(old)old.remove();const cur=getvar('heroClass'+slot+'Css')||'';const ov=document.createElement('div');ov.id='ts2-rpg-picker';ov.className='rpg-picker-overlay';ov.onclick=e=>{if(e.target===ov)ov.remove();};const card=document.createElement('div');card.className='rpg-picker-card';const head=document.createElement('div');head.className='rpg-picker-head';head.innerHTML='<span>SCEGLI CLASSE '+slot+'</span>';const clsBtn=document.createElement('button');clsBtn.className='rpg-picker-close';clsBtn.textContent='X';clsBtn.onclick=()=>ov.remove();head.appendChild(clsBtn);card.appendChild(head);const grid=document.createElement('div');grid.className='rpg-picker-grid rpg-picker-classes';for(const c of list){const b=document.createElement('button');b.type='button';b.className='rpg-picker-item'+(cur===c[2]?' selected':'');b.innerHTML='<span class=\"rpg-picker-cls-badge\" style=\"color:'+c[3]+'\">'+(c[0]||'-')+'</span><span>'+c[1]+'</span>';b.onclick=()=>{setvar('heroClass'+slot,c[0]);setvar('heroClass'+slot+'Css',c[2]);ov.remove();};grid.appendChild(b);}card.appendChild(grid);ov.appendChild(card);document.body.appendChild(ov);",
+                  "tooltip": "Clicca per scegliere la Classe 1"
+                },
+                {
+                  "id": "hero_class_2",
+                  "paneId": null,
+                  "type": 1,
+                  "cssClass": "rpg-class-badge %(heroClass2Css,%(heroClass2Css),rpg-cls-empty)",
+                  "content": "%(heroClass2,%(heroClass2),+)",
+                  "is_script": true,
+                  "commands": "const slot=2;const list=[['W','Guerriero','rpg-cls-w','#d8a35d'],['B','Barbaro','rpg-cls-b','#e0564b'],['T','Ladro','rpg-cls-t','#b49bd6'],['C','Chierico','rpg-cls-c','#fff0b8'],['M','Mago','rpg-cls-m','#6ab0ff'],['M','Stregone','rpg-cls-s','#ff7e42'],['I','Psionico','rpg-cls-i','#d47aff'],['D','Druido','rpg-cls-d','#6ce085'],['R','Ranger','rpg-cls-r','#8fd46e'],['K','Monaco','rpg-cls-k','#f0c265'],['P','Paladino','rpg-cls-p','#ffe38f'],['A','Antipaladino','rpg-cls-a','#d94149'],['H','Bardo','rpg-cls-h','#f2a6d8'],['','Nessuna','rpg-cls-empty','#9e8a6b']];const old=document.getElementById('ts2-rpg-picker');if(old)old.remove();const cur=getvar('heroClass'+slot+'Css')||'';const ov=document.createElement('div');ov.id='ts2-rpg-picker';ov.className='rpg-picker-overlay';ov.onclick=e=>{if(e.target===ov)ov.remove();};const card=document.createElement('div');card.className='rpg-picker-card';const head=document.createElement('div');head.className='rpg-picker-head';head.innerHTML='<span>SCEGLI CLASSE '+slot+'</span>';const clsBtn=document.createElement('button');clsBtn.className='rpg-picker-close';clsBtn.textContent='X';clsBtn.onclick=()=>ov.remove();head.appendChild(clsBtn);card.appendChild(head);const grid=document.createElement('div');grid.className='rpg-picker-grid rpg-picker-classes';for(const c of list){const b=document.createElement('button');b.type='button';b.className='rpg-picker-item'+(cur===c[2]?' selected':'');b.innerHTML='<span class=\"rpg-picker-cls-badge\" style=\"color:'+c[3]+'\">'+(c[0]||'-')+'</span><span>'+c[1]+'</span>';b.onclick=()=>{setvar('heroClass'+slot,c[0]);setvar('heroClass'+slot+'Css',c[2]);ov.remove();};grid.appendChild(b);}card.appendChild(grid);ov.appendChild(card);document.body.appendChild(ov);",
+                  "tooltip": "Clicca per scegliere la Classe 2 (multiclasse)"
+                },
+                {
+                  "id": "hero_class_3",
+                  "paneId": null,
+                  "type": 1,
+                  "cssClass": "rpg-class-badge %(heroClass3Css,%(heroClass3Css),rpg-cls-empty)",
+                  "content": "%(heroClass3,%(heroClass3),+)",
+                  "is_script": true,
+                  "commands": "const slot=3;const list=[['W','Guerriero','rpg-cls-w','#d8a35d'],['B','Barbaro','rpg-cls-b','#e0564b'],['T','Ladro','rpg-cls-t','#b49bd6'],['C','Chierico','rpg-cls-c','#fff0b8'],['M','Mago','rpg-cls-m','#6ab0ff'],['M','Stregone','rpg-cls-s','#ff7e42'],['I','Psionico','rpg-cls-i','#d47aff'],['D','Druido','rpg-cls-d','#6ce085'],['R','Ranger','rpg-cls-r','#8fd46e'],['K','Monaco','rpg-cls-k','#f0c265'],['P','Paladino','rpg-cls-p','#ffe38f'],['A','Antipaladino','rpg-cls-a','#d94149'],['H','Bardo','rpg-cls-h','#f2a6d8'],['','Nessuna','rpg-cls-empty','#9e8a6b']];const old=document.getElementById('ts2-rpg-picker');if(old)old.remove();const cur=getvar('heroClass'+slot+'Css')||'';const ov=document.createElement('div');ov.id='ts2-rpg-picker';ov.className='rpg-picker-overlay';ov.onclick=e=>{if(e.target===ov)ov.remove();};const card=document.createElement('div');card.className='rpg-picker-card';const head=document.createElement('div');head.className='rpg-picker-head';head.innerHTML='<span>SCEGLI CLASSE '+slot+'</span>';const clsBtn=document.createElement('button');clsBtn.className='rpg-picker-close';clsBtn.textContent='X';clsBtn.onclick=()=>ov.remove();head.appendChild(clsBtn);card.appendChild(head);const grid=document.createElement('div');grid.className='rpg-picker-grid rpg-picker-classes';for(const c of list){const b=document.createElement('button');b.type='button';b.className='rpg-picker-item'+(cur===c[2]?' selected':'');b.innerHTML='<span class=\"rpg-picker-cls-badge\" style=\"color:'+c[3]+'\">'+(c[0]||'-')+'</span><span>'+c[1]+'</span>';b.onclick=()=>{setvar('heroClass'+slot,c[0]);setvar('heroClass'+slot+'Css',c[2]);ov.remove();};grid.appendChild(b);}card.appendChild(grid);ov.appendChild(card);document.body.appendChild(ov);",
+                  "tooltip": "Clicca per scegliere la Classe 3 (triclasse)"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "position": 8,
+      "id": "column-left-bottom",
+      "background": "",
+      "width": "290px",
+      "autoexpand": false,
+      "items": [
+        {
+          "id": "tick_and_btn",
+          "paneId": null,
+          "type": 1,
+          "css": null,
+          "stack": 1,
+          "content": "",
+          "items": [
+            {
+              "paneId": null,
+              "color": "#AAAAAA",
+              "parent": null,
+              "type": 0,
+              "position": 0,
+              "cssClass": "rpg-slot-sm rpg-weapon rpg-icon rpg-icon-extra",
+              "content": "EXTRA",
+              "commands": "send('extra')",
+              "checkbox": "usiExtra",
+              "tooltip": "Arma: Extra",
+              "is_script": true,
+              "visible": "!Immortal"
+            },
+            {
+              "paneId": null,
+              "color": "#FF3333",
+              "parent": null,
+              "type": 0,
+              "position": 0,
+              "cssClass": "rpg-slot-sm rpg-resist-fire rpg-icon rpg-icon-fire",
+              "content": "ResFIRE",
+              "commands": "send('immufire')",
+              "checkbox": "usiImmuFire",
+              "tooltip": "Resistenza Fuoco",
+              "is_script": true,
+              "visible": "!Immortal"
+            },
+            {
+              "paneId": null,
+              "parent": null,
+              "color": "rgb(221 221 221)",
+              "cssClass": "rpg-gauge rpg-gauge-tick rpg-icon rpg-icon-tick",
+              "type": 0,
+              "content": "Tick: %(TickRemaining) sec.",
+              "commands": "tick",
+              "gauge": "TickRemaining,currentTickLenght",
+              "is_script": false,
+              "position": 2,
+              "background": "rgba(255,255,255,0.5)"
+            }
+          ],
+          "background": "rgb(0,0,0,0.3)"
+        },
+        {
+          "id": "mv_and_btn",
+          "paneId": null,
+          "type": 1,
+          "css": null,
+          "stack": 1,
+          "content": "",
+          "items": [
+            {
+              "paneId": null,
+              "color": "#AAAAAA",
+              "parent": null,
+              "type": 0,
+              "position": 0,
+              "cssClass": "rpg-slot-sm rpg-weapon rpg-icon rpg-icon-pierce",
+              "content": "PIERCE",
+              "commands": "send('pierce')",
+              "checkbox": "usiPierce",
+              "tooltip": "Arma: Pierce",
+              "is_script": true,
+              "visible": "!Immortal"
+            },
+            {
+              "paneId": null,
+              "color": "#AAAAFF",
+              "parent": null,
+              "type": 0,
+              "position": 0,
+              "cssClass": "rpg-slot-sm rpg-resist-cold rpg-icon rpg-icon-cold",
+              "content": "ResCOLD",
+              "commands": "send('immucold')",
+              "checkbox": "usiImmuCold",
+              "tooltip": "Resistenza Freddo",
+              "is_script": true,
+              "visible": "!Immortal"
+            },
+            {
+              "paneId": null,
+              "parent": null,
+              "color": "rgb(160 121 50)",
+              "cssClass": "rpg-gauge rpg-gauge-move rpg-icon rpg-icon-move",
+              "type": 0,
+              "content": "Move: %(TSMov)/%(TSMaxMov)",
+              "commands": "feast",
+              "gauge": "TSMov,TSMaxMov",
+              "is_script": false,
+              "position": 2,
+              "background": "rgba(255,255,255,0.5)"
+            }
+          ],
+          "background": "rgb(0,0,0,0.3)"
+        },
+        {
+          "id": "mn_and_btn",
+          "paneId": null,
+          "type": 1,
+          "css": null,
+          "stack": 1,
+          "content": "",
+          "items": [
+            {
+              "paneId": null,
+              "color": "#AAAAAA",
+              "parent": null,
+              "type": 0,
+              "position": 0,
+              "cssClass": "rpg-slot-sm rpg-weapon rpg-icon rpg-icon-slash",
+              "content": "SLASH",
+              "commands": "send('slash')",
+              "checkbox": "usiSlash",
+              "tooltip": "Arma: Slash",
+              "is_script": true,
+              "visible": "!Immortal"
+            },
+            {
+              "paneId": null,
+              "color": "blue",
+              "parent": null,
+              "type": 0,
+              "position": 0,
+              "cssClass": "rpg-slot-sm rpg-resist-ele rpg-icon rpg-icon-ele",
+              "content": "ResELE",
+              "commands": "send('immuele')",
+              "checkbox": "usiImmuEle",
+              "tooltip": "Resistenza Elettricita'",
+              "is_script": true,
+              "visible": "!Immortal"
+            },
+            {
+              "paneId": null,
+              "parent": null,
+              "color": "rgb(100 100 210)",
+              "cssClass": "rpg-gauge rpg-gauge-mana rpg-icon rpg-icon-mana",
+              "type": 0,
+              "content": "Mana: %(TSMana)/%(TSMaxMana)",
+              "commands": "cani",
+              "gauge": "TSMana,TSMaxMana",
+              "is_script": false,
+              "position": 2,
+              "background": "rgba(0,0,255,0.5)"
+            }
+          ],
+          "background": "rgb(0,0,0,0.3)"
+        },
+        {
+          "id": "hp_and_btn",
+          "paneId": null,
+          "type": 1,
+          "css": null,
+          "stack": 1,
+          "content": "",
+          "items": [
+            {
+              "paneId": null,
+              "color": "#AAAAAA",
+              "parent": null,
+              "type": 0,
+              "position": 0,
+              "cssClass": "rpg-slot-sm rpg-weapon rpg-icon rpg-icon-blunt",
+              "content": "BLUNT",
+              "commands": "send('blunt')",
+              "checkbox": "usiBlunt",
+              "tooltip": "Arma: Blunt",
+              "is_script": true,
+              "visible": "!Immortal"
+            },
+            {
+              "paneId": null,
+              "color": "#33FF33",
+              "parent": null,
+              "type": 0,
+              "position": 0,
+              "cssClass": "rpg-slot-sm rpg-resist-acid rpg-icon rpg-icon-acid",
+              "content": "ResACID",
+              "commands": "send('immuacid')",
+              "checkbox": "usiImmuAcid",
+              "tooltip": "Resistenza Acido",
+              "is_script": true,
+              "visible": "!Immortal"
+            },
+            {
+              "paneId": null,
+              "parent": null,
+              "color": "#118811",
+              "cssClass": "rpg-gauge rpg-gauge-hp rpg-icon rpg-icon-hp",
+              "type": 0,
+              "content": "HP: %(TSHp)/%(TSMaxHp)",
+              "commands": "heal",
+              "gauge": "TSHp,TSMaxHp",
+              "blink": "TSHp<TSMaxHp/4",
+              "is_script": false,
+              "position": 2,
+              "background": "rgba(255,0,0,0.5)"
+            }
+          ],
+          "background": "rgb(0,0,0,0.3)"
+        },
+        {
+          "id": "left_tabs",
+          "paneId": null,
+          "type": 4,
+          "position": 2,
+          "css": "min-height:0;margin-bottom:4px;",
+          "content": "Schede Sinistra",
+          "items": [
+            {
+              "id": "tab_diario",
+              "paneId": null,
+              "type": 1,
+              "stack": 3,
+              "cssClass": "rpg-tab-gold",
+              "content": "Diario",
+              "tooltip": "Sigilli, Oro, Group Tell e Gruppo",
+              "items": [
+                {
+                  "id": "stats_ledger",
+                  "paneId": null,
+                  "type": 1,
+                  "cssClass": "rpg-ledger",
+                  "content": "%c0007 Divini:%cc %c0011%(TSSigDivini,6)%cc  PQ/h:  %c0015 %(_stat_pqh,4)%cc  MXP/h:%c0015 %(_stat_xph,7)%cc\n%c0007 Aria:  %cc %c0015%(TSSigAria,6)%cc  5 min: %c0011 %(_stat_pq5m,4)%cc  5 min:%c0002 %(_stat_xp5m,7)%cc\n%c0007 Acqua: %cc %c0014%(TSSigAcqua,6)%cc  15 min:%c0011 %(_stat_pq15m,4)%cc  15 min:%c0002%(_stat_xp15m,7)%cc\n%c0007 Terra: %cc %c0003%(TSSigTerra,6)%cc  1 ora: %c0011 %(_stat_pq1h,4)%cc  1 ora:%c0002 %(_stat_xp1h,7)%cc\n%c0007 Fuoco: %cc %c0009%(TSSigFuoco,6)%cc  Sess.: %c0011 %(_stat_pqsess,4)%cc  Sess.:%c0002 %(_stat_xpsess,7)%cc\n%c0011 Gold: %cc %c0011%(TSGoldK,7)%cc  %c0006Bank:%(TSBankK,7)%cc %c0015%(TSAlign,15)%cc",
+                  "visible": "!Immortal",
+                  "background": "rgba(0,0,0,0.4)",
+                  "color": "lightgray"
+                },
+                {
+                  "paneId": null,
+                  "type": 2,
+                  "position": 0,
+                  "content": "Group Tell",
+                  "visible": "!Immortal"
+                },
+                {
+                  "paneId": null,
+                  "type": 2,
+                  "position": 0,
+                  "content": "Gruppo",
+                  "visible": "!Immortal"
+                },
+                {
+                  "type": 2,
+                  "paneId": "",
+                  "content": "Logs",
+                  "visible": "Immortal"
+                }
+              ]
+            },
+            {
+              "id": "tab_auto",
+              "paneId": null,
+              "type": 1,
+              "stack": 3,
+              "cssClass": "rpg-tab-bronze",
+              "content": "Auto",
+              "tooltip": "Griglia Automatismi (18 trigger rapidi)",
+              "items": [
+                {
+                  "id": "rpg_auto_grid",
+                  "paneId": null,
+                  "type": 1,
+                  "cssClass": "rpg-grid-6",
+                  "content": "",
+                  "visible": "!Immortal",
+                  "items": [
+                    { "paneId": null, "type": 0, "cssClass": "rpg-slot rpg-icon rpg-icon-assist", "content": "Autoassist", "commands": "autoassist", "checkbox": "autoassist", "tooltip": "AutoAssist — Assiste automaticamente il tank" },
+                    { "paneId": null, "type": 0, "cssClass": "rpg-slot rpg-icon rpg-icon-stop", "content": "AutoStop", "commands": "autostop", "checkbox": "autostop", "tooltip": "AutoStop — Interrompe il combattimento quando serve" },
+                    { "paneId": null, "type": 0, "cssClass": "rpg-slot rpg-icon rpg-icon-rescue", "content": "AutoRescue", "commands": "autorescue", "checkbox": "autorescue", "tooltip": "AutoRescue — Salva automaticamente i compagni" },
+                    { "paneId": null, "type": 0, "cssClass": "rpg-slot rpg-icon rpg-icon-bash", "content": "AutoBash", "commands": "autobash", "checkbox": "autobash", "tooltip": "AutoBash — Esegue bash in combattimento" },
+                    { "paneId": null, "type": 0, "cssClass": "rpg-slot rpg-icon rpg-icon-stab", "content": "Auto%(canPlay,Slam,Stab)", "commands": "autostab", "checkbox": "autostab", "tooltip": "AutoStab / AutoSlam" },
+                    { "paneId": null, "type": 0, "cssClass": "rpg-slot rpg-icon rpg-icon-fury", "content": "%(autofuryButton)", "commands": "this.autofuryToggle()", "checkbox": "autofuryEnabled()", "is_script": true, "tooltip": "AutoFury" },
+                    { "paneId": null, "type": 0, "cssClass": "rpg-slot rpg-icon rpg-icon-cast", "content": "AutoCast", "commands": "autocast", "checkbox": "autocast", "tooltip": "AutoCast — Lancia incantesimi in combattimento" },
+                    { "paneId": null, "type": 0, "cssClass": "rpg-slot rpg-icon rpg-icon-cleric", "content": "AutoCleric %(aclMinimum)%", "commands": "autocleric", "checkbox": "autocleric", "tooltip": "AutoCleric — Cura automatica del gruppo" },
+                    { "paneId": null, "type": 0, "cssClass": "rpg-slot rpg-icon rpg-icon-sanc", "content": "AutoSanc", "commands": "autosanc", "checkbox": "autosanc", "tooltip": "AutoSanc — Santuario automatico sul gruppo" },
+                    { "paneId": null, "type": 0, "cssClass": "rpg-slot rpg-icon rpg-icon-group", "content": "AutoGroup", "commands": "autogroup", "checkbox": "autogroup", "tooltip": "AutoGroup — Gruppa automaticamente chi ti segue" },
+                    { "paneId": null, "type": 0, "cssClass": "rpg-slot rpg-icon rpg-icon-order", "content": "AutoOrder", "commands": "autoorder", "checkbox": "autoorder", "tooltip": "AutoOrder — Ascolta gli ordini del capogruppo" },
+                    { "paneId": null, "type": 0, "cssClass": "rpg-slot rpg-icon rpg-icon-compass", "content": "AutoFollow", "commands": "autofollow", "checkbox": "autofollow", "tooltip": "AutoFollow — Segue in stagni e portali" },
+                    { "paneId": null, "type": 0, "cssClass": "rpg-slot rpg-icon rpg-icon-loot", "content": "AutoLoot", "commands": "autoloot", "checkbox": "autoloot", "tooltip": "AutoLoot — Raccoglie oro e oggetti dai corpi" },
+                    { "paneId": null, "type": 0, "cssClass": "rpg-slot rpg-icon rpg-icon-antispalm", "content": "Antispalm", "commands": "antispalm", "checkbox": "antispalm", "tooltip": "Antispalm — Cambia scudo elementale automaticamente" },
+                    { "paneId": null, "type": 0, "cssClass": "rpg-slot rpg-icon rpg-icon-armi", "content": "AutoArmi", "commands": "autoarmi", "checkbox": "autoarmi", "tooltip": "AutoArmi — Cambia armi se non colpiscono" },
+                    { "paneId": null, "type": 0, "cssClass": "rpg-slot rpg-icon rpg-icon-mob", "content": "AutoKill", "commands": "autokill", "checkbox": "autokill", "tooltip": "AutoKill — Uccidi a vista" },
+                    { "paneId": null, "type": 0, "cssClass": "rpg-slot rpg-icon rpg-icon-sanc", "content": "SelfSanc", "commands": "selfsanc", "checkbox": "selfsanc", "tooltip": "SelfSanc — Mantieni santuario su te stesso" },
+                    { "paneId": null, "type": 0, "cssClass": "rpg-slot rpg-icon rpg-icon-shield", "content": "SelfShield", "commands": "selfshield", "checkbox": "selfshield", "tooltip": "SelfShield — Mantieni lo scudo attivo su te stesso" }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "tab_equip",
+              "paneId": null,
+              "type": 1,
+              "stack": 3,
+              "cssClass": "rpg-tab-crimson",
+              "content": "Equip.",
+              "tooltip": "Equipaggiamento indossato dal personaggio",
+              "items": [
+                {
+                  "id": "equip_placeholder",
+                  "paneId": null,
+                  "type": 1,
+                  "position": 2,
+                  "cssClass": "rpg-pane-card rpg-icon rpg-icon-armor",
+                  "content": "EQUIPAGGIAMENTO\n\nScheda pronta per mostrare gli oggetti indossati dal personaggio (collegabile via MXP / script).",
+                  "commands": "eq",
+                  "tooltip": "Clicca per inviare il comando 'eq'"
+                }
+              ]
+            },
+            {
+              "id": "tab_inv",
+              "paneId": null,
+              "type": 1,
+              "stack": 3,
+              "cssClass": "rpg-tab-emerald",
+              "content": "Zaino",
+              "tooltip": "Inventario del personaggio",
+              "items": [
+                {
+                  "id": "inv_placeholder",
+                  "paneId": null,
+                  "type": 1,
+                  "position": 2,
+                  "cssClass": "rpg-pane-card rpg-icon rpg-icon-loot",
+                  "content": "INVENTARIO\n\nScheda pronta per visualizzare borse, pozioni e oggetti trasportati.",
+                  "commands": "inv",
+                  "tooltip": "Clicca per inviare il comando 'inv'"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "items": []
+}
