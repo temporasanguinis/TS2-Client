@@ -571,6 +571,17 @@ body.theme-medieval .rpg-portrait-race-gnomo-abissale   { background-image: url(
 body.theme-medieval .rpg-portrait-race-uomo-lucertola   { background-image: url(../images/rpg/portraits/race_uomo_lucertola.jpg); }
 body.theme-medieval .rpg-portrait-race-gnoll            { background-image: url(../images/rpg/portraits/race_gnoll.jpg); }
 body.theme-medieval .rpg-portrait-race-vege             { background-image: url(../images/rpg/portraits/race_vege.jpg); }
+body.theme-medieval .rpg-portrait-race-canguro          { background-image: url(../images/rpg/portraits/race_canguro.jpg); }
+body.theme-medieval .rpg-portrait-race-gigante-nuvole   { background-image: url(../images/rpg/portraits/race_gigante_nuvole.jpg); }
+body.theme-medieval .rpg-portrait-race-mezzogre         { background-image: url(../images/rpg/portraits/race_mezzogre.jpg); }
+body.theme-medieval .rpg-portrait-race-mezzelfo         { background-image: url(../images/rpg/portraits/race_mezzelfo.jpg); }
+body.theme-medieval .rpg-portrait-race-mezzorco         { background-image: url(../images/rpg/portraits/race_mezzorco.jpg); }
+body.theme-medieval .rpg-portrait-race-mezzo-gigante    { background-image: url(../images/rpg/portraits/race_mezzo_gigante.jpg); }
+body.theme-medieval .rpg-portrait-race-elfo-oro         { background-image: url(../images/rpg/portraits/race_elfo_oro.jpg); }
+body.theme-medieval .rpg-portrait-race-elfo-selvaggio   { background-image: url(../images/rpg/portraits/race_elfo_selvaggio.jpg); }
+body.theme-medieval .rpg-portrait-race-elfo-mari        { background-image: url(../images/rpg/portraits/race_elfo_mari.jpg); }
+body.theme-medieval .rpg-portrait-race-vampiro          { background-image: url(../images/rpg/portraits/race_vampiro.jpg); }
+body.theme-medieval .rpg-portrait-race-licantropo       { background-image: url(../images/rpg/portraits/race_licantropo.jpg); }
 
 /* Female Reincarnable Race Portrait Presets */
 body.theme-medieval .rpg-portrait-race-elfo-f           { background-image: url(../images/rpg/portraits/race_elfo_f.jpg); }
@@ -586,6 +597,7 @@ body.theme-medieval .rpg-portrait-race-troll-f          { background-image: url(
 body.theme-medieval .rpg-portrait-race-gigante-f        { background-image: url(../images/rpg/portraits/race_gigante_f.jpg); }
 body.theme-medieval .rpg-portrait-race-gigante-fuoco-f    { background-image: url(../images/rpg/portraits/race_gigante_fuoco_f.jpg); }
 body.theme-medieval .rpg-portrait-race-gigante-ghiaccio-f { background-image: url(../images/rpg/portraits/race_gigante_ghiaccio_f.jpg); }
+body.theme-medieval .rpg-portrait-race-gigante-nuvole-f   { background-image: url(../images/rpg/portraits/race_gigante_nuvole_f.jpg); }
 body.theme-medieval .rpg-portrait-race-gigante-tempeste-f { background-image: url(../images/rpg/portraits/race_gigante_tempeste_f.jpg); }
 body.theme-medieval .rpg-portrait-race-angelo-f         { background-image: url(../images/rpg/portraits/race_angelo_f.jpg); }
 body.theme-medieval .rpg-portrait-race-demone-f         { background-image: url(../images/rpg/portraits/race_demone_f.jpg); }
@@ -600,6 +612,16 @@ body.theme-medieval .rpg-portrait-race-uomo-lucertola-f { background-image: url(
 body.theme-medieval .rpg-portrait-race-gnoll-f          { background-image: url(../images/rpg/portraits/race_gnoll_f.jpg); }
 body.theme-medieval .rpg-portrait-race-puffo-f          { background-image: url(../images/rpg/portraits/race_puffo_f.jpg); }
 body.theme-medieval .rpg-portrait-race-vege-f           { background-image: url(../images/rpg/portraits/race_vege_f.jpg); }
+body.theme-medieval .rpg-portrait-race-canguro-f        { background-image: url(../images/rpg/portraits/race_canguro_f.jpg); }
+body.theme-medieval .rpg-portrait-race-mezzogre-f       { background-image: url(../images/rpg/portraits/race_mezzogre_f.jpg); }
+body.theme-medieval .rpg-portrait-race-mezzelfo-f       { background-image: url(../images/rpg/portraits/race_mezzelfo_f.jpg); }
+body.theme-medieval .rpg-portrait-race-mezzorco-f       { background-image: url(../images/rpg/portraits/race_mezzorco_f.jpg); }
+body.theme-medieval .rpg-portrait-race-mezzo-gigante-f  { background-image: url(../images/rpg/portraits/race_mezzo_gigante_f.jpg); }
+body.theme-medieval .rpg-portrait-race-elfo-oro-f       { background-image: url(../images/rpg/portraits/race_elfo_oro_f.jpg); }
+body.theme-medieval .rpg-portrait-race-elfo-selvaggio-f { background-image: url(../images/rpg/portraits/race_elfo_selvaggio_f.jpg); }
+body.theme-medieval .rpg-portrait-race-elfo-mari-f      { background-image: url(../images/rpg/portraits/race_elfo_mari_f.jpg); }
+body.theme-medieval .rpg-portrait-race-vampiro-f        { background-image: url(../images/rpg/portraits/race_vampiro_f.jpg); }
+body.theme-medieval .rpg-portrait-race-licantropo-f     { background-image: url(../images/rpg/portraits/race_licantropo_f.jpg); }
 
 body.theme-medieval .rpg-hero-info {
     flex: 1 1 auto;
