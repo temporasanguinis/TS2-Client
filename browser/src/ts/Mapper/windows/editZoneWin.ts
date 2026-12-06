@@ -2,6 +2,7 @@ import { cloneDeep } from "lodash";
 import {ExitDir, Room, RoomExit, Zone} from "../mapper"
 import { circleNavigate, colorCssToRGB, colorToHex } from "../../Core/util";
 import { MapperDrawing } from "../mapperDrawing";
+import { MapperTilesetRenderer } from "../mapperTilesetRenderer";
 import { Messagebox , Notification} from "../../App/messagebox";
 
 export type zoneCallback = (zone:Zone | null) => void;
@@ -18,6 +19,7 @@ export class EditZoneWin {
     private $backColor: JQuery;
     private $imgurl: JQuery;
     private $imgoffset: JQuery;
+    private $tileset: JQuery;
     private zone: Zone;
 
     constructor(private inZone: Zone, private callback: zoneCallback) {
@@ -36,9 +38,10 @@ export class EditZoneWin {
         this.zone.description = inZone?.description
         this.zone.label = inZone?.label
         this.zone.backColor = inZone?.backColor
-        this.zone.image = inZone.image
-        this.zone.imageOffset = {x: inZone.imageOffset?.x??0, y: inZone.imageOffset?.y??0}
-        this.zone.musicUrl = inZone.musicUrl
+        this.zone.image = inZone?.image
+        this.zone.imageOffset = {x: inZone?.imageOffset?.x??0, y: inZone?.imageOffset?.y??0}
+        this.zone.musicUrl = inZone?.musicUrl
+        this.zone.tileset = inZone?.tileset
 
         let win = document.createElement("div");
         win.style.display = "none";
@@ -98,6 +101,14 @@ export class EditZoneWin {
                         <div style="display:flex;flex-direction:row;padding:5px;">
                             <input style="flex:1" type="text" class="zoneedit-offset" title="Quanto spostare l'immagine in coordinate room">
                         </div>
+                        <div style="flex:none;">
+                            Tileset RPG (opzionale)
+                        </div>
+                        <div style="display:flex;flex-direction:row;padding:5px;">
+                            <select style="flex:1" class="zoneedit-tileset" title="Ambientazione/tileset opzionale usato nello stile RPG Top-Down">
+                                <option value="">[Predefinito]</option>
+                            </select>
+                        </div>
                         <div style="flex:auto;display:flex;flex-direction:row;">
                         </div>    
                     </div>
@@ -132,9 +143,17 @@ export class EditZoneWin {
         this.$imgurl = $(win.getElementsByClassName("zoneedit-image")[0]);
         this.$imgoffset = $(win.getElementsByClassName("zoneedit-offset")[0]);
         this.$music = $(win.getElementsByClassName("zoneedit-music")[0]);
+        this.$tileset = $(win.getElementsByClassName("zoneedit-tileset")[0]);
+
+        for (const p of MapperTilesetRenderer.getAvailablePacks()) {
+            const opt = document.createElement("option");
+            opt.value = p.id;
+            opt.textContent = p.label;
+            this.$tileset.append(opt);
+        }
         
         const w = 360
-        const h = 273
+        const h = 318
         const left = ($(window).width()-w)/2;
         const top = ($(window).height()-h)/2;
         (<any>this.$win).jqxWindow({isModal: true, width: w, height: h, minHeight: h, minWidth: w, position: { x: left, y: top }});
@@ -187,6 +206,14 @@ export class EditZoneWin {
         this.setUiValue(this.$label, this.zone.label);
         this.setUiValue(this.$imgurl, this.zone.image ?? "");
         this.setUiValue(this.$music, this.zone.musicUrl ?? "");
+        const curTs = this.zone.tileset ?? "";
+        if (curTs && this.$tileset.find(`option[value="${curTs}"]`).length === 0) {
+            const opt = document.createElement("option");
+            opt.value = curTs;
+            opt.textContent = curTs;
+            this.$tileset.append(opt);
+        }
+        this.$tileset.val(curTs);
         this.setUiValue(this.$imgoffset, this.zone.imageOffset ?
             this.zone.imageOffset.x + "," + this.zone.imageOffset.y : "");
         
@@ -212,6 +239,8 @@ export class EditZoneWin {
         this.setValue<typeof this.zone>("label", this.$label.val())
         this.setValue<typeof this.zone>("image", this.$imgurl.val())
         this.setValue<typeof this.zone>("musicUrl", this.$music.val())
+        const tsVal = (this.$tileset.val() as string) || "";
+        this.setValue<typeof this.zone>("tileset", tsVal || undefined)
         if (this.$imgoffset.val()) {
             let of = this.$imgoffset.val().split(",")
             if (of.length!=2) {
