@@ -1010,6 +1010,22 @@ div:focus-visible {
     font-family: monospace !important;
 }
 
+.courier-prime {
+    font-family: "Courier Prime", "Courier New", monospace !important;
+}
+
+.victor-mono {
+    font-family: "Victor Mono", "Consolas", monospace !important;
+}
+
+.cutive-mono {
+    font-family: "Cutive Mono", "Courier New", monospace !important;
+}
+
+.jetbrains-mono {
+    font-family: "JetBrains Mono", "Consolas", monospace !important;
+}
+
 .messageboxbuttons {
     padding-top: 5px;
     text-align: center;
@@ -3201,4 +3217,47 @@ code.hljs {
 
 .healed {
     animation: ts-combat-healed 2s ease-in-out 1;
+}
+
+@keyframes ts-blood-splatter-fade {
+    0% {
+        opacity: 0;
+        transform: translateY(-4px) scale(0.98);
+    }
+    14% {
+        opacity: 0.92;
+        transform: translateY(0) scale(1);
+    }
+    70% {
+        opacity: 0.72;
+        transform: translateY(4px) scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(9px) scale(1);
+    }
+}
+
+.blood-splatter {
+    position: relative;
+}
+
+.blood-splatter::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 30;
+    background:
+        /* Corner & edge organic crimson splatters (center stays 100% clear for text readability) */
+        radial-gradient(circle at 8% 12%, rgba(165, 10, 18, 0.85) 0 4px, rgba(120, 6, 12, 0.45) 7px, transparent 11px),
+        radial-gradient(circle at 14% 18%, rgba(150, 8, 16, 0.78) 0 2.5px, transparent 5px),
+        radial-gradient(circle at 6% 24%, rgba(135, 6, 14, 0.75) 0 2px, transparent 4px),
+        radial-gradient(circle at 92% 14%, rgba(165, 10, 18, 0.82) 0 5px, rgba(115, 5, 10, 0.4) 8px, transparent 13px),
+        radial-gradient(circle at 87% 22%, rgba(145, 8, 14, 0.72) 0 2.5px, transparent 5px),
+        radial-gradient(circle at 94% 28%, rgba(130, 6, 12, 0.7) 0 2px, transparent 4px),
+        radial-gradient(circle at 10% 88%, rgba(155, 8, 15, 0.78) 0 4.5px, transparent 9px),
+        radial-gradient(circle at 89% 86%, rgba(160, 10, 16, 0.82) 0 5px, transparent 10px),
+        radial-gradient(ellipse at center, transparent 58%, rgba(120, 6, 12, 0.42) 86%, rgba(155, 8, 16, 0.72) 100%);
+    animation: ts-blood-splatter-fade 4.2s ease-out 1 forwards;
 }
