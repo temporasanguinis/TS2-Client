@@ -837,6 +837,7 @@ export namespace TsClient {
     let theme_name: string = "metro";
     let theme_brightness: string = "light";
     let theme_codemirror: string = "neat";
+    let theme_style: string = "";
 
     export let client: Client;
     export let baseConfig = new UserConfig();
@@ -854,12 +855,17 @@ export namespace TsClient {
         return theme_codemirror
     }
 
-    export function setTheme(theme?:string, bright?: string, codem_theme?:string) {
+    export function GetStyleTheme() {
+        return theme_style;
+    }
+
+    export function setTheme(theme?:string, bright?: string, codem_theme?:string, styleClass?:string) {
 
         if (!theme && localStorage.getItem("theme_name")) {
             theme_name = localStorage.getItem("theme_name") || '';
             theme_brightness = localStorage.getItem("theme_brightness") || 'light';
             theme_codemirror = localStorage.getItem("theme_codeMirrorTheme") || 'light';
+            theme_style = localStorage.getItem("theme_style") || '';
         } else if (theme) {
             theme_name = theme;
             localStorage.setItem("theme_name", theme_name);
@@ -867,11 +873,22 @@ export namespace TsClient {
             localStorage.setItem("theme_brightness", theme_brightness);
             theme_codemirror = codem_theme;
             localStorage.setItem("theme_codeMirrorTheme", theme_codemirror);
+            theme_style = styleClass || '';
+            localStorage.setItem("theme_style", theme_style);
         }
 
-        $("body").removeClass("light");
-        $("body").removeClass("dark");
-        $("body").addClass(theme_brightness);
+        const body = document.body;
+        body.classList.remove("light", "dark");
+        Array.from(body.classList)
+            .filter(cls => cls.startsWith("theme-"))
+            .forEach(cls => body.classList.remove(cls));
+
+        if (theme_brightness) {
+            body.classList.add(theme_brightness);
+        }
+        if (theme_style) {
+            body.classList.add(theme_style);
+        }
 
         $.jqx.theme = theme_name;
 

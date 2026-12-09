@@ -65,6 +65,10 @@ export let optionMappingToStorage = new Map([
     ["monospace", "font"],
     ["lucida", "font"],
     ["vera", "font"],
+    ["courier-prime", "font"],
+    ["victor-mono", "font"],
+    ["cutive-mono", "font"],
+    ["jetbrains-mono", "font"],
     ["reset-settings", ""],
     ["import-settings", ""],
     ["export-settings", ""],
@@ -420,7 +424,7 @@ export class MenuBar {
         
         this.clickFuncs["theme-default"] = (val) => {
             this.client.detachUnloadListener();
-            TsClient.setTheme("metro", "light", "neat")
+            TsClient.setTheme("metro", "light", "neat", "")
         }
 
         this.clickFuncs["log-time"] = (val) => {
@@ -433,12 +437,17 @@ export class MenuBar {
 
         this.clickFuncs["theme-light"] = (val) => {
             this.client.detachUnloadListener();
-            TsClient.setTheme("metro", "light", "neat")
+            TsClient.setTheme("metro", "light", "neat", "")
         }
 
         this.clickFuncs["theme-dark"] = (val) => {
             this.client.detachUnloadListener();
-            TsClient.setTheme("metrodark", "dark", "material")
+            TsClient.setTheme("metrodark", "dark", "material", "")
+        }
+
+        this.clickFuncs["theme-medieval"] = (val) => {
+            this.client.detachUnloadListener();
+            TsClient.setTheme("metrodark", "dark", "material", "theme-medieval")
         }
 
         this.clickFuncs["connect"] = (val) => {
@@ -637,6 +646,10 @@ export class MenuBar {
             $(".outputText").removeClass("monospace");
             $(".outputText").removeClass("lucida");
             $(".outputText").removeClass("vera");
+            $(".outputText").removeClass("courier-prime");
+            $(".outputText").removeClass("victor-mono");
+            $(".outputText").removeClass("cutive-mono");
+            $(".outputText").removeClass("jetbrains-mono");
         };
 
         this.clickFuncs["enable-color"] = (val) => {
@@ -694,6 +707,38 @@ export class MenuBar {
                 removeFonts();
                 $(".outputText").addClass("vera");
                 this.notify(`Font: Bitstream Vera Sans`, true)
+            }
+        };
+
+        this.clickFuncs["courier-prime"] = (val) => {
+            if (val == "courier-prime") {
+                removeFonts();
+                $(".outputText").addClass("courier-prime");
+                this.notify(`Font: Courier Prime`, true)
+            }
+        };
+
+        this.clickFuncs["victor-mono"] = (val) => {
+            if (val == "victor-mono") {
+                removeFonts();
+                $(".outputText").addClass("victor-mono");
+                this.notify(`Font: Victor Mono`, true)
+            }
+        };
+
+        this.clickFuncs["cutive-mono"] = (val) => {
+            if (val == "cutive-mono") {
+                removeFonts();
+                $(".outputText").addClass("cutive-mono");
+                this.notify(`Font: Cutive Mono`, true)
+            }
+        };
+
+        this.clickFuncs["jetbrains-mono"] = (val) => {
+            if (val == "jetbrains-mono") {
+                removeFonts();
+                $(".outputText").addClass("jetbrains-mono");
+                this.notify(`Font: JetBrains Mono`, true)
             }
         };
 
