@@ -1,6 +1,7 @@
 import { Console } from "console";
 import { EventHook } from "../Core/event";
-import { ExitDir, ExitType, Mapper, Room, RoomExit, LabelPos, RoomType, ExitDir2LabelPos, ReverseExitDir, MapperOptions } from "./mapper";
+import { ExitDir, ExitType, Mapper, Room, RoomExit, LabelPos, RoomType, ExitDir2LabelPos, ReverseExitDir, MapperOptions, MapStyle } from "./mapper";
+import { MapperTilesetRenderer } from "./mapperTilesetRenderer";
 import { Button, Messagebox, Notification } from "../App/messagebox";
 import { Color, colorCssToRGB } from "../Core/util";
 interface MouseData {
@@ -228,8 +229,19 @@ export class MapperDrawing {
     drawWalls: boolean;
     drawAdjacentLevel: boolean;
     drawRoomType: boolean;
+    mapStyle: MapStyle = "auto";
+    rpgTileset: string = "auto";
+    private rpgRenderer: MapperTilesetRenderer;
+    private onTokensChanged = () => { this.forcePaint = true; };
     themeDark: boolean = $("body").hasClass("dark");
     themeMedieval: boolean = $("body").hasClass("theme-medieval");
+
+    public getEffectiveMapStyle(): "classic" | "parchment" | "rpg-tiles" {
+        if (this.mapStyle === "classic" || this.mapStyle === "parchment" || this.mapStyle === "rpg-tiles") {
+            return this.mapStyle;
+        }
+        return this.themeMedieval ? "parchment" : "classic";
+    }
     //isDarkBackground: boolean = false;
     defaultLightBackground: string = "#C5BFB1";
     defaultDarkBackground: string = "#156aa7";
@@ -378,6 +390,7 @@ export class MapperDrawing {
         this.cachedImgOffsetX = 0
         this.cachedImgOffsetY = 0
         this.readOptions()
+        this.assignThemeColors()
         this.forcePaint = true
     }
     private readOptions() {
@@ -394,6 +407,9 @@ export class MapperDrawing {
         const savedScale = this.mapperOptions.mapperScale;
         this._scale = savedScale ? (savedScale) : 1.5;
         this.drawZoneImages = this.mapperOptions.zoneImages ?? true
+        this.mapStyle = this.mapperOptions.mapStyle ?? "auto";
+        this.rpgTileset = this.mapperOptions.rpgTileset ?? "auto";
+        this.rpgRenderer?.clearCache();
     }
     clear() {
         //this.zoneId = null
@@ -500,6 +516,8 @@ export class MapperDrawing {
 
     constructor(private mapper:Mapper, private mapperOptions:MapperOptions, private canvas:HTMLCanvasElement, private ctx:CanvasRenderingContext2D) {
         this.parent = $(canvas.parentElement);
+        this.rpgRenderer = new MapperTilesetRenderer(() => { this.forcePaint = true; });
+        this.mapper.emitTokensChanged.handle(this.onTokensChanged);
         this.refresh()
         this.setSize();
         this.attachCanvasEvents();
@@ -996,6 +1014,8 @@ export class MapperDrawing {
 
     destroy() {
         this.stop = true;
+        this.mapper.emitTokensChanged.release(this.onTokensChanged);
+        this.rpgRenderer?.destroy();
     }
 
     renderFrame(time: DOMHighResTimeStamp): void {
@@ -1211,7 +1231,13 @@ export class MapperDrawing {
             this.$wallsCache = {};
         }
 
-        const defaultMapFont = this.themeMedieval ? 'Georgia, "Palatino Linotype", serif' : 'Tahoma, Arial, Helvetica, sans-serif';
+        const effStyle = this.getEffectiveMapStyle();
+        const isParchment = effStyle === "parchment";
+        const isRpgTiles = effStyle === "rpg-tiles";
+        const currentZone = this.zoneId ? this.mapper.idToZone.get(this.zoneId) : null;
+        const rpgPack = isRpgTiles ? this.rpgRenderer.resolvePackForZone(currentZone, this.rpgTileset) : null;
+
+        const defaultMapFont = (isParchment || isRpgTiles) ? 'Georgia, "Palatino Linotype", serif' : 'Tahoma, Arial, Helvetica, sans-serif';
         context.font = `${this.fontSize || 14}pt ${this.font || defaultMapFont}`;
         context.lineWidth = (0.6 * this.scale)|0;
 
@@ -1243,11 +1269,15 @@ export class MapperDrawing {
         }
 
         context.clearRect(0, 0, canvas.width, canvas.height);
-        context.fillStyle = this.backColor || (this.themeMedieval ? '#d7c299' : '#C5BFB1');
-        context.fillRect(0, 0, canvas.width, canvas.height);
+        if (isRpgTiles && rpgPack) {
+            this.rpgRenderer.drawBackground(context, canvas, rpgPack, this.isCustomBackground ? this.backColor : this.customZoneColor(), forExport);
+        } else {
+            context.fillStyle = this.backColor || (isParchment ? '#d7c299' : '#C5BFB1');
+            context.fillRect(0, 0, canvas.width, canvas.height);
 
-        if (this.themeMedieval && !forExport && !this.customZoneColor()) {
-            this.drawMedievalParchmentOverlay(context, canvas);
+            if (isParchment && !forExport && !this.customZoneColor()) {
+                this.drawMedievalParchmentOverlay(context, canvas);
+            }
         }
         
         let img:HTMLImageElement;
@@ -1332,13 +1362,17 @@ export class MapperDrawing {
         }
 
         
-        strokeColor = this.foreColor || (isdark ? 'white' : 'black')
+        strokeColor = isRpgTiles
+            ? (this.isCustomForeground ? this.foreColor : '#efe2c3')
+            : (this.foreColor || (isdark ? 'white' : 'black'));
         drawLabels = true;
         
         let allLabels:LabelData[] = [];
 
-        for (const data of drawData.values()) {
-            this.DrawWalls(context, data.rect, data.room, forExport, isdark, this.scale);
+        if (!isRpgTiles) {
+            for (const data of drawData.values()) {
+                this.DrawWalls(context, data.rect, data.room, forExport, isdark, this.scale);
+            }
         }
         for (const data of drawData.values()) {
             allLabels = allLabels.concat(this.calculateLabelsAndDrawLinks(context, data, drawData, drawDataBelow, drawDataAbove, strokeColor, drawLabels, 0, 0, isdark))  
@@ -1526,7 +1560,8 @@ export class MapperDrawing {
     }
 
     private async assignThemeColors() {
-        if (this.themeMedieval && !this.isCustomBackground) {
+        const effStyle = this.getEffectiveMapStyle();
+        if (effStyle === "parchment" && !this.isCustomBackground) {
             this.defaultDarkBackground = "#d7c299";
             this.defaultDarkForeground = "#3a2512";
             this.wallColor = "#755533";
@@ -1606,12 +1641,21 @@ export class MapperDrawing {
         } else {
             text2 += "Map";
         }
+        const entities = this.hover.id ? this.mapper.roomEntities.get(this.hover.id) : null;
+        const text3 = entities && entities.length
+            ? entities.slice(0, 4).map(e => e.name).join(", ") + (entities.length > 4 ? ` (+${entities.length - 4})` : "")
+            : "";
         let w = context.measureText(text1).width;
         context.font = `${(this.fontSize || 14)-2}pt ${this.font || 'Tahoma, Arial, Helvetica, sans-serif'}`;
         let w2 = context.measureText(text2).width;
         if (w < w2)
             w = w2;
-        w += 10;
+        if (text3) {
+            const w3 = context.measureText(text3).width;
+            if (w < w3) w = w3;
+        }
+        w += 14;
+        const boxH = text3 ? 68 : 50;
         context.beginPath();
         let x = this.Mouse.x * 2 + 32;
         let y = this.Mouse.y * 2 + 48;
@@ -1619,8 +1663,8 @@ export class MapperDrawing {
             x -= w;
             x -= 64;
         }
-        if (y + 50 > this.canvas.height) {
-            y -= 50;
+        if (y + boxH > this.canvas.height) {
+            y -= boxH;
             y -= 64;
         }
         if (x < 0) {
@@ -1629,15 +1673,26 @@ export class MapperDrawing {
         if (y < 0) {
             y = 5
         }
-        context.fillStyle = 'rgba(255,255,255,0.75)';
-        context.fillRect(x, y, w, 50);
-        context.rect(x + 5, y + 5, w - 10, 50 - 10);
+        const isRpg = this.getEffectiveMapStyle() === "rpg-tiles";
+        context.fillStyle = isRpg ? 'rgba(18, 13, 10, 0.90)' : 'rgba(255,255,255,0.75)';
+        context.fillRect(x, y, w, boxH);
+        if (isRpg) {
+            context.strokeStyle = '#cfa14f';
+            context.lineWidth = 1.5;
+            context.strokeRect(x, y, w, boxH);
+        }
+        context.rect(x + 5, y + 5, w - 10, boxH - 10);
         context.clip();
-        context.fillStyle = 'black';
+        context.fillStyle = isRpg ? '#f5d182' : 'black';
         context.font =  `bold ${this.fontSize || 14}pt ${this.font || 'Tahoma, Arial, Helvetica, sans-serif'}`;
         context.fillText(text1, x + 5, y + 20);
+        context.fillStyle = isRpg ? '#d8c6a3' : 'black';
         context.font = `${(this.fontSize || 14)-2}pt ${this.font || 'Tahoma, Arial, Helvetica, sans-serif'}`;
         context.fillText(text2, x + 5, y + 40);
+        if (text3) {
+            context.fillStyle = isRpg ? '#ff9d76' : '#8b1e1e';
+            context.fillText(text3, x + 5, y + 58);
+        }
         context.closePath();
         context.restore();
     }
@@ -1946,6 +2001,24 @@ export class MapperDrawing {
             }
 
             diagonal = Math.abs(nextX-newX)>3 && Math.abs(nextY-newY) > 3;
+        }
+
+        if (this.getEffectiveMapStyle() === "rpg-tiles" && steps.length) {
+            const currentZone = this.zoneId ? this.mapper.idToZone.get(this.zoneId) : null;
+            const pack = this.rpgRenderer.resolvePackForZone(currentZone, this.rpgTileset);
+            const isDashed = ctx.getLineDash().length > 0;
+            const isOtherZ = color === "gray";
+            const isSel = color === this.selectedColor || color === this.selectedColorStatic;
+            let px = newX;
+            let py = newY;
+            for (const st of steps) {
+                const tx = .5 + (st.x | 0);
+                const ty = .5 + (st.y | 0);
+                this.rpgRenderer.drawLink(ctx, px, py, tx, ty, this.scale, pack, isDashed, isOtherZ, isSel, color);
+                px = tx;
+                py = ty;
+            }
+            return;
         }
 
         const lw = ctx.lineWidth
@@ -2361,23 +2434,31 @@ export class MapperDrawing {
     public DrawRoom(ctx:CanvasRenderingContext2D, rect:Rect, room:Room, forExport:boolean, scale?:number) {
         const {x, y} = {x: rect.x, y: rect.y}; //to_screen_coordinate(rect.x, rect.y);
 
-        const key = this.roomHash(room);
+        const effStyle = this.getEffectiveMapStyle();
+        const isRpgTiles = effStyle === "rpg-tiles";
         const lineSelectionMulti = 6;
-        
-        if (!this.$drawCache[key]) return;
 
         if (!scale) scale = this.scale;
 
-        ctx.drawImage(this.$drawCache[key], (x), (y), Math.ceil(32 * scale), Math.ceil(32 * scale));
+        if (isRpgTiles) {
+            const currentZone = this.zoneId ? this.mapper.idToZone.get(this.zoneId) : null;
+            const pack = this.rpgRenderer.resolvePackForZone(currentZone, this.rpgTileset);
+            this.rpgRenderer.drawRoomTile(ctx, rect, room, scale, pack, this.shouldDrawWalls(), this.selectedExit, this.selectedReverseExit);
+        } else {
+            const key = this.roomHash(room);
+            if (!this.$drawCache[key]) return;
 
-        this.DrawDoor(ctx,  (x + 12 * scale)|0, (y + 1 * scale)|0, (8 * scale)|0, (2 * scale)|0, room.exits.n);
-        this.DrawDoor(ctx,  (x + 30 * scale)|0, (y + 12 * scale)|0, (2 * scale)|0, (8 * scale)|0, room.exits.e);
-        this.DrawDoor(ctx,  (x + 1 * scale)|0, (y + 12 * scale)|0, (2 * scale)|0, (8 * scale)|0, room.exits.w);
-        this.DrawDoor(ctx,  (x + 12 * scale)|0, (y + 30 * scale)|0, (8 * scale)|0, (2 * scale)|0, room.exits.s);
-        this.DrawDDoor(ctx, (x)|0, (y)|0, (5 * scale)|0, (5 * scale)|0, room.exits.nw);
-        this.DrawDDoor(ctx, (x + 32 * scale)|0, (y)|0, (-5 * scale)|0, (5 * scale)|0, room.exits.ne);
-        this.DrawDDoor(ctx, (x + 32 * scale)|0, (y + 32 * scale)|0, (-5 * scale)|0, (-5 * scale)|0, room.exits.se);
-        this.DrawDDoor(ctx, (x)|0, (y + 32 * scale)|0, (5 * scale)|0, (-5 * scale)|0, room.exits.sw);
+            ctx.drawImage(this.$drawCache[key], (x), (y), Math.ceil(32 * scale), Math.ceil(32 * scale));
+
+            this.DrawDoor(ctx,  (x + 12 * scale)|0, (y + 1 * scale)|0, (8 * scale)|0, (2 * scale)|0, room.exits.n);
+            this.DrawDoor(ctx,  (x + 30 * scale)|0, (y + 12 * scale)|0, (2 * scale)|0, (8 * scale)|0, room.exits.e);
+            this.DrawDoor(ctx,  (x + 1 * scale)|0, (y + 12 * scale)|0, (2 * scale)|0, (8 * scale)|0, room.exits.w);
+            this.DrawDoor(ctx,  (x + 12 * scale)|0, (y + 30 * scale)|0, (8 * scale)|0, (2 * scale)|0, room.exits.s);
+            this.DrawDDoor(ctx, (x)|0, (y)|0, (5 * scale)|0, (5 * scale)|0, room.exits.nw);
+            this.DrawDDoor(ctx, (x + 32 * scale)|0, (y)|0, (-5 * scale)|0, (5 * scale)|0, room.exits.ne);
+            this.DrawDDoor(ctx, (x + 32 * scale)|0, (y + 32 * scale)|0, (-5 * scale)|0, (-5 * scale)|0, room.exits.se);
+            this.DrawDDoor(ctx, (x)|0, (y + 32 * scale)|0, (5 * scale)|0, (-5 * scale)|0, room.exits.sw);
+        }
 
         let inSelection = false
         if (this.selecting && this.selectionBox.w  && this.selectionBox.h) {
@@ -2425,8 +2506,14 @@ export class MapperDrawing {
             this.drawMarker(ctx, x+16*scale, y+16*scale, 4, 'blue', scale);
         else if (this.markers.get(room.id))
             this.drawMarker(ctx, x+16*scale, y+16*scale, 4, 'yellow', scale);
+        const entities = !forExport ? this.mapper.roomEntities.get(room.id) : null;
+        if (entities && entities.length) {
+            this.rpgRenderer.drawRoomEntities(ctx, rect, scale, entities);
+        }
         if (!forExport && this.current && room.id == this.current.id) {
-            if (this.themeMedieval) {
+            if (isRpgTiles) {
+                this.rpgRenderer.drawPlayerToken(ctx, rect, scale, this._drawTime, this.mapper.playerToken);
+            } else if (effStyle === "parchment") {
                 const pulse = 0.5 + 0.5 * Math.sin(this._drawTime / 8);
                 ctx.save();
                 ctx.beginPath();
@@ -2517,6 +2604,17 @@ export class MapperDrawing {
     }
 
     drawText(ctx: CanvasRenderingContext2D, x: number, y: number, fillStyle: string, text:string) {
+        if (this.getEffectiveMapStyle() === "rpg-tiles") {
+            ctx.save();
+            ctx.strokeStyle = "rgba(10, 7, 5, 0.88)";
+            ctx.lineWidth = 3;
+            ctx.lineJoin = "round";
+            ctx.strokeText(text, x, y);
+            ctx.fillStyle = fillStyle;
+            ctx.fillText(text, x, y);
+            ctx.restore();
+            return;
+        }
         ctx.fillStyle = fillStyle
         //this.translate(ctx, .5, 1)
         ctx.fillText(text, x, y)
@@ -2643,7 +2741,7 @@ export class MapperDrawing {
             fill = tx.fillStyle != null;
             let fillWalls = false
             
-            tx.strokeStyle = this.themeMedieval ? '#3d2712' : 'black';
+            tx.strokeStyle = this.getEffectiveMapStyle() === "parchment" ? '#3d2712' : 'black';
             tx.lineWidth = (0.6 * scale)|0;
             if (true || !this.isIndoor(room)) {
                 let img:HTMLImageElement = null;

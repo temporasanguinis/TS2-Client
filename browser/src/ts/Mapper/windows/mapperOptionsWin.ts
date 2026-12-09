@@ -1,5 +1,6 @@
-import {ExitDir, Mapper, MapperOptions, Room, RoomExit, Zone} from "../mapper"
+import {ExitDir, Mapper, MapperOptions, MapStyle, Room, RoomExit, Zone} from "../mapper"
 import { circleNavigate, colorCssToRGB, colorToHex, makeIndeterminate } from "../../Core/util";
+import { MapperTilesetRenderer } from "../mapperTilesetRenderer";
 
 export type BooleanFunction = (opt: MapperOptions) => void;
 
@@ -19,6 +20,8 @@ export class MapperOptionsWin {
     private $zoneImages: JQuery;
     private $zoneMusic: JQuery;
     private $zoneVolume: JQuery;
+    private $mapStyle: JQuery;
+    private $rpgTileset: JQuery;
 
     constructor(public mapper:Mapper, private appliedCb: BooleanFunction) {
 
@@ -94,6 +97,29 @@ export class MapperOptionsWin {
                                 </td>
                                 <td>
                                     <input type="text" placeholder="[240 default]" class="mapotions-gridsize">
+                                </td>
+                            </tr>
+                            <tr style="height:28px;">
+                                <td style="text-align:right;padding-right:10px;">
+                                    Stile mappa:
+                                </td>
+                                <td>
+                                    <select class="mapoptions-style" title="Stile grafico opzionale del mapper">
+                                        <option value="auto">Automatico (da tema)</option>
+                                        <option value="classic">Classico</option>
+                                        <option value="parchment">Pergamena</option>
+                                        <option value="rpg-tiles">RPG Top-Down (Tiles)</option>
+                                    </select>
+                                </td>
+                            </tr>
+                            <tr style="height:28px;">
+                                <td style="text-align:right;padding-right:10px;">
+                                    Tileset RPG:
+                                </td>
+                                <td>
+                                    <select class="mapoptions-tileset" title="Ambientazione usata nello stile RPG Top-Down">
+                                        <option value="auto">Automatico (da zona)</option>
+                                    </select>
                                 </td>
                             </tr>
                         </table>
@@ -182,12 +208,14 @@ export class MapperOptionsWin {
         this.$zoneImages = $(win.getElementsByClassName("mapoptions-zoneimages")[0]);
         this.$zoneMusic = $(win.getElementsByClassName("mapoptions-zonemusic")[0]);
         this.$zoneVolume = $(win.getElementsByClassName("mapoptions-zonevolume")[0]);
+        this.$mapStyle = $(win.getElementsByClassName("mapoptions-style")[0]);
+        this.$rpgTileset = $(win.getElementsByClassName("mapoptions-tileset")[0]);
         
         makeIndeterminate(this.$drawRoomType);
         makeIndeterminate(this.$drawWalls);
 
-        const w = 320
-        const h = 220
+        const w = 340
+        const h = 275
         const left = ($(window).width()-w)/2;
         const top = ($(window).height()-h)/2;
         (<any>this.$win).jqxWindow({width: w, height: h, minHeight: h, minWidth: w, position: { x: left, y: top }});
@@ -210,7 +238,20 @@ export class MapperOptionsWin {
         this.hide();
     }
 
+    private populateTilesets() {
+        const packs = MapperTilesetRenderer.getAvailablePacks();
+        this.$rpgTileset.empty();
+        this.$rpgTileset.append('<option value="auto">Automatico (da zona)</option>');
+        for (const p of packs) {
+            const opt = document.createElement("option");
+            opt.value = p.id;
+            opt.textContent = p.label;
+            this.$rpgTileset.append(opt);
+        }
+    }
+
     load() {
+        this.populateTilesets();
         this.labelleZona.prop("checked", this.mapper.getOptions().preferZoneAbbreviations ?? false)
         this.$gridSize.val(this.mapper.getOptions().gridSize ?? 240)
         this.$useGrid.prop("checked", this.mapper.getOptions().useGrid ?? true)
@@ -221,6 +262,8 @@ export class MapperOptionsWin {
         this.$adjacent.prop("checked", this.mapper.getOptions().drawAdjacentLevel ?? true)
         this.$zoneImages.prop("checked", this.mapper.getOptions().zoneImages ?? true)
         this.$zoneMusic.prop("checked", this.mapper.getOptions().zoneMusic ?? true)
+        this.$mapStyle.val(this.mapper.getOptions().mapStyle ?? "auto")
+        this.$rpgTileset.val(this.mapper.getOptions().rpgTileset ?? "auto")
         if (this.mapper.getOptions().drawWalls == undefined) {
             (this.$drawWalls[0] as HTMLInputElement).indeterminate = true
         } else {
@@ -244,6 +287,8 @@ export class MapperOptionsWin {
         opt.zoneImages = this.$zoneImages.prop("checked")
         opt.zoneMusic = this.$zoneMusic.prop("checked")
         opt.zoneVolume = this.$zoneVolume.val()
+        opt.mapStyle = (this.$mapStyle.val() as MapStyle) || "auto"
+        opt.rpgTileset = (this.$rpgTileset.val() as string) || "auto"
         if ((this.$drawWalls[0] as HTMLInputElement).indeterminate) {
             delete opt.drawWalls
         }

@@ -7,6 +7,25 @@ import {MapperStorage} from '../Storage/mapperStorage'
 import { Notification } from '../App/messagebox';
 import { ProfileManager } from '../App/profileManager';
 
+export type MapStyle = "auto" | "classic" | "parchment" | "rpg-tiles";
+
+export interface MapPlayerToken {
+    image?: string;
+    label?: string;
+    color?: string;
+    ringColor?: string;
+}
+
+export type MapEntityKind = "hostile" | "ally" | "npc" | "boss" | "item" | "other";
+
+export interface MapRoomEntity {
+    name: string;
+    kind?: MapEntityKind;
+    image?: string;
+    color?: string;
+    hpPct?: number;
+}
+
 export interface MapperOptions {
     mapperScale: number;
     useGrid: boolean;
@@ -23,6 +42,8 @@ export interface MapperOptions {
     zoneImages: boolean;
     zoneMusic: boolean;
     zoneVolume: number;
+    mapStyle?: MapStyle;
+    rpgTileset?: string;
 };
 
 export interface Zone {
@@ -33,7 +54,8 @@ export interface Zone {
     backColor?: string
     image?:string,
     imageOffset?: {x: number, y:number},
-    musicUrl?:string
+    musicUrl?:string,
+    tileset?: string
 }
 
 export enum ExitType {
@@ -439,6 +461,33 @@ export class Mapper {
         return this.db.zones
     }
     options:MapperOptions;
+    public playerToken: MapPlayerToken | null = null;
+    public roomEntities: Map<number, MapRoomEntity[]> = new Map();
+    public emitTokensChanged = new EventHook<void>();
+
+    public setPlayerToken(token: MapPlayerToken | null) {
+        this.playerToken = token;
+        this.emitTokensChanged.fire();
+    }
+
+    public setRoomEntities(roomId: number, entities: MapRoomEntity[] | null) {
+        if (!entities || entities.length === 0) {
+            this.roomEntities.delete(roomId);
+        } else {
+            this.roomEntities.set(roomId, entities);
+        }
+        this.emitTokensChanged.fire();
+    }
+
+    public clearRoomEntities(roomId?: number) {
+        if (roomId == undefined) {
+            this.roomEntities.clear();
+        } else {
+            this.roomEntities.delete(roomId);
+        }
+        this.emitTokensChanged.fire();
+    }
+
     loadOptions() {
         const mop = localStorage.getItem("mapperOptions")
         if (mop) {
