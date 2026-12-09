@@ -2392,6 +2392,53 @@ body.theme-medieval .rpg-splash-death-banner {
     text-shadow: 0 1px 6px rgba(0, 0, 0, 0.95);
 }
 
+body.theme-medieval .rpg-splash-overlay.rpg-splash-quit .rpg-splash-card {
+    border-color: #b06a26;
+    box-shadow:
+        0 24px 72px rgba(0, 0, 0, 0.96),
+        0 0 34px rgba(176, 106, 38, 0.36),
+        inset 0 0 0 1px rgba(235, 168, 84, 0.25);
+}
+
+body.theme-medieval .rpg-splash-quit-banner {
+    background: linear-gradient(90deg, transparent, rgba(168, 86, 22, 0.55), transparent);
+    border-top: 1px solid rgba(224, 146, 62, 0.55);
+    border-bottom: 1px solid rgba(224, 146, 62, 0.55);
+    padding: 6px 10px;
+    text-align: center;
+    font-family: var(--rpg-font-display);
+    font-size: 11.5px;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: #ffe2b3;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.95);
+}
+
+body.theme-medieval .rpg-splash-warn-box {
+    padding: 9px 12px;
+    border-radius: 4px;
+    border: 1px solid rgba(210, 68, 68, 0.65);
+    background: rgba(112, 20, 20, 0.42);
+    color: #ffd6d6;
+    font-family: var(--rpg-font-serif);
+    font-size: 12.5px;
+    line-height: 1.45;
+    text-align: center;
+}
+
+body.theme-medieval .rpg-splash-btn-danger {
+    border-color: #a83232;
+    background: linear-gradient(180deg, #6b1d1d 0%, #3d0f0f 100%);
+    color: #ffdede;
+}
+
+body.theme-medieval .rpg-splash-btn-danger:hover {
+    border-color: #e05a5a;
+    background: linear-gradient(180deg, #862525 0%, #501414 100%);
+    color: #ffffff;
+    box-shadow: 0 0 14px rgba(210, 64, 64, 0.45);
+}
+
 /* Character Creation Wizard Extensions (wide gallery + detail pane) */
 body.theme-medieval .rpg-splash-card.rpg-splash-wide {
     width: min(1040px, 96vw);
