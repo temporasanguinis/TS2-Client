@@ -1992,45 +1992,47 @@ body.theme-medieval .jqx-window-content button:hover {
     color: var(--rpg-gold-bright) !important;
 }
 
-/* Titlebar Collapse / Close Buttons (floating/modal windows ONLY — not docked sidebar headers) */
+/* Titlebar Collapse / Close / Settings Buttons: unified dark-bronze style, centered golden icons */
 body.theme-medieval .jqx-window-close-button-background,
 body.theme-medieval .jqx-window-collapse-button-background {
-    background-color: #c2a475 !important;
-    border: 1px solid #6b4e27 !important;
+    background-color: rgba(20, 14, 10, 0.62) !important;
+    border: 1px solid rgba(207, 161, 79, 0.42) !important;
     border-radius: 3px !important;
-    margin-bottom: 2px !important;
-    box-sizing: border-box;
+    margin-bottom: 1px !important;
+    margin-left: 2px !important;
+    box-sizing: border-box !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
     transition: background-color 0.15s ease, border-color 0.15s ease;
 }
 
 body.theme-medieval .jqx-window-close-button-background:hover,
 body.theme-medieval .jqx-window-collapse-button-background:hover {
-    background-color: var(--rpg-gold-bright) !important;
-    border-color: #3a2610 !important;
+    background-color: rgba(207, 161, 79, 0.25) !important;
+    border-color: var(--rpg-gold-bright) !important;
 }
 
 body.theme-medieval .jqx-window-close-button,
 body.theme-medieval .jqx-window-collapse-button {
-    filter: brightness(0.15) contrast(1.4);
+    background-color: transparent !important;
+    background-position: center center !important;
+    margin: 0 !important;
+    filter: brightness(1.45) sepia(0.35) saturate(1.4);
 }
 
-/* Docked sidebar windows (Social, Group Tell, Gruppo): no colored bar, just crisp high-contrast gear icon */
+/* Docked sidebar windows (Social, Group Tell, Gruppo): clean transparent hover around gear icon */
 body.theme-medieval .content-wrapper .jqx-window-close-button-background,
 body.theme-medieval .content-wrapper .jqx-window-collapse-button-background {
     background-color: transparent !important;
-    border: none !important;
+    border-color: transparent !important;
     margin-bottom: 0 !important;
 }
 
 body.theme-medieval .content-wrapper .jqx-window-close-button-background:hover,
 body.theme-medieval .content-wrapper .jqx-window-collapse-button-background:hover {
     background-color: rgba(207, 161, 79, 0.22) !important;
-    border-radius: 3px !important;
-}
-
-body.theme-medieval .content-wrapper .jqx-window-close-button,
-body.theme-medieval .content-wrapper .jqx-window-collapse-button {
-    filter: brightness(1.35) sepia(0.35) saturate(1.4);
+    border-color: rgba(207, 161, 79, 0.45) !important;
 }
 
 /* Wide labeled toggle button inside AUTO tab (e.g. Combat Compatto / Ipovedente) */

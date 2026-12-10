@@ -305,7 +305,7 @@ export class MapperTilesetRenderer {
     public static ensureManifestLoaded() {
         if (this.manifestLoaded || this.manifestLoading) return;
         this.manifestLoading = true;
-        fetch("images/rpg/tilesets/tilesets.json")
+        fetch("images/rpg/tilesets/tilesets.json?v=" + Date.now())
             .then((r) => (r.ok ? r.json() : null))
             .then((data: TilesetManifest | null) => {
                 if (data && data.packs && Object.keys(data.packs).length) {

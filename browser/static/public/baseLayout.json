@@ -1,9 +1,9 @@
 {
-  "version": 6,
+  "version": 7,
   "requiresClientMajor": 2,
   "requiresClientMinor": 0,
   "requiresClientRevision": 11,
-  "customized": true,
+  "customized": false,
   "color": "",
   "background": "",
   "panes": [

@@ -97,6 +97,14 @@ function createWindow() {
 
 mainWindow.setMenuBarVisibility(false);
 
+  // Allow F12 and Ctrl+Shift+I to toggle DevTools even with menu bar hidden
+  mainWindow.webContents.on('before-input-event', (event, input) => {
+    if (input.type === 'keyDown' && (input.key === 'F12' || (input.control && input.shift && input.key.toLowerCase() === 'i'))) {
+      mainWindow.webContents.toggleDevTools();
+      event.preventDefault();
+    }
+  });
+
   // and load the index.html of the app.
   mainWindow.loadFile("dist/public/index.html");
 
