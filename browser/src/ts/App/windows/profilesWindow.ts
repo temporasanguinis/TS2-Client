@@ -89,7 +89,7 @@ export class ProfilesWindow {
 
         const chkGraphicalLogin = win.getElementsByClassName("winProfiles-graphicalLogin")[0] as HTMLInputElement;
         if (chkGraphicalLogin) {
-            chkGraphicalLogin.checked = localStorage.getItem("graphical_login_ui") === "true";
+            chkGraphicalLogin.checked = localStorage.getItem("graphical_login_ui") !== "false";
             chkGraphicalLogin.addEventListener("change", () => {
                 localStorage.setItem("graphical_login_ui", chkGraphicalLogin.checked ? "true" : "false");
             });

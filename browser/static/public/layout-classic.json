@@ -1,0 +1,967 @@
+{
+  "version": 6,
+  "requiresClientMajor": 2,
+  "requiresClientMinor": 0,
+  "requiresClientRevision": 11,
+  "customized": false,
+  "color": "",
+  "background": "",
+  "panes": [
+    {
+      "position": 1,
+      "id": "row-top-left",
+      "background": "",
+      "height": "",
+      "autoexpand": false,
+      "items": []
+    },
+    {
+      "position": 2,
+      "id": "row-top-right",
+      "background": "",
+      "height": "",
+      "autoexpand": false,
+      "items": [
+        {
+          "id": "pannello_staffe_altodestra",
+          "h": 20,
+          "paneId": null,
+          "type": 1,
+          "visible": "staffa",
+          "css": "z-index:2;margin:0;border:0;padding:0;position:absolute;top:5px;right:20px",
+          "items": [
+            {
+              "paneId": null,
+              "parent": null,
+              "color": "white",
+              "background": "darkgreen",
+              "type": 0,
+              "stack": 2,
+              "content": " Usa ",
+              "commands": "usastaffa",
+              "is_script": false
+            },
+            {
+              "paneId": null,
+              "parent": null,
+              "color": "white",
+              "background": "darkred",
+              "type": 3,
+              "stack": 2,
+              "content": " Staffa: %(staffa) ",
+              "commands": "staffe",
+              "is_script": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "position": 3,
+      "id": "column-right-top",
+      "background": "",
+      "width": "320px",
+      "autoexpand": false,
+      "items": [
+        {
+          "type": 2,
+          "paneId": "",
+          "content": "Voice chat",
+          "h": 170,
+          "visible": "voiceChat"
+        },
+        {
+          "paneId": null,
+          "type": 2,
+          "position": 0,
+          "content": "Social",
+          "is_script": true
+        }
+      ]
+    },
+    {
+      "position": 4,
+      "id": "column-right-bottom",
+      "background": "",
+      "width": "320px",
+      "autoexpand": false,
+      "items": [
+        {
+          "paneId": null,
+          "type": 2,
+          "position": 0,
+          "content": "Mapper",
+          "is_script": true
+        }
+      ]
+    },
+    {
+      "position": 5,
+      "id": "row-bottom-left",
+      "background": "",
+      "height": "",
+      "autoexpand": false,
+      "items": [
+        {
+          "type": 1,
+          "paneId": "",
+          "content": "",
+          "gauge": "TSSigDivini-riservaDivini,traguardoDivini",
+          "css": "position:absolute;left:22px;top:20px;right:105px;bottom:-25px;pointer-events:none;",
+          "background": null,
+          "color": "rgba(200,150,0,0.25)",
+          "blink": "TSSigDivini-riservaDivini>traguardoDivini*0.975",
+          "tooltip": "Indica la percentuale al traguardo di divini assegnato",
+          "visible": "traguardoDivini",
+          "commands": null,
+          "checkbox": "TSSigDivini-riservaDivini>=traguardoDivini"
+        },
+        {
+          "paneId": null,
+          "color": "rgba(0,0,0,0.33)",
+          "type": 1,
+          "content": "%(TSPersonaggio) %(afk,%c0008AFK,)",
+          "css": "border-radius:3px;color:white !important;position:relative;width:80px;margin:1px;margin-top:2px;margin-left:3px;padding:1px;font-size:12px;",
+          "gauge": "TSHp,TSMaxHp",
+          "style": null,
+          "background": "#882222",
+          "commands": "afk",
+          "tooltip": "Premendo qui cambi lo stato di AFK",
+          "blink": "TSHp<TSMaxHp/4"
+        },
+        {
+          "type": 1,
+          "paneId": null,
+          "content": "Room:%(TSRoom) Inv:%(Inv,%(Inv),0) Stealth:%(Stealth,<On>,<Off>) Snoop:%(Snoop,%(Snoop),<Off>)",
+          "visible": "Immortal"
+        },
+        {
+          "paneId": null,
+          "color": "rgb(255, 255, 255)",
+          "background": "rgba(0,0,0,0.33)",
+          "type": 1,
+          "content": "%(`%(sancato,%c0015%(scadenzaSanc,, )Sancato%(scadenzaSanc,%c5011(!)%cc,),%c1011 No Sanc! %cc)`,-10)",
+          "css": "position:relative;border-radius:3px;margin-left:2px;padding:1px",
+          "commands": "sanc",
+          "tooltip": "Sanca o verda",
+          "visible": "!Immortal"
+        },
+        {
+          "paneId": null,
+          "color": "rgb(255, 255, 255)",
+          "background": "rgba(0,0,0,0.33)",
+          "type": 1,
+          "content": "%(`%(scudato,%c0001%(scadenzaScudo,, )Scudato%(scadenzaScudo,%c5009(!)%cc,),%c1009No Scudo !%cc)`,-10)",
+          "css": "position:relative;border-radius:3px;margin-left:1px;padding:1px",
+          "commands": "fs",
+          "tooltip": "Scudati",
+          "visible": "!Immortal"
+        },
+        {
+          "paneId": null,
+          "color": "rgb(185, 185, 185)",
+          "background": "rgba(0,0,0,0.33)",
+          "type": 1,
+          "content": "Spell:(%(spells))",
+          "css": "position:relative;font-weight:bold;border-radius:3px;margin-left:2px;padding:1px",
+          "commands": "spells",
+          "tooltip": "Mostra tutti gli incantesimi attivi",
+          "visible": "!Immortal"
+        },
+        {
+          "paneId": null,
+          "color": "rgb(25, 150, 25)",
+          "background": "darkred",
+          "type": 1,
+          "content": "%c0015%(tankKey,11): %(tankPercent<50,%c5000%c1011%(TSTankCond,-11),%c0007%(TSTankCond,-11))",
+          "css": "border-radius:3px;margin-top:3px;opacity:0.3;position:relative;margin-left:2px;font-size:11px;min-width:135px;",
+          "gauge": "tankPercent,tankMax",
+          "commands": "if (this.TSTank!=this.TSPersonaggio) send('assist ' + this.tankKey)",
+          "visible": null,
+          "is_script": true,
+          "checkbox": "TSTank!='*'",
+          "tooltip": "Assisti il tank"
+        },
+        {
+          "paneId": null,
+          "color": "rgb(25, 150, 25)",
+          "background": "black",
+          "type": 1,
+          "content": "%c0015%(mobKey,11): %c0007%(TSMobCond,-11)",
+          "css": "border-radius:3px;margin-top:3px;opacity:0.3;position:relative;margin-left:2px;font-size:11px;min-width:135px;",
+          "gauge": "mobPercent,mobMax",
+          "commands": "send('attack ' + this.mobKey)",
+          "visible": null,
+          "is_script": true,
+          "checkbox": "TSMob!='*'",
+          "tooltip": "Attacca l'avversario"
+        }
+      ]
+    },
+    {
+      "position": 6,
+      "id": "row-bottom-right",
+      "background": "",
+      "height": "",
+      "autoexpand": false,
+      "items": [
+        {
+          "paneId": null,
+          "color": "rgb(255, 255, 255, 0.3)",
+          "type": 0,
+          "content": "%(TSSettore==Chiuso,%c0015 Chiuso ,%c6010 Aperto )",
+          "css": "margin:2px;margin-left:3px;margin-bottom: 2px;margin-top: 2px;padding:1px;font-size:12px;",
+          "commands": "if (this.healtype==\"C\") { if (this.TSSettore!=\"Chiuso\") { send(\"cast 'control w' worse\") } } else if (this.healtype==\"D\") { if (this.TSSettore!=\"Chiuso\") { send(\"cast 'control w' worse\") } else { send(\"bloom\") } }",
+          "is_script": true,
+          "background": "transparent",
+          "style": null,
+          "tooltip": "Blooma o worsa"
+        },
+        {
+          "paneId": null,
+          "background": "transparent",
+          "type": 0,
+          "content": "%(TSPosizione!=In piedi,%c0011Seduto,%c0015In piedi)",
+          "css": "margin:2px;margin-left:3px;margin-bottom: 2px;margin-top: 2px;padding:1px;font-size:12px;",
+          "commands": "if (this.TSPosizione!='In piedi') { send('stand') } else { send('sit') }",
+          "is_script": true,
+          "style": null,
+          "tooltip": "Alzati o siediti"
+        },
+        {
+          "paneId": null,
+          "background": null,
+          "type": 1,
+          "content": "%(TSLag==+,%c0015Laggato,%c0010Reattivo)",
+          "css": "margin:2px;margin-left:3px;margin-bottom: 2px;margin-top: 2px;font-size:12px;"
+        },
+        {
+          "id": "tap_ui",
+          "w": 150,
+          "h": 150,
+          "paneId": null,
+          "type": 1,
+          "css": "margin:0;border:0;padding:0;position:absolute;top:-150px;right:0;background-image:url(css/images/clickUI-small.png) !important;opacity:0.7;",
+          "stack": 0,
+          "content": "",
+          "visible": "ClickControls",
+          "items": [
+            {
+              "parent": null,
+              "background": "transparent",
+              "w": 40,
+              "h": 40,
+              "x": 5,
+              "y": 5,
+              "paneId": null,
+              "type": 0,
+              "css": "position:absolute;margin:0;border:0;border:0 !important;outline:none !important;background-image:none !important;",
+              "stack": 0,
+              "content": "",
+              "commands": "attack",
+              "tooltip": "Assisti gruppo o attacca il primo mob"
+            },
+            {
+              "parent": null,
+              "background": "transparent",
+              "w": 40,
+              "h": 40,
+              "x": 55,
+              "y": 5,
+              "paneId": null,
+              "type": 0,
+              "css": "position:absolute;margin:0;border:0;border:0 !important;outline:none !important;background-image:none !important;",
+              "stack": 0,
+              "content": "",
+              "commands": "nord"
+            },
+            {
+              "parent": null,
+              "background": "transparent",
+              "w": 40,
+              "h": 40,
+              "x": 105,
+              "y": 5,
+              "paneId": null,
+              "type": 0,
+              "css": "position:absolute;margin:0;border:0;border:0 !important;outline:none !important;background-image:none !important;",
+              "stack": 0,
+              "content": "",
+              "commands": "up"
+            },
+            {
+              "parent": null,
+              "background": "transparent",
+              "w": 40,
+              "h": 40,
+              "x": 5,
+              "y": 55,
+              "paneId": null,
+              "type": 0,
+              "css": "position:absolute;margin:0;border:0;border:0 !important;outline:none !important;background-image:none !important;",
+              "stack": 0,
+              "content": "",
+              "commands": "west"
+            },
+            {
+              "parent": null,
+              "background": "transparent",
+              "w": 40,
+              "h": 40,
+              "x": 55,
+              "y": 55,
+              "paneId": null,
+              "type": 0,
+              "css": "position:absolute;margin:0;border:0;border:0 !important;outline:none !important;background-image:none !important;",
+              "stack": 0,
+              "content": "",
+              "commands": "stoporfleeorlook",
+              "tooltip": "Stoppa o flea, o se fuori combat guarda"
+            },
+            {
+              "parent": null,
+              "background": "transparent",
+              "w": 40,
+              "h": 40,
+              "x": 105,
+              "y": 55,
+              "paneId": null,
+              "type": 0,
+              "css": "position:absolute;margin:0;border:0;border:0 !important;outline:none !important;background-image:none !important;",
+              "stack": 0,
+              "content": "",
+              "commands": "est"
+            },
+            {
+              "parent": null,
+              "background": "transparent",
+              "w": 40,
+              "h": 40,
+              "x": 5,
+              "y": 105,
+              "paneId": null,
+              "type": 0,
+              "css": "position:absolute;margin:0;border:0;border:0 !important;outline:none !important;background-image:none !important;",
+              "stack": 0,
+              "content": "",
+              "commands": "casta",
+              "tooltip": "Cura o casta"
+            },
+            {
+              "parent": null,
+              "background": "transparent",
+              "w": 40,
+              "h": 40,
+              "x": 55,
+              "y": 105,
+              "paneId": null,
+              "type": 0,
+              "css": "position:absolute;margin:0;border:0;border:0 !important;outline:none !important;background-image:none !important;",
+              "stack": 0,
+              "content": "",
+              "commands": "sud"
+            },
+            {
+              "parent": null,
+              "background": "transparent",
+              "w": 40,
+              "h": 40,
+              "x": 105,
+              "y": 105,
+              "paneId": null,
+              "type": 0,
+              "css": "position:absolute;margin:0;border:0;border:0 !important;outline:none !important;background-image:none !important;",
+              "stack": 0,
+              "content": "",
+              "commands": "down"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "position": 7,
+      "id": "column-left-top",
+      "background": "",
+      "width": "280px",
+      "autoexpand": false,
+      "items": [
+        {
+          "id": "btnrow1",
+          "paneId": null,
+          "type": 1,
+          "css": null,
+          "stack": 1,
+          "content": "",
+          "items": [
+            {
+              "paneId": null,
+              "parent": null,
+              "style": "",
+              "css": null,
+              "type": 0,
+              "content": "Autoassist%c0000%(autoassist,%c0015 ON,%c0000 OFF)",
+              "commands": "autoassist",
+              "checkbox": "autoassist",
+              "is_script": false,
+              "stack": null,
+              "position": 2
+            },
+            {
+              "paneId": null,
+              "parent": null,
+              "style": "",
+              "css": null,
+              "type": 0,
+              "content": "AutoStop%c0000%(autostop,%c0015 ON,%c0000 OFF)",
+              "commands": "autostop",
+              "checkbox": "autostop",
+              "is_script": false,
+              "stack": null,
+              "position": 2
+            },
+            {
+              "paneId": null,
+              "parent": null,
+              "type": 0,
+              "style": "",
+              "css": null,
+              "content": "AutoRescue%c0000%(autorescue,%c0015 ON,%c0000 OFF)",
+              "commands": "autorescue",
+              "checkbox": "autorescue",
+              "is_script": false,
+              "stack": null,
+              "position": 2
+            }
+          ],
+          "visible": "!Immortal"
+        },
+        {
+          "id": "btnrow2",
+          "paneId": null,
+          "type": 1,
+          "css": null,
+          "stack": 1,
+          "content": "",
+          "items": [
+            {
+              "paneId": null,
+              "parent": null,
+              "type": 0,
+              "style": "",
+              "css": null,
+              "content": "AutoBash%c0000%(autobash,%c0015 ON,%c0000 OFF)",
+              "commands": "autobash",
+              "checkbox": "autobash",
+              "is_script": false,
+              "position": 2
+            },
+            {
+              "paneId": null,
+              "parent": null,
+              "type": 0,
+              "style": "",
+              "css": null,
+              "content": "Auto%(canPlay,Slam,Stab)%c0000%(autostab,%c0015 ON,%c0000 OFF)",
+              "commands": "autostab",
+              "checkbox": "autostab",
+              "is_script": false,
+              "position": 2,
+              "stack": null
+            },
+            {
+              "paneId": null,
+              "parent": null,
+              "type": 0,
+              "style": "",
+              "css": null,
+              "content": "%(autofuryButton)%c0000%(autofuryEnabled(),%c0015 ON,%c0000 OFF)",
+              "commands": "this.autofuryToggle()",
+              "checkbox": "autofuryEnabled()",
+              "is_script": true,
+              "position": 2
+            }
+          ],
+          "visible": "!Immortal"
+        },
+        {
+          "id": "btnrow3",
+          "paneId": null,
+          "type": 1,
+          "css": null,
+          "stack": 1,
+          "content": "",
+          "items": [
+            {
+              "paneId": null,
+              "parent": null,
+              "type": 0,
+              "style": "",
+              "css": null,
+              "content": "AutoCast%c0000%(autocast,%c0015 ON,%c0000 OFF)",
+              "commands": "autocast",
+              "checkbox": "autocast",
+              "is_script": false,
+              "position": 2
+            },
+            {
+              "paneId": null,
+              "parent": null,
+              "type": 0,
+              "style": "",
+              "css": null,
+              "content": "AutoCleric%c0000%(autocleric,%c0015 %(aclMinimum)%,%c0000 OFF)",
+              "commands": "autocleric",
+              "checkbox": "autocleric",
+              "is_script": false,
+              "position": 2
+            },
+            {
+              "paneId": null,
+              "parent": null,
+              "type": 0,
+              "style": "",
+              "css": null,
+              "content": "AutoSanc%c0000%(autosanc,%c0015 ON,%c0000 OFF)",
+              "commands": "autosanc",
+              "checkbox": "autosanc",
+              "is_script": false,
+              "position": 2
+            }
+          ],
+          "visible": "!Immortal"
+        },
+        {
+          "id": "btnrow4",
+          "paneId": null,
+          "type": 1,
+          "css": null,
+          "stack": 1,
+          "content": "",
+          "items": [
+            {
+              "paneId": null,
+              "parent": null,
+              "style": "",
+              "css": null,
+              "type": 0,
+              "content": "AutoGroup%c0000%(autogroup,%c0015 ON,%c0000 OFF)",
+              "commands": "autogroup",
+              "checkbox": "autogroup",
+              "tooltip": "Nel momento quando qualcuno inizia a seguirti lo grupperai automaticamente",
+              "is_script": false,
+              "position": 2
+            },
+            {
+              "paneId": null,
+              "parent": null,
+              "style": "",
+              "css": null,
+              "type": 0,
+              "content": "AutoOrder%c0000%(autoorder,%c0015 ON,%c0000 OFF)",
+              "commands": "autoorder",
+              "checkbox": "autoorder",
+              "tooltip": "Appena entri in gruppo il client ascoltera' gli ordini del capogruppo",
+              "is_script": false,
+              "position": 2
+            },
+            {
+              "paneId": null,
+              "parent": null,
+              "style": "",
+              "css": null,
+              "type": 0,
+              "content": "AutoFollow%c0000%(autofollow,%c0015 ON,%c0000 OFF)",
+              "commands": "autofollow",
+              "checkbox": "autofollow",
+              "tooltip": "Segue in stagni e portali automaticamente",
+              "is_script": false,
+              "position": 2
+            }
+          ],
+          "visible": "!Immortal"
+        },
+        {
+          "id": "btnrow5",
+          "paneId": null,
+          "type": 1,
+          "css": null,
+          "stack": 1,
+          "content": "",
+          "items": [
+            {
+              "paneId": null,
+              "parent": null,
+              "style": "",
+              "css": null,
+              "type": 0,
+              "content": "AutoLoot%c0000%(autoloot,%c0015 ON,%c0000 OFF)",
+              "commands": "autoloot",
+              "checkbox": "autoloot",
+              "tooltip": "Raccoglie soldi e altro automaticamente dai corpi morti",
+              "is_script": false,
+              "position": 2
+            },
+            {
+              "paneId": null,
+              "parent": null,
+              "style": "",
+              "css": null,
+              "type": 0,
+              "content": "Antispalm%c0000%(antispalm,%c0015 ON,%c0000 OFF)",
+              "commands": "antispalm",
+              "checkbox": "antispalm",
+              "tooltip": "Cambia scudi automaticamente se vede che si sta spalmando su uno scudo elementale (o ci sono draghi vicino)",
+              "is_script": false,
+              "position": 2
+            },
+            {
+              "paneId": null,
+              "parent": null,
+              "style": "",
+              "css": null,
+              "type": 0,
+              "content": "AutoArmi%c0000%(autoarmi,%c0015 ON,%c0000 OFF)",
+              "commands": "autoarmi",
+              "checkbox": "autoarmi",
+              "tooltip": "Cambia le armi automaticamente se vede che non colpiscono",
+              "is_script": false,
+              "position": 2
+            }
+          ],
+          "visible": "!Immortal"
+        },
+        {
+          "id": "btnrow6",
+          "paneId": null,
+          "type": 1,
+          "css": null,
+          "stack": 1,
+          "content": "",
+          "items": [
+            {
+              "paneId": null,
+              "parent": null,
+              "style": "",
+              "css": null,
+              "type": 0,
+              "content": "AutoKill%c0000%(autokill,%c0015 ON,%c0000 OFF)",
+              "commands": "autokill",
+              "checkbox": "autokill",
+              "tooltip": "Uccidi a vista",
+              "is_script": false,
+              "position": 2
+            },
+            {
+              "paneId": null,
+              "parent": null,
+              "style": "",
+              "css": null,
+              "type": 0,
+              "content": "SelfSanc%c0000%(selfsanc,%c0015 ON,%c0000 OFF)",
+              "commands": "selfsanc",
+              "checkbox": "selfsanc",
+              "tooltip": "Tieni sancato se stesso",
+              "is_script": false,
+              "position": 2
+            },
+            {
+              "paneId": null,
+              "parent": null,
+              "style": "",
+              "css": null,
+              "type": 0,
+              "content": "SelfShield%c0000%(selfshield,%c0015 ON,%c0000 OFF)",
+              "commands": "selfshield",
+              "checkbox": "selfshield",
+              "tooltip": "Tieniti scudato",
+              "is_script": false,
+              "position": 2
+            }
+          ],
+          "visible": "!Immortal"
+        },
+        {
+          "paneId": null,
+          "type": 1,
+          "style": "",
+          "content": "%c0007 Divini:%cc %c0011%(TSSigDivini,6)%cc  PQ/h:  %c0015 %(_stat_pqh,4)%cc  MXP/h:%c0015 %(_stat_xph,7)%cc\n%c0007 Aria:  %cc %c0015%(TSSigAria,6)%cc  5 min: %c0011 %(_stat_pq5m,4)%cc  5 min:%c0002 %(_stat_xp5m,7)%cc\n%c0007 Acqua: %cc %c0014%(TSSigAcqua,6)%cc  15 min:%c0011 %(_stat_pq15m,4)%cc  15 min:%c0002%(_stat_xp15m,7)%cc\n%c0007 Terra: %cc %c0003%(TSSigTerra,6)%cc  1 ora: %c0011 %(_stat_pq1h,4)%cc  1 ora:%c0002 %(_stat_xp1h,7)%cc\n%c0007 Fuoco: %cc %c0009%(TSSigFuoco,6)%cc  Sess.: %c0011 %(_stat_pqsess,4)%cc  Sess.:%c0002 %(_stat_xpsess,7)%cc\n%c0011 Gold: %cc %c0011%(TSGoldK,7)%cc  %c0006Bank:%(TSBankK,7)%cc %c0015%(TSAlign,15)%cc",
+          "css": null,
+          "stack": null,
+          "visible": "!Immortal",
+          "background": "rgba(0,0,0,0.4)",
+          "color": "lightgray",
+          "position": 2,
+          "items": []
+        }
+      ]
+    },
+    {
+      "position": 8,
+      "id": "column-left-bottom",
+      "background": "",
+      "width": "280px",
+      "autoexpand": false,
+      "items": [
+        {
+          "id": "tick_and_btn",
+          "paneId": null,
+          "type": 1,
+          "css": null,
+          "stack": 1,
+          "content": "",
+          "items": [
+            {
+              "paneId": null,
+              "color": "#AAAAAA",
+              "parent": null,
+              "h": null,
+              "w": 70,
+              "type": 0,
+              "stack": null,
+              "position": 0,
+              "css": null,
+              "content": "EXTRA",
+              "commands": "send('extra')",
+              "checkbox": "usiExtra",
+              "is_script": true,
+              "visible": "!Immortal"
+            },
+            {
+              "paneId": null,
+              "color": "#FF3333",
+              "parent": null,
+              "h": null,
+              "w": 70,
+              "type": 0,
+              "stack": null,
+              "position": 0,
+              "css": null,
+              "content": "ResFIRE",
+              "commands": "send('immufire')",
+              "checkbox": "usiImmuFire",
+              "is_script": true,
+              "visible": "!Immortal"
+            },
+            {
+              "paneId": null,
+              "parent": null,
+              "color": "rgb(221 221 221)",
+              "css": "color:black",
+              "w": null,
+              "h": null,
+              "type": 0,
+              "stack": null,
+              "content": "Tick: %(TickRemaining) sec.",
+              "commands": "tick",
+              "gauge": "TickRemaining,currentTickLenght",
+              "is_script": false,
+              "position": 2,
+              "background": "rgba(255,255,255,0.5)"
+            }
+          ],
+          "background": "rgb(0,0,0,0.3)"
+        },
+        {
+          "id": "mv_and_btn",
+          "paneId": null,
+          "type": 1,
+          "css": null,
+          "stack": 1,
+          "content": "",
+          "items": [
+            {
+              "paneId": null,
+              "color": "#AAAAAA",
+              "parent": null,
+              "h": null,
+              "w": 70,
+              "type": 0,
+              "stack": null,
+              "position": 0,
+              "css": null,
+              "content": "PIERCE",
+              "commands": "send('pierce')",
+              "checkbox": "usiPierce",
+              "is_script": true,
+              "visible": "!Immortal"
+            },
+            {
+              "paneId": null,
+              "color": "#AAAAFF",
+              "parent": null,
+              "h": null,
+              "w": 70,
+              "type": 0,
+              "stack": null,
+              "position": 0,
+              "css": null,
+              "content": "ResCOLD",
+              "commands": "send('immucold')",
+              "checkbox": "usiImmuCold",
+              "is_script": true,
+              "visible": "!Immortal"
+            },
+            {
+              "paneId": null,
+              "parent": null,
+              "color": "rgb(160 121 50)",
+              "css": "color:black",
+              "w": null,
+              "h": null,
+              "type": 0,
+              "stack": null,
+              "content": "Move: %(TSMov)/%(TSMaxMov)",
+              "commands": "feast",
+              "gauge": "TSMov,TSMaxMov",
+              "is_script": false,
+              "position": 2,
+              "background": "rgba(255,255,255,0.5)"
+            }
+          ],
+          "background": "rgb(0,0,0,0.3)"
+        },
+        {
+          "id": "mn_and_btn",
+          "paneId": null,
+          "type": 1,
+          "css": null,
+          "stack": 1,
+          "content": "",
+          "items": [
+            {
+              "paneId": null,
+              "color": "#AAAAAA",
+              "parent": null,
+              "h": null,
+              "w": 70,
+              "type": 0,
+              "position": 0,
+              "stack": null,
+              "css": null,
+              "content": "SLASH",
+              "commands": "send('slash')",
+              "checkbox": "usiSlash",
+              "is_script": true,
+              "visible": "!Immortal"
+            },
+            {
+              "paneId": null,
+              "color": "blue",
+              "parent": null,
+              "h": null,
+              "w": 70,
+              "type": 0,
+              "stack": null,
+              "position": 0,
+              "css": null,
+              "content": "ResELE",
+              "commands": "send('immuele')",
+              "checkbox": "usiImmuEle",
+              "is_script": true,
+              "visible": "!Immortal"
+            },
+            {
+              "paneId": null,
+              "parent": null,
+              "color": "rgb(100 100 210)",
+              "css": "color:white",
+              "w": null,
+              "h": null,
+              "type": 0,
+              "stack": null,
+              "content": "Mana: %(TSMana)/%(TSMaxMana)",
+              "commands": "cani",
+              "gauge": "TSMana,TSMaxMana",
+              "is_script": false,
+              "position": 2,
+              "background": "rgba(0,0,255,0.5)"
+            }
+          ],
+          "background": "rgb(0,0,0,0.3)"
+        },
+        {
+          "id": "hp_and_btn",
+          "paneId": null,
+          "type": 1,
+          "css": null,
+          "stack": 1,
+          "content": "",
+          "items": [
+            {
+              "paneId": null,
+              "color": "#AAAAAA",
+              "parent": null,
+              "h": null,
+              "w": 70,
+              "type": 0,
+              "stack": null,
+              "position": 0,
+              "css": null,
+              "content": "BLUNT",
+              "commands": "send('blunt')",
+              "checkbox": "usiBlunt",
+              "is_script": true,
+              "visible": "!Immortal"
+            },
+            {
+              "paneId": null,
+              "color": "#33FF33",
+              "parent": null,
+              "h": null,
+              "w": 70,
+              "type": 0,
+              "stack": null,
+              "position": 0,
+              "css": null,
+              "content": "ResACID",
+              "commands": "send('immuacid')",
+              "checkbox": "usiImmuAcid",
+              "is_script": true,
+              "visible": "!Immortal"
+            },
+            {
+              "paneId": null,
+              "parent": null,
+              "color": "#118811",
+              "css": "color:white;",
+              "w": null,
+              "h": null,
+              "type": 0,
+              "stack": null,
+              "content": "HP: %(TSHp)/%(TSMaxHp)",
+              "commands": "heal",
+              "gauge": "TSHp,TSMaxHp",
+              "blink": "TSHp<TSMaxHp/4",
+              "is_script": false,
+              "position": 2,
+              "background": "rgba(255,0,0,0.5)"
+            }
+          ],
+          "background": "rgb(0,0,0,0.3)"
+        },
+        {
+          "paneId": null,
+          "type": 2,
+          "position": 0,
+          "content": "Gruppo",
+          "visible": "!Immortal"
+        },
+        {
+          "paneId": null,
+          "type": 2,
+          "position": 0,
+          "content": "Group Tell",
+          "visible": "!Immortal"
+        },
+        {
+          "type": 2,
+          "paneId": "",
+          "content": "Logs",
+          "visible": "Immortal"
+        }
+      ]
+    }
+  ],
+  "items": []
+}
