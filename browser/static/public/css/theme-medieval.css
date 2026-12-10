@@ -897,13 +897,15 @@ body.theme-medieval .content-wrapper .rpg-class-badge:hover {
     position: absolute;
     top: 4px;
     left: 4px;
-    width: 18px;
+    min-width: 24px;
     height: 18px;
+    padding: 0 3px;
+    box-sizing: border-box;
     display: flex;
     align-items: center;
     justify-content: center;
     font-family: 'Cinzel', Georgia, serif;
-    font-size: 9.5px;
+    font-size: 9px;
     font-weight: 700;
     color: #f5d182;
     background: rgba(17, 11, 7, 0.92);
@@ -2021,18 +2023,25 @@ body.theme-medieval .jqx-window-collapse-button {
     filter: brightness(1.45) sepia(0.35) saturate(1.4);
 }
 
-/* Docked sidebar windows (Social, Group Tell, Gruppo): clean transparent hover around gear icon */
+/* Docked sidebar windows (Social, Group Tell, Gruppo): keep collapse arrow aligned right next to gear */
 body.theme-medieval .content-wrapper .jqx-window-close-button-background,
 body.theme-medieval .content-wrapper .jqx-window-collapse-button-background {
     background-color: transparent !important;
     border-color: transparent !important;
     margin-bottom: 0 !important;
+    justify-content: flex-end !important;
+    padding-right: 4px !important;
 }
 
 body.theme-medieval .content-wrapper .jqx-window-close-button-background:hover,
 body.theme-medieval .content-wrapper .jqx-window-collapse-button-background:hover {
-    background-color: rgba(207, 161, 79, 0.22) !important;
-    border-color: rgba(207, 161, 79, 0.45) !important;
+    background-color: transparent !important;
+    border-color: transparent !important;
+}
+
+body.theme-medieval .content-wrapper .jqx-window-collapse-button:hover,
+body.theme-medieval .content-wrapper .jqx-window-close-button:hover {
+    filter: brightness(1.8) sepia(0.45) saturate(1.8);
 }
 
 /* Wide labeled toggle button inside AUTO tab (e.g. Combat Compatto / Ipovedente) */
