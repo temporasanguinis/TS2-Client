@@ -240,7 +240,7 @@ export class MapperDrawing {
         if (this.mapStyle === "classic" || this.mapStyle === "parchment" || this.mapStyle === "rpg-tiles") {
             return this.mapStyle;
         }
-        return this.themeMedieval ? "parchment" : "classic";
+        return this.themeMedieval ? "rpg-tiles" : "classic";
     }
     //isDarkBackground: boolean = false;
     defaultLightBackground: string = "#C5BFB1";

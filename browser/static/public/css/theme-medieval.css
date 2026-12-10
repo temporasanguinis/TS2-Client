@@ -2023,14 +2023,21 @@ body.theme-medieval .jqx-window-collapse-button {
     filter: brightness(1.45) sepia(0.35) saturate(1.4);
 }
 
-/* Docked sidebar windows (Social, Group Tell, Gruppo): keep collapse arrow aligned right next to gear */
+/* Docked sidebar windows (Social, Group Tell, Gruppo): keep collapse arrow aligned right next to gear immediately */
 body.theme-medieval .content-wrapper .jqx-window-close-button-background,
 body.theme-medieval .content-wrapper .jqx-window-collapse-button-background {
     background-color: transparent !important;
     border-color: transparent !important;
     margin-bottom: 0 !important;
-    justify-content: flex-end !important;
-    padding-right: 4px !important;
+}
+
+body.theme-medieval .content-wrapper .jqx-window-collapse-button-background {
+    position: absolute !important;
+    right: 24px !important;
+    left: auto !important;
+    width: 18px !important;
+    padding-right: 0 !important;
+    justify-content: center !important;
 }
 
 body.theme-medieval .content-wrapper .jqx-window-close-button-background:hover,
