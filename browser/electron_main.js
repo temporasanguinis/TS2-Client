@@ -196,16 +196,40 @@ const allowedOrigins = [
   new RegExp('^wss:\/\/paymentrelayservice\.apple\.com')
 ];
 
+const resolveRealWinSafe = (p) => {
+  try { return fs.realpathSync.native(p); } catch {}
+  const idx = p.toLowerCase().indexOf('.asar');
+  if (idx !== -1) {
+    const asarPath = p.slice(0, idx + 5);
+    const rest = p.slice(idx + 5);
+    try { return fs.realpathSync.native(asarPath) + rest; } catch {}
+  }
+  return path.resolve(p);
+};
+
 // This method will be called when Electron has finished
 // initialization and is ready to create browser windows.
 // Some APIs can only be used after this event occurs.
 app.whenReady().then(() => {
   interceptLocal();
+
+  const allowedFileDirs = [
+    __dirname,
+    app.getAppPath(),
+    path.join(app.getPath('home'), `${hiddenDir}${app.name}`)
+  ].map(d => resolveRealWinSafe(d).toLowerCase());
   
   session.defaultSession.webRequest.onBeforeRequest((details, callback) => {
     try {
       const reqUrl = details.url;
-      const isAllowed = allowedOrigins.some(allowedPattern =>  allowedPattern.test(reqUrl))
+      let isAllowed = allowedOrigins.some(allowedPattern => allowedPattern.test(reqUrl));
+      if (!isAllowed && reqUrl.startsWith('file://')) {
+        try {
+          const cleanFile = url.fileURLToPath(reqUrl.split('?')[0].split('#')[0]);
+          const realFile = resolveRealWinSafe(cleanFile).toLowerCase();
+          isAllowed = allowedFileDirs.some(dir => realFile === dir || realFile.startsWith(dir + path.sep));
+        } catch {}
+      }
       if (isAllowed) {
         callback({ cancel: false });
       } else {
