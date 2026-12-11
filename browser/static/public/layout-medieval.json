@@ -348,7 +348,7 @@
           "id": "status_sector",
           "paneId": null,
           "type": 0,
-          "cssClass": "rpg-buff-slot rpg-status-sector rpg-icon rpg-icon-sector",
+          "cssClass": "rpg-buff-slot rpg-status-sector rpg-icon rpg-icon-sector rpg-sec-%(TSSettore,%(TSSettore),Chiuso)",
           "content": "Settore",
           "commands": "if (this.healtype==\"C\") { if (this.TSSettore!=\"Chiuso\") { send(\"cast 'control w' worse\") } } else if (this.healtype==\"D\") { if (this.TSSettore!=\"Chiuso\") { send(\"cast 'control w' worse\") } else { send(\"bloom\") } }",
           "checkbox": "TSSettore!='Chiuso'",
