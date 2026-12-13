@@ -290,6 +290,8 @@ export class MapperWindow implements IBaseWindow {
                                         <li class='custom' data-option-type="mapper" data-option-name="style-classic">Classico</li>
                                         <li class='custom' data-option-type="mapper" data-option-name="style-parchment">Pergamena</li>
                                         <li class='custom' data-option-type="mapper" data-option-name="style-rpg-tiles">RPG Top-Down (Tiles)</li>
+                                        <li type='separator'></li>
+                                        <li class='custom' data-option-type="mapper" data-option-name="toggle-rpg-contrast">Simboli RPG: Alto contrasto / Morbido</li>
                                     </ul>
                                 </li>
                                 <li  class='custom' data-option-type="mapper" data-option-name="legend">Leggenda</li>
@@ -902,6 +904,17 @@ export class MapperWindow implements IBaseWindow {
                         if (this.drawing) {
                             this.drawing.refresh();
                         }
+                        break;
+                    }
+                    case "toggle-rpg-contrast": {
+                        const cur = this.mapper.getOptions().rpgHighContrast ?? true;
+                        const next = !cur;
+                        this.mapper.getOptions().rpgHighContrast = next;
+                        this.mapper.saveOptions();
+                        if (this.drawing) {
+                            this.drawing.refresh();
+                        }
+                        Notification.Show(next ? "Simboli RPG: Alto contrasto (consigliato)" : "Simboli RPG: Stile morbido integrato", false, false, 2000);
                         break;
                     }
                     case "sync":

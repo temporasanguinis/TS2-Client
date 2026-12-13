@@ -22,6 +22,7 @@ export class MapperOptionsWin {
     private $zoneVolume: JQuery;
     private $mapStyle: JQuery;
     private $rpgTileset: JQuery;
+    private $rpgHighContrast: JQuery;
 
     constructor(public mapper:Mapper, private appliedCb: BooleanFunction) {
 
@@ -122,6 +123,14 @@ export class MapperOptionsWin {
                                     </select>
                                 </td>
                             </tr>
+                            <tr style="height:28px;">
+                                <td style="text-align:right;padding-right:10px;">
+                                    Simboli RPG alto contrasto:
+                                </td>
+                                <td>
+                                    <input type="checkbox" title="Se abilitato rende frecce, porte e indicatori RPG molto evidenti anche a zoom ridotto; disattiva per uno stile piu' morbido e integrato" class="mapoptions-rpghighcontrast">
+                                </td>
+                            </tr>
                         </table>
                     </div>
                 </div>
@@ -210,6 +219,7 @@ export class MapperOptionsWin {
         this.$zoneVolume = $(win.getElementsByClassName("mapoptions-zonevolume")[0]);
         this.$mapStyle = $(win.getElementsByClassName("mapoptions-style")[0]);
         this.$rpgTileset = $(win.getElementsByClassName("mapoptions-tileset")[0]);
+        this.$rpgHighContrast = $(win.getElementsByClassName("mapoptions-rpghighcontrast")[0]);
         
         makeIndeterminate(this.$drawRoomType);
         makeIndeterminate(this.$drawWalls);
@@ -264,6 +274,7 @@ export class MapperOptionsWin {
         this.$zoneMusic.prop("checked", this.mapper.getOptions().zoneMusic ?? true)
         this.$mapStyle.val(this.mapper.getOptions().mapStyle ?? "auto")
         this.$rpgTileset.val(this.mapper.getOptions().rpgTileset ?? "auto")
+        this.$rpgHighContrast.prop("checked", this.mapper.getOptions().rpgHighContrast ?? true)
         if (this.mapper.getOptions().drawWalls == undefined) {
             (this.$drawWalls[0] as HTMLInputElement).indeterminate = true
         } else {
@@ -289,6 +300,7 @@ export class MapperOptionsWin {
         opt.zoneVolume = this.$zoneVolume.val()
         opt.mapStyle = (this.$mapStyle.val() as MapStyle) || "auto"
         opt.rpgTileset = (this.$rpgTileset.val() as string) || "auto"
+        opt.rpgHighContrast = this.$rpgHighContrast.prop("checked")
         if ((this.$drawWalls[0] as HTMLInputElement).indeterminate) {
             delete opt.drawWalls
         }

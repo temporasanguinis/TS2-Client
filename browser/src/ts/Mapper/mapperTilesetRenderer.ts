@@ -578,12 +578,46 @@ export class MapperTilesetRenderer {
             return;
         }
 
+        if (isOtherZ) {
+            if (isOneWay) {
+                ctx.setLineDash([Math.max(3, 3 * scale), Math.max(4, 4 * scale)]);
+            }
+            ctx.strokeStyle = "rgba(150, 150, 165, 0.24)";
+            ctx.lineWidth = Math.max(1.4, 1.9 * scale);
+            ctx.beginPath();
+            ctx.moveTo(x1, y1);
+            ctx.lineTo(x2, y2);
+            ctx.stroke();
+            ctx.restore();
+            return;
+        }
+
         if (isOneWay) {
-            ctx.setLineDash([Math.max(4, 4 * scale), Math.max(3, 3 * scale)]);
+            // Distinctly thinner, lighter, clearly dashed directional one-way line
+            const oneWayWidth = Math.max(1.5, 2.0 * scale);
+            ctx.globalAlpha = 0.72;
+            ctx.setLineDash([Math.max(4, 4.2 * scale), Math.max(4, 4.5 * scale)]);
+
+            ctx.strokeStyle = "rgba(7, 5, 4, 0.78)";
+            ctx.lineWidth = oneWayWidth + Math.max(1.4, 1.5 * scale);
+            ctx.beginPath();
+            ctx.moveTo(x1, y1);
+            ctx.lineTo(x2, y2);
+            ctx.stroke();
+
+            ctx.strokeStyle = "#e8be62";
+            ctx.lineWidth = oneWayWidth;
+            ctx.beginPath();
+            ctx.moveTo(x1, y1);
+            ctx.lineTo(x2, y2);
+            ctx.stroke();
+
+            ctx.restore();
+            return;
         }
 
         // High-contrast dark obsidian casing so illogical/long links stay razor-sharp
-        ctx.strokeStyle = isOtherZ ? "rgba(95, 95, 110, 0.55)" : "#070504";
+        ctx.strokeStyle = "#070504";
         ctx.lineWidth = roadWidth + Math.max(2.6, 2.8 * scale);
         ctx.beginPath();
         ctx.moveTo(x1, y1);
@@ -591,7 +625,7 @@ export class MapperTilesetRenderer {
         ctx.stroke();
 
         // Warm readable bridge core (adapts to pack bridgeColor)
-        ctx.strokeStyle = isOtherZ ? "rgba(175, 175, 190, 0.52)" : (isOneWay ? "#f0c665" : pack.bridgeColor);
+        ctx.strokeStyle = pack.bridgeColor;
         ctx.lineWidth = roadWidth;
         ctx.beginPath();
         ctx.moveTo(x1, y1);

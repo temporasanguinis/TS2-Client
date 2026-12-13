@@ -228,6 +228,7 @@ export class MapperDrawing {
     drawRoomType: boolean;
     mapStyle: MapStyle = "auto";
     rpgTileset: string = "auto";
+    rpgHighContrast: boolean = true;
     private rpgRenderer: MapperTilesetRenderer;
     private onTokensChanged = () => { this.forcePaint = true; };
     themeDark: boolean = $("body").hasClass("dark");
@@ -406,6 +407,7 @@ export class MapperDrawing {
         this.drawZoneImages = this.mapperOptions.zoneImages ?? true
         this.mapStyle = this.mapperOptions.mapStyle ?? "auto";
         this.rpgTileset = this.mapperOptions.rpgTileset ?? "auto";
+        this.rpgHighContrast = this.mapperOptions.rpgHighContrast ?? true;
         this.rpgRenderer?.clearCache();
     }
     clear() {
@@ -1338,20 +1340,29 @@ export class MapperDrawing {
         }
 
         const prevComposite = context.globalCompositeOperation;
-        context.globalCompositeOperation = isdark ? 'lighten' : 'darken';
+        if (isRpgTiles) {
+            if (this.drawAdjacentLevel) for (const data of drawDataAbove.values()) {
+                this.DrawRect(context, data.rect, data.rect.w/5, -data.rect.h/5, data.room, "rgba(145, 145, 160, 0.22)", null, this.scale);
+            }
+            if (this.drawAdjacentLevel) for (const data of drawDataBelow.values()) {
+                this.DrawRect(context, data.rect, -data.rect.w/5, data.rect.h/5, data.room, "rgba(145, 145, 160, 0.24)", "rgba(115, 115, 128, 0.16)", this.scale);
+            }
+        } else {
+            context.globalCompositeOperation = isdark ? 'lighten' : 'darken';
+                
+            const aboveColor = isdark ? "#666666" : '#888888'
+            if (this.drawAdjacentLevel) for (const data of drawDataAbove.values()) {
+                this.DrawRect(context, data.rect, data.rect.w/5, -data.rect.h/5, data.room, aboveColor, null, this.scale);
+            }
+            context.globalCompositeOperation = isdark ? 'lighten' : 'darken';
             
-        const aboveColor = isdark ? "#666666" : '#888888'
-        if (this.drawAdjacentLevel) for (const data of drawDataAbove.values()) {
-            this.DrawRect(context, data.rect, data.rect.w/5, -data.rect.h/5, data.room, aboveColor, null, this.scale);
+            if (this.drawAdjacentLevel) for (const data of drawDataBelow.values()) {
+                this.DrawRect(context, data.rect, -data.rect.w/5, data.rect.h/5, data.room, "#777777", "#777777", this.scale);
+            }
+            context.globalCompositeOperation = prevComposite
         }
-        context.globalCompositeOperation = isdark ? 'lighten' : 'darken';
-        
-        if (this.drawAdjacentLevel) for (const data of drawDataBelow.values()) {
-            this.DrawRect(context, data.rect, -data.rect.w/5, data.rect.h/5, data.room, "#777777", "#777777", this.scale);
-        }
-        context.globalCompositeOperation = prevComposite
 
-        let strokeColor = 'rgba(127, 127, 127, 0.8)'
+        let strokeColor = isRpgTiles ? 'adjacent' : 'rgba(127, 127, 127, 0.8)'
         let drawLabels = false;
         
         if (this.drawAdjacentLevel) for (const data of drawDataBelow.values()) {
@@ -1365,6 +1376,7 @@ export class MapperDrawing {
         drawLabels = true;
         
         let allLabels:LabelData[] = [];
+        const deferredOverlays: Array<() => void> = [];
 
         if (!isRpgTiles) {
             for (const data of drawData.values()) {
@@ -1372,10 +1384,13 @@ export class MapperDrawing {
             }
         }
         for (const data of drawData.values()) {
-            allLabels = allLabels.concat(this.calculateLabelsAndDrawLinks(context, data, drawData, drawDataBelow, drawDataAbove, strokeColor, drawLabels, 0, 0, isdark))  
+            allLabels = allLabels.concat(this.calculateLabelsAndDrawLinks(context, data, drawData, drawDataBelow, drawDataAbove, strokeColor, drawLabels, 0, 0, isdark, deferredOverlays))  
         }
         for (const data of drawData.values()) {
             this.DrawRoom(context, data.rect, data.room, forExport, this.scale);
+        }
+        for (const drawOverlay of deferredOverlays) {
+            drawOverlay();
         }
 
         for (const l of allLabels) {
@@ -1713,8 +1728,17 @@ export class MapperDrawing {
         this.drawLink(context, outer, steps, exit, "black", offsX, offsY);
         context.lineWidth = oldL
     }
-    calculateLabelsAndDrawLinks(context:CanvasRenderingContext2D, roomData:DrawData, drawData:Map<number,DrawData>, drawDataBelow:Map<number,DrawData>, drawDataAbove:Map<number,DrawData>, strokeColor:string, drawLabels:boolean, offsX:number, offsY:number, isdark:boolean) : LabelData[] {
+    calculateLabelsAndDrawLinks(context:CanvasRenderingContext2D, roomData:DrawData, drawData:Map<number,DrawData>, drawDataBelow:Map<number,DrawData>, drawDataAbove:Map<number,DrawData>, strokeColor:string, drawLabels:boolean, offsX:number, offsY:number, isdark:boolean, deferredOverlays?: Array<() => void>) : LabelData[] {
         const ret:LabelData[] = []
+        const isRpgTiles = this.getEffectiveMapStyle() === "rpg-tiles";
+        const isAdjacentPass = strokeColor === "adjacent";
+        const emitOverlay = (fn: () => void) => {
+            if (deferredOverlays) {
+                deferredOverlays.push(fn);
+            } else {
+                fn();
+            }
+        };
 
         if (drawLabels && roomData.room.shortName && roomData.room.labelDir != undefined) {
             ret.push({
@@ -1758,8 +1782,21 @@ export class MapperDrawing {
                         x: se.xInner + (se.x - se.xInner)/2,
                         y: se.yInner + (se.y - se.yInner)/2
                     }
-                    this.drawTriangle(context, ExitDir.South, roomData.rect.x + offsX + drawPos.x,  roomData.rect.y + offsY + drawPos.y, 4, this.scale, strokeColor)
-                    this.drawTriangle(context, ExitDir.North,  roomData.rect.x + offsX + drawPos.x,  roomData.rect.y + offsY + drawPos.y, 4, this.scale, strokeColor)
+                    const ox = roomData.rect.x + offsX + drawPos.x;
+                    const oy = roomData.rect.y + offsY + drawPos.y;
+                    emitOverlay(() => {
+                        if (isRpgTiles && !isAdjacentPass) {
+                            const fill = this.rpgHighContrast ? "#ffffff" : "#d8b4ff";
+                            const outline = "#080604";
+                            const rad = this.rpgHighContrast ? 4.8 : 4.2;
+                            this.drawTriangle(context, ExitDir.South, ox, oy, rad, this.scale, fill, outline);
+                            this.drawTriangle(context, ExitDir.North, ox, oy, rad, this.scale, fill, outline);
+                        } else {
+                            const c = isAdjacentPass ? "rgba(150, 150, 165, 0.28)" : strokeColor;
+                            this.drawTriangle(context, ExitDir.South, ox, oy, 4, this.scale, c);
+                            this.drawTriangle(context, ExitDir.North, ox, oy, 4, this.scale, c);
+                        }
+                    });
                     continue;
                 }
                 if (destRoom && ex.to_dir && destRoom.exits[ex.to_dir] && destRoom.exits[ex.to_dir].to_room == roomData.room.id && destRoom != roomData.room && roomData.room.exits[destRoom.exits[ex.to_dir].to_dir] && roomData.room.exits[destRoom.exits[ex.to_dir].to_dir].to_room == destRoom.id) {
@@ -1932,49 +1969,63 @@ export class MapperDrawing {
                     }
                     
                     if (marker) { // freccetta per one way
-                        let clr = strokeColor
-                        if ((this.selectedExit && this.selectedExit == ex) ||
-                            (this.selectedReverseExit && this.selectedReverseExit == ex)) {
-                            clr = this.selectedColor
-                        }
-                        switch (<ExitDir>roomExit) {
-                            case ExitDir.North:
-                            case ExitDir.NorthEast:
-                                if (!recursive)
-                                    this.drawTriangle(context, entranceDir, destPosX, destPosy, 4, this.scale, destDrawData && roomData.room.z != destDrawData.room.z ? "gray" : clr)
-                                else
-                                    this.drawCircle(context, destPosX, destPosy, 3, this.scale, clr)
-                                break;
-                            case ExitDir.East:
-                            case ExitDir.SouthEast:
-                                    if (!recursive)
-                                    this.drawTriangle(context, entranceDir, destPosX, destPosy, 4, this.scale, destDrawData && roomData.room.z != destDrawData.room.z ? "gray" : clr)
-                                else
-                                    this.drawCircle(context, destPosX, destPosy, 3, this.scale, clr)
-                                break;
-                            case ExitDir.South:
-                            case ExitDir.SouthWest:
-                                    if (!recursive)
-                                    this.drawTriangle(context, entranceDir, destPosX, destPosy, 4, this.scale, destDrawData && roomData.room.z != destDrawData.room.z ? "gray" : clr)
-                                else
-                                    this.drawCircle(context, destPosX, destPosy, 3, this.scale, clr)
-                                break;
-                            case ExitDir.West:
-                            case ExitDir.NorthWest:
-                                    if (!recursive)
-                                    this.drawTriangle(context, entranceDir, destPosX, destPosy, 4, this.scale, destDrawData && roomData.room.z != destDrawData.room.z ? "gray" : clr)
-                                else
-                                    this.drawCircle(context, destPosX, destPosy, 3, this.scale, clr)
-                                break;
-                            default:
-                                break;
+                        const isSel = !!((this.selectedExit && this.selectedExit == ex) ||
+                            (this.selectedReverseExit && this.selectedReverseExit == ex));
+                        const isOtherZ = isAdjacentPass || !!(destDrawData && roomData.room.z != destDrawData.room.z);
+                        const drawDir = entranceDir;
+                        const px = destPosX;
+                        const py = destPosy;
+                        const isRec = recursive;
+                        const exitKey = <ExitDir>roomExit;
+                        if (
+                            exitKey === ExitDir.North || exitKey === ExitDir.NorthEast ||
+                            exitKey === ExitDir.East || exitKey === ExitDir.SouthEast ||
+                            exitKey === ExitDir.South || exitKey === ExitDir.SouthWest ||
+                            exitKey === ExitDir.West || exitKey === ExitDir.NorthWest
+                        ) {
+                            emitOverlay(() => {
+                                if (isRpgTiles) {
+                                    if (isOtherZ && !isSel) {
+                                        if (!isRec) {
+                                            this.drawTriangle(context, drawDir, px, py, 3.8, this.scale, "rgba(165, 165, 180, 0.35)");
+                                        } else {
+                                            this.drawCircle(context, px, py, 3, this.scale, "rgba(165, 165, 180, 0.35)");
+                                        }
+                                    } else {
+                                        const fill = isSel
+                                            ? this.selectedColor
+                                            : (this.rpgHighContrast ? "#ffffff" : "#f2cf7e");
+                                        const outline = this.rpgHighContrast ? "#060504" : "#16100b";
+                                        const rad = this.rpgHighContrast ? 5.2 : 4.4;
+                                        if (!isRec) {
+                                            this.drawTriangle(context, drawDir, px, py, rad, this.scale, fill, outline);
+                                        } else {
+                                            this.drawCircle(context, px, py, 3.4, this.scale, fill, outline);
+                                        }
+                                    }
+                                } else {
+                                    let clr = isSel ? this.selectedColor : strokeColor;
+                                    if (!isRec) {
+                                        this.drawTriangle(context, drawDir, px, py, 4, this.scale, isOtherZ ? "gray" : clr);
+                                    } else {
+                                        this.drawCircle(context, px, py, 3, this.scale, clr);
+                                    }
+                                }
+                            });
                         }
                     }
                 } else if (destRoom == roomData.room && exitData) {
                     recursive = true
                     const destPosX = roomData.rect.x + exitData.xInner + offsX
                     const destPosy = roomData.rect.y + exitData.yInner + offsY
-                    this.drawCircle(context, destPosX, destPosy, 3, this.scale, strokeColor)
+                    emitOverlay(() => {
+                        if (isRpgTiles && !isAdjacentPass) {
+                            const fill = this.rpgHighContrast ? "#ffffff" : "#f2cf7e";
+                            this.drawCircle(context, destPosX, destPosy, 3.4, this.scale, fill, "#060504");
+                        } else {
+                            this.drawCircle(context, destPosX, destPosy, 3, this.scale, isAdjacentPass ? "rgba(165, 165, 180, 0.35)" : strokeColor);
+                        }
+                    });
                 }
             }
         }
@@ -2004,7 +2055,7 @@ export class MapperDrawing {
             const currentZone = this.zoneId ? this.mapper.idToZone.get(this.zoneId) : null;
             const pack = this.rpgRenderer.resolvePackForZone(currentZone, this.rpgTileset);
             const isDashed = ctx.getLineDash().length > 0;
-            const isOtherZ = color === "gray";
+            const isOtherZ = color === "gray" || color === "adjacent";
             const isSel = color === this.selectedColor || color === this.selectedColorStatic;
             let px = newX;
             let py = newY;
@@ -2228,16 +2279,23 @@ export class MapperDrawing {
         ctx.strokeRect(rect.x+ox, rect.y+oy,rect.w, rect.h);
     }
 
-    public drawCircle(ctx:CanvasRenderingContext2D, cx:number, cy:number, radius:number, scale:number, color:string='black') {
+    public drawCircle(ctx:CanvasRenderingContext2D, cx:number, cy:number, radius:number, scale:number, color:string='black', outlineColor?:string) {
         ctx.beginPath();
         ctx.arc(cx, cy, radius*scale, 0, 2 * Math.PI);
         ctx.closePath();
-        ctx.lineWidth = (0.6 * scale)|0;
+        if (outlineColor) {
+            ctx.save();
+            ctx.lineWidth = Math.max(2.2, 2.0 * scale);
+            ctx.strokeStyle = outlineColor;
+            ctx.stroke();
+            ctx.restore();
+        }
+        ctx.lineWidth = Math.max(1, (0.9 * scale)|0);
         ctx.strokeStyle = color
         ctx.stroke();
     }
 
-    public drawTriangle(ctx:CanvasRenderingContext2D, dir:ExitDir, cx:number, cy:number, radius:number, scale:number, color:string='black') {
+    public drawTriangle(ctx:CanvasRenderingContext2D, dir:ExitDir, cx:number, cy:number, radius:number, scale:number, color:string='black', outlineColor?:string) {
 
         ctx.beginPath();
 
@@ -2308,6 +2366,14 @@ export class MapperDrawing {
         ctx.lineTo((p2.x)|0, (p2.y)|0);
         ctx.lineTo((p3.x)|0, (p3.y)|0);
         ctx.closePath();
+        if (outlineColor) {
+            ctx.save();
+            ctx.strokeStyle = outlineColor;
+            ctx.lineWidth = Math.max(2.0, 2.0 * scale);
+            ctx.lineJoin = "round";
+            ctx.stroke();
+            ctx.restore();
+        }
         ctx.fillStyle = color
         ctx.fill();
         
