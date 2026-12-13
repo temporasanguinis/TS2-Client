@@ -221,9 +221,6 @@ export class MapperDrawing {
     }
 
     public static get defaultRoomFillColor() {
-        if ($("body").hasClass("theme-medieval")) {
-            return MapperDrawing._defaultRoomFillColorMedieval;
-        }
         return $("body").hasClass("dark") ? MapperDrawing._defaultRoomFillColorDark : MapperDrawing._defaultRoomFillColorLight;
     }
     drawWalls: boolean;
@@ -2722,6 +2719,9 @@ export class MapperDrawing {
         if (room.color && room.color != "rgb(255,255,255)") {
             return room.color;
         } else {
+            if (this.getEffectiveMapStyle() === "parchment") {
+                return MapperDrawing._defaultRoomFillColorMedieval;
+            }
             return MapperDrawing.defaultRoomFillColor;
         }
         return null;

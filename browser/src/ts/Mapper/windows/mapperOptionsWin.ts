@@ -96,7 +96,7 @@ export class MapperOptionsWin {
                                     Grandezza griglia:
                                 </td>
                                 <td>
-                                    <input type="text" placeholder="[240 default]" class="mapotions-gridsize">
+                                    <input type="text" placeholder="[240 default]" class="mapotions-gridsize" style="width:100%;max-width:235px;box-sizing:border-box;">
                                 </td>
                             </tr>
                             <tr style="height:28px;">
@@ -104,7 +104,7 @@ export class MapperOptionsWin {
                                     Stile mappa:
                                 </td>
                                 <td>
-                                    <select class="mapoptions-style" title="Stile grafico opzionale del mapper">
+                                    <select class="mapoptions-style" title="Stile grafico opzionale del mapper" style="width:100%;max-width:235px;box-sizing:border-box;">
                                         <option value="auto">Automatico (da tema)</option>
                                         <option value="classic">Classico</option>
                                         <option value="parchment">Pergamena</option>
@@ -117,7 +117,7 @@ export class MapperOptionsWin {
                                     Tileset RPG:
                                 </td>
                                 <td>
-                                    <select class="mapoptions-tileset" title="Ambientazione usata nello stile RPG Top-Down">
+                                    <select class="mapoptions-tileset" title="Ambientazione usata nello stile RPG Top-Down" style="width:100%;max-width:235px;box-sizing:border-box;">
                                         <option value="auto">Automatico (da zona)</option>
                                     </select>
                                 </td>
@@ -214,8 +214,8 @@ export class MapperOptionsWin {
         makeIndeterminate(this.$drawRoomType);
         makeIndeterminate(this.$drawWalls);
 
-        const w = 340
-        const h = 275
+        const w = 450
+        const h = 385
         const left = ($(window).width()-w)/2;
         const top = ($(window).height()-h)/2;
         (<any>this.$win).jqxWindow({width: w, height: h, minHeight: h, minWidth: w, position: { x: left, y: top }});
