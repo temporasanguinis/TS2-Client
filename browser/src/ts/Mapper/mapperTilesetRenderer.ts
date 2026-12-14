@@ -792,12 +792,26 @@ export class MapperTilesetRenderer {
             this.drawProceduralTerrain(g, size, s, room, rType, variant, pack);
         }
 
-        // 3. Explicit custom room.color glaze (preserves manual colors like timed DT red or special yellow)
+        // 3. Explicit custom room.color glaze (preserves manual colors like timed DT red, special yellow, or dark/light tiles)
         if (room.color && room.color !== "rgb(255,255,255)" && room.color !== "#ffffff") {
+            const mRgb = room.color.match(/^rgb\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*\)$/i);
+            const isNeutralDarkGray = mRgb && Number(mRgb[1]) === Number(mRgb[2]) && Number(mRgb[2]) === Number(mRgb[3]) && Number(mRgb[1]) <= 150;
             g.save();
-            g.globalAlpha = 0.36;
-            g.fillStyle = room.color;
-            g.fillRect(m, m, inner, inner);
+            if (isNeutralDarkGray) {
+                // Deep obsidian/slate glaze that preserves underlying texture & veining while giving crisp dark-square contrast
+                g.globalCompositeOperation = "multiply";
+                g.globalAlpha = 0.86;
+                g.fillStyle = "#2b303a";
+                g.fillRect(m, m, inner, inner);
+                g.globalCompositeOperation = "source-over";
+                g.globalAlpha = 0.24;
+                g.fillStyle = "#161920";
+                g.fillRect(m, m, inner, inner);
+            } else {
+                g.globalAlpha = 0.36;
+                g.fillStyle = room.color;
+                g.fillRect(m, m, inner, inner);
+            }
             g.restore();
         }
 

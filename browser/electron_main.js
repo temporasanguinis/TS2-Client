@@ -201,6 +201,8 @@ const allowedOrigins = [
   new RegExp('^https:\/\/(?:.+\.)?hcaptcha\.com'),
   new RegExp('^https:\/\/applepay\.cdn-apple\.com'),
   new RegExp('^https:\/\/www\.apple\.com'),
+  new RegExp('^https:\/\/fonts\.googleapis\.com(?:\/.*)?$'),
+  new RegExp('^https:\/\/fonts\.gstatic\.com(?:\/.*)?$'),
   new RegExp('^wss:\/\/paymentrelayservice\.apple\.com')
 ];
 

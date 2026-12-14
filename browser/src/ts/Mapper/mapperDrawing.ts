@@ -193,8 +193,12 @@ export class MapperDrawing {
             this.cachedImg.clear()
             return
         }
-        if (MapperDrawing.zoneImages.get(imgurl)?.size && this.cachedImg && this.cachedImg.size) {
-            return
+        const existing = MapperDrawing.zoneImages.get(imgurl);
+        if (existing && existing.size) {
+            this.cachedImgUrl = imgurl;
+            this.cachedImg.clear();
+            existing.forEach((img, lvl) => this.cachedImg.set(lvl, img));
+            return;
         }
         this.cachedImgUrl = imgurl;
         let lvl = 0
@@ -213,13 +217,19 @@ export class MapperDrawing {
                 zi2l = new Map<number, HTMLImageElement>()
                 MapperDrawing.zoneImages.set(imgurl, zi2l)
             }
-            let img = preloadImage(url)
-            if (typeof window !== "undefined" && window.location && window.location.protocol === "file:" && url && !/^(?:https?:|data:|blob:|\/)/i.test(url)) {
+            const img = new Image();
+            img.onload = () => {
+                this.forcePaint = true;
+            };
+            const isRelative = Boolean(url) && !/^(?:https?:|data:|blob:|\/)/i.test(url);
+            const alreadyOnProdClient = typeof window !== "undefined" && window.location && /^https?:\/\/(?:www\.)?temporasanguinis\.it\/client\//i.test(window.location.href);
+            if (isRelative && !alreadyOnProdClient) {
                 img.onerror = () => {
                     img.onerror = null;
                     img.src = "https://www.temporasanguinis.it/client/" + url;
                 };
             }
+            img.src = url;
             this.cachedImg.set(lvl, img)
             zi2l.set(lvl, img)
             lvl++
