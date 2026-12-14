@@ -3117,22 +3117,21 @@ body.theme-medieval .rpg-wiz-gender-card img {
 }
 
 /* ==========================================================================
-   PRIMARY LAYOUT (Portrait Bottom-Left + 2-Row Shields/Weapons + Full Tick)
-   & REVERSIBLE ALTERNATIVE VIEW (body.rpg-layout-top = Portrait Top-Left)
+   PRIMARY LAYOUT (Tabs in column-left-top; Tick + Gear + Hero in column-left-bottom)
+   No CSS column-reverse on #column-left so Layout Editor matches screen 1:1
    ========================================================================== */
-body.theme-medieval #column-left {
-    flex-direction: column-reverse !important;
-}
 body.theme-medieval #column-left-top {
-    border-bottom: none !important;
-    border-top: 1px solid rgba(119, 89, 45, 0.55) !important;
-}
-body.theme-medieval.rpg-layout-top #column-left {
-    flex-direction: column !important;
-}
-body.theme-medieval.rpg-layout-top #column-left-top {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
     border-top: none !important;
     border-bottom: 1px solid rgba(119, 89, 45, 0.55) !important;
+}
+body.theme-medieval #column-left-top > .layout-tabs {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+}
+body.theme-medieval #column-left-bottom {
+    flex: 0 0 auto !important;
 }
 
 /* Portrait pixel-aligned to Name+Alignment + 3 Vital Bars (clean frame, no corner filigree) */
@@ -3151,12 +3150,6 @@ body.theme-medieval .rpg-portrait {
     min-height: 0 !important;
     align-self: stretch !important;
     box-sizing: border-box !important;
-}
-body.theme-medieval.rpg-layout-top .rpg-portrait {
-    width: 56px !important;
-    min-width: 56px;
-    height: 74px !important;
-    min-height: 74px !important;
 }
 body.theme-medieval .rpg-hero-header > .ui-control-content {
     display: flex !important;
