@@ -302,10 +302,12 @@ export class MapperTilesetRenderer {
         this.tileCache.clear();
     }
 
-    public static ensureManifestLoaded() {
-        if (this.manifestLoaded || this.manifestLoading) return;
+    public static ensureManifestLoaded(forceReload: boolean = false): Promise<boolean> {
+        if (!forceReload && (this.manifestLoaded || this.manifestLoading)) {
+            return Promise.resolve(this.manifestLoaded);
+        }
         this.manifestLoading = true;
-        fetch("images/rpg/tilesets/tilesets.json?v=" + Date.now())
+        return fetch("images/rpg/tilesets/tilesets.json?v=" + Date.now(), { cache: "no-store" })
             .then((r) => (r.ok ? r.json() : null))
             .then((data: TilesetManifest | null) => {
                 if (data && data.packs && Object.keys(data.packs).length) {
@@ -316,16 +318,28 @@ export class MapperTilesetRenderer {
                         zoneTilesets: { ...(BUILTIN_MANIFEST.zoneTilesets || {}), ...(data.zoneTilesets || {}) },
                     };
                     this.resolvedPacks.clear();
+                    if (forceReload) {
+                        this.imageCache.clear();
+                    }
                     this.notifyListeners();
+                    return true;
                 }
+                return false;
             })
             .catch(() => {
                 // Keep built-in defaults silently if manifest file is absent
+                return false;
             })
             .finally(() => {
                 this.manifestLoaded = true;
                 this.manifestLoading = false;
             });
+    }
+
+    public static reloadManifest(): Promise<boolean> {
+        this.manifestLoaded = false;
+        this.manifestLoading = false;
+        return this.ensureManifestLoaded(true);
     }
 
     private static notifyListeners() {

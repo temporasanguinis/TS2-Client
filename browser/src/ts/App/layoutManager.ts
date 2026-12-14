@@ -190,22 +190,65 @@ export class LayoutManager {
         {position: PanelPosition.PaneLeftBottom, id: "column-left-bottom"},
     ];
 
+    public static isMedievalTheme(): boolean {
+        if (document.body.classList.contains("theme-medieval")) return true;
+        const savedStyle = localStorage.getItem("theme_style");
+        if (savedStyle !== null) return savedStyle === "theme-medieval";
+        return !localStorage.getItem("theme_name");
+    }
+
+    public static getBaseLayoutUrl(): string {
+        return LayoutManager.isMedievalTheme() ? "./layout-medieval.json" : "./layout-classic.json";
+    }
+
+    private static isMedievalLayoutDef(layout: LayoutDefinition): boolean {
+        if (!layout) return false;
+        try {
+            const raw = JSON.stringify(layout);
+            return raw.indexOf("rpg-hero-card") !== -1
+                || raw.indexOf("rpg-area-box") !== -1
+                || raw.indexOf("rpg-gear-box") !== -1;
+        } catch {
+            return false;
+        }
+    }
+
     constructor(private profileManager:ProfileManager, private scripting:JsScript, private cmdInput:CommandInput) {
         this.onVariableChanged = throttle(this.onVariableChanged, 333, this) as any;
             
         (async () => {
-                this.onlineBaseLayout = await $.ajax(
-                {
-                    url: "./baseLayout.json?rnd="+Math.random(),
-                    headers: {
-                        "Pragma": "no-cache",
-                        "Expires": -1,
-                        "Cache-Control": "no-cache"
-                    }
-                })
-                console.log("New base layout: " + this.onlineBaseLayout.version + " items: " + this.onlineBaseLayout.items?.length)
+                const layoutUrl = LayoutManager.getBaseLayoutUrl();
+                try {
+                    this.onlineBaseLayout = await $.ajax(
+                    {
+                        url: layoutUrl + "?rnd=" + Math.random(),
+                        headers: {
+                            "Pragma": "no-cache",
+                            "Expires": -1,
+                            "Cache-Control": "no-cache"
+                        }
+                    });
+                } catch {
+                    this.onlineBaseLayout = await $.ajax(
+                    {
+                        url: "./baseLayout.json?rnd=" + Math.random(),
+                        headers: {
+                            "Pragma": "no-cache",
+                            "Expires": -1,
+                            "Cache-Control": "no-cache"
+                        }
+                    });
+                }
+                console.log("New base layout (" + layoutUrl + "): " + this.onlineBaseLayout?.version + " items: " + this.onlineBaseLayout?.items?.length)
                 if (this.onlineBaseLayout) {
                     this.onlineBaseLayout.customized = false
+                }
+                const cp = this.profileManager?.getCurrent();
+                if (cp) {
+                    const prof = this.profileManager.getProfile(cp);
+                    if (prof && prof.useLayout && prof.layout && this.askingUser != prof) {
+                        this.checkNewerLayoutExists(prof);
+                    }
                 }
             }
         )();
@@ -496,6 +539,32 @@ export class LayoutManager {
 
         this.askingUser = prof
         const skipped = this.scripting.getScriptThis()["skipLayoutVersion"];
+
+        const wantMedieval = LayoutManager.isMedievalTheme();
+        const hasMedieval = LayoutManager.isMedievalLayoutDef(prof.layout);
+        const themeMismatch = wantMedieval !== hasMedieval;
+
+        if (themeMismatch) {
+            if (!prof.layout.customized) {
+                await this.updateLayout(prof, this.onlineBaseLayout);
+                setTimeout(() => {
+                    this.reloadLayout();
+                }, 100);
+                this.askingUser = null;
+                return;
+            } else {
+                const targetName = wantMedieval ? "Medievale RPG" : "Classico";
+                const r = await Messagebox.Question(`Il tema attivo richiede il layout ${targetName}, ma questo personaggio usa un layout personalizzato di un altro tema.\n\nVuoi passare al layout ${targetName} predefinito? (Scegli No per mantenere il tuo layout attuale)`);
+                if (r.button == Button.Ok) {
+                    await this.updateLayout(prof, this.onlineBaseLayout);
+                    setTimeout(() => {
+                        this.reloadLayout();
+                    }, 100);
+                }
+                this.askingUser = null;
+                return;
+            }
+        }
 
         if ((prof.layout.version||0) < this.onlineBaseLayout.version && (!skipped || skipped < this.onlineBaseLayout.version)) {
             if (prof.layout.customized) {
@@ -1924,7 +1993,12 @@ Se ora rispondi No dovrai aggiornare manualmente dalla finestra Disposizione sch
     }
 
     public async loadBaseLayout(prof:Profile) {
-        var ly = await $.ajax("./baseLayout.json?rnd="+Math.random());
+        let ly = null;
+        try {
+            ly = await $.ajax(LayoutManager.getBaseLayoutUrl() + "?rnd=" + Math.random());
+        } catch {
+            ly = await $.ajax("./baseLayout.json?rnd=" + Math.random());
+        }
         if ((denyClientVersion(ly))) {
             Messagebox.Show("Errore", `E' impossibile caricare questa versione.\nE' richiesta una versione piu' alta del client.\n\nAggiorna il client che usi per poter usare questa configurazione.\n\n<a href="https://temporasanguinis.github.io/TS2-Client/" target="_blank">Scarica l'ultima versione da qui</a>`)
             return;

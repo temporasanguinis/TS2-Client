@@ -4,6 +4,7 @@ import { isNumeric } from "jquery";
 import { IBaseWindow, WindowManager } from "../../App/windowManager";
 import { EvtScriptEmitCmd, EvtScriptEmitPrint, EvtScriptEvent, ScripEventTypes } from "../../Scripting/jsScript";
 import { EditMode, MapperDrawing } from "../mapperDrawing";
+import { MapperTilesetRenderer } from "../mapperTilesetRenderer";
 import { ResizeSensor } from 'css-element-queries'
 import { downloadJsonToFile, importFromFile, padStart } from '../../Core/util'
 //import { NewLineKind } from "typescript";
@@ -292,6 +293,7 @@ export class MapperWindow implements IBaseWindow {
                                         <li class='custom' data-option-type="mapper" data-option-name="style-rpg-tiles">RPG Top-Down (Tiles)</li>
                                         <li type='separator'></li>
                                         <li class='custom' data-option-type="mapper" data-option-name="toggle-rpg-contrast">Simboli RPG: Alto contrasto / Morbido</li>
+                                        <li class='custom' data-option-type="mapper" data-option-name="reload-tilesets">Ricarica Tileset (tilesets.json)</li>
                                     </ul>
                                 </li>
                                 <li  class='custom' data-option-type="mapper" data-option-name="legend">Legenda</li>
@@ -915,6 +917,15 @@ export class MapperWindow implements IBaseWindow {
                             this.drawing.refresh();
                         }
                         Notification.Show(next ? "Simboli RPG: Alto contrasto (consigliato)" : "Simboli RPG: Stile morbido integrato", false, false, 2000);
+                        break;
+                    }
+                    case "reload-tilesets": {
+                        MapperTilesetRenderer.reloadManifest().then((ok) => {
+                            if (this.drawing) {
+                                this.drawing.refresh();
+                            }
+                            Notification.Show(ok ? "Tileset RPG ricaricati da tilesets.json!" : "Tileset RPG ripristinati ai predefiniti.", false, false, 2200);
+                        });
                         break;
                     }
                     case "sync":

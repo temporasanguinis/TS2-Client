@@ -214,6 +214,12 @@ export class MapperDrawing {
                 MapperDrawing.zoneImages.set(imgurl, zi2l)
             }
             let img = preloadImage(url)
+            if (typeof window !== "undefined" && window.location && window.location.protocol === "file:" && url && !/^(?:https?:|data:|blob:|\/)/i.test(url)) {
+                img.onerror = () => {
+                    img.onerror = null;
+                    img.src = "https://www.temporasanguinis.it/client/" + url;
+                };
+            }
             this.cachedImg.set(lvl, img)
             zi2l.set(lvl, img)
             lvl++
@@ -230,7 +236,7 @@ export class MapperDrawing {
     rpgTileset: string = "auto";
     rpgHighContrast: boolean = true;
     private rpgRenderer: MapperTilesetRenderer;
-    private onTokensChanged = () => { this.forcePaint = true; };
+    private onTokensChanged = () => { this.rpgRenderer?.clearCache(); this.forcePaint = true; };
     themeDark: boolean = $("body").hasClass("dark");
     themeMedieval: boolean = $("body").hasClass("theme-medieval");
 
