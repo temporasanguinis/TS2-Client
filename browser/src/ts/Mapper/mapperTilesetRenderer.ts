@@ -665,7 +665,8 @@ export class MapperTilesetRenderer {
         pack: ResolvedPack,
         drawWalls: boolean,
         selectedExit: RoomExit | null,
-        selectedReverseExit: RoomExit | null
+        selectedReverseExit: RoomExit | null,
+        highContrast: boolean = true
     ) {
         const tilePx = Math.max(12, Math.ceil(32 * scale));
         const scaleKey = String(tilePx);
@@ -679,11 +680,11 @@ export class MapperTilesetRenderer {
         const rType = room.type ?? RoomType.Inside;
         const exitsMask = this.buildExitsKey(room, selectedExit, selectedReverseExit);
         const colorKey = room.color && room.color !== "rgb(255,255,255)" ? room.color : "";
-        const cacheKey = `${pack.id}|${scaleKey}|${rType}|${variant}|${drawWalls ? 1 : 0}|${exitsMask}|${colorKey}|${room.teleport ? 1 : 0}`;
+        const cacheKey = `${pack.id}|${scaleKey}|${rType}|${variant}|${drawWalls ? 1 : 0}|${exitsMask}|${colorKey}|${room.teleport ? 1 : 0}|${highContrast ? 1 : 0}`;
 
         let tileCanvas = this.tileCache.get(cacheKey);
         if (!tileCanvas) {
-            tileCanvas = this.renderTileToCanvas(tilePx, scale, room, rType, variant, pack, drawWalls, selectedExit, selectedReverseExit);
+            tileCanvas = this.renderTileToCanvas(tilePx, scale, room, rType, variant, pack, drawWalls, selectedExit, selectedReverseExit, highContrast);
             if (this.tileCache.size > 450) {
                 this.tileCache.clear();
             }
@@ -730,7 +731,8 @@ export class MapperTilesetRenderer {
         pack: ResolvedPack,
         drawWalls: boolean,
         selectedExit: RoomExit | null,
-        selectedReverseExit: RoomExit | null
+        selectedReverseExit: RoomExit | null,
+        highContrast: boolean
     ): HTMLCanvasElement {
         const c = document.createElement("canvas");
         c.width = size;
@@ -776,10 +778,10 @@ export class MapperTilesetRenderer {
             this.drawProceduralTerrain(g, size, s, room, rType, variant, pack);
         }
 
-        // 3. Subtle custom room.color glaze (if room explicitly has a custom non-white color)
+        // 3. Explicit custom room.color glaze (preserves manual colors like timed DT red or special yellow)
         if (room.color && room.color !== "rgb(255,255,255)" && room.color !== "#ffffff") {
             g.save();
-            g.globalAlpha = 0.28;
+            g.globalAlpha = 0.36;
             g.fillStyle = room.color;
             g.fillRect(m, m, inner, inner);
             g.restore();
@@ -800,10 +802,10 @@ export class MapperTilesetRenderer {
         this.drawSelectedExitIndicators(g, s, room, selectedExit, selectedReverseExit);
 
         // 7. Doors & Locked gates on cardinal/diagonal exits
-        this.drawBattlemapDoors(g, s, room, pack);
+        this.drawBattlemapDoors(g, s, room, pack, highContrast);
 
         // 8. Stairs Up/Down, Special, Teleport runes
-        this.drawVerticalAndSpecialMarkers(g, s, room, pack);
+        this.drawVerticalAndSpecialMarkers(g, s, room, pack, highContrast);
 
         return c;
     }
@@ -912,9 +914,9 @@ export class MapperTilesetRenderer {
 
         // Custom room color crisp rim if set
         if (room.color && room.color !== "rgb(255,255,255)" && room.color !== "#ffffff") {
-            g.globalAlpha = 0.85;
+            g.globalAlpha = 0.92;
             g.strokeStyle = room.color;
-            g.lineWidth = Math.max(1.2, 1.15 * s);
+            g.lineWidth = Math.max(1.4, 1.45 * s);
             this.roundRectPath(g, m + 0.7 * s, m + 0.7 * s, size - m * 2 - 1.4 * s, size - m * 2 - 1.4 * s, 1.8 * s);
             g.stroke();
         }
@@ -1076,13 +1078,11 @@ export class MapperTilesetRenderer {
             }
         }
 
-        // Gothic crimson-and-gold rug runner in castle pack on select variants
+        // Subtle neutral stone inlay in castle/temple packs (never red — red is reserved exclusively for DTs)
         if (pack.carpet && variant === 2) {
-            g.fillStyle = pack.carpet;
-            g.fillRect(8 * s, 7 * s, 16 * s, 18 * s);
-            g.strokeStyle = pack.carpetTrim || "#c99b43";
-            g.lineWidth = Math.max(1, 0.85 * s);
-            g.strokeRect(9.2 * s, 8.2 * s, 13.6 * s, 15.6 * s);
+            g.strokeStyle = "rgba(210, 185, 138, 0.22)";
+            g.lineWidth = Math.max(0.8, 0.7 * s);
+            g.strokeRect(8.5 * s, 8.5 * s, 15 * s, 15 * s);
         }
 
         // Ancient Greek marble gold meander border & column accents
@@ -1130,10 +1130,10 @@ export class MapperTilesetRenderer {
             }
         }
 
-        // Oriental red-and-gold temple frame accent
+        // Oriental subtle warm gold temple frame accent (never red — red is reserved for DTs)
         if (pack.oriental && variant % 2 === 0) {
-            g.strokeStyle = "rgba(186, 44, 38, 0.52)";
-            g.lineWidth = Math.max(1, 0.9 * s);
+            g.strokeStyle = "rgba(204, 168, 96, 0.32)";
+            g.lineWidth = Math.max(0.9, 0.8 * s);
             g.strokeRect(6.5 * s, 6.5 * s, 19 * s, 19 * s);
         }
 
@@ -1597,27 +1597,39 @@ export class MapperTilesetRenderer {
     ) {
         this.drawStreetTile(g, size, s, room, rand, pack);
 
-        // Central radial stone medallion / town fountain
+        // Distinct octagonal / diamond stone courtyard paving (no circle, no blue)
         const cx = 16 * s;
         const cy = 16 * s;
+        const r = 8.2 * s;
+        const rIn = 4.6 * s;
+
+        g.save();
         g.fillStyle = pack.wallHighlight;
+        g.globalAlpha = 0.55;
         g.beginPath();
-        g.arc(cx, cy, 8.2 * s, 0, Math.PI * 2);
+        g.moveTo(cx, cy - r);
+        g.lineTo(cx + r, cy);
+        g.lineTo(cx, cy + r);
+        g.lineTo(cx - r, cy);
+        g.closePath();
         g.fill();
 
-        g.strokeStyle = "rgba(15, 10, 8, 0.55)";
-        g.lineWidth = Math.max(1, 0.8 * s);
+        g.globalAlpha = 0.75;
+        g.strokeStyle = "rgba(18, 13, 9, 0.65)";
+        g.lineWidth = Math.max(0.9, 0.8 * s);
         g.stroke();
 
-        g.fillStyle = pack.water;
+        g.fillStyle = pack.stone;
+        g.globalAlpha = 0.9;
         g.beginPath();
-        g.arc(cx, cy, 5.2 * s, 0, Math.PI * 2);
+        g.moveTo(cx, cy - rIn);
+        g.lineTo(cx + rIn, cy);
+        g.lineTo(cx, cy + rIn);
+        g.lineTo(cx - rIn, cy);
+        g.closePath();
         g.fill();
-
-        g.fillStyle = pack.waterAccent;
-        g.beginPath();
-        g.arc(cx - 1.2 * s, cy - 1.2 * s, 2.0 * s, 0, Math.PI * 2);
-        g.fill();
+        g.stroke();
+        g.restore();
     }
 
     private drawPathTile(
@@ -1723,7 +1735,7 @@ export class MapperTilesetRenderer {
         g.fillStyle = "rgba(0,0,0,0.4)";
         g.fillRect(awX + 1 * s, awY + 1.2 * s, awW, awH);
         for (let i = 0; i < 4; i++) {
-            g.fillStyle = i % 2 === 0 ? "#9e2b25" : "#e3cfa4";
+            g.fillStyle = i % 2 === 0 ? "#b5802d" : "#e3cfa4";
             g.fillRect(awX + i * (awW / 4), awY, awW / 4, awH);
         }
         g.strokeStyle = "#2b190d";
@@ -1817,28 +1829,36 @@ export class MapperTilesetRenderer {
     ) {
         this.drawFlagstoneFloor(g, size, s, rand, pack, 0, true);
 
-        // Deep jagged abyssal pit / crimson warning circle
+        // Unmistakable red & gold Death Trap warning (red is exclusive to DTs)
+        g.fillStyle = "rgba(185, 20, 20, 0.52)";
+        g.fillRect(0, 0, size, size);
+
+        g.strokeStyle = "#ff2b2b";
+        g.lineWidth = Math.max(1.8, 2.0 * s);
+        g.strokeRect(4.2 * s, 4.2 * s, 23.6 * s, 23.6 * s);
+
+        // Deep jagged abyssal pit / crimson warning square + bold X
         const cx = 16 * s;
         const cy = 16 * s;
-        g.fillStyle = "#090406";
+        g.fillStyle = "#140406";
         g.beginPath();
-        g.arc(cx, cy, 8.5 * s, 0, Math.PI * 2);
+        g.arc(cx, cy, 8.2 * s, 0, Math.PI * 2);
         g.fill();
 
-        g.strokeStyle = "#d92b2b";
-        g.lineWidth = Math.max(1.2, 1.3 * s);
+        g.strokeStyle = "#ffd24d";
+        g.lineWidth = Math.max(1.2, 1.25 * s);
         g.beginPath();
-        g.arc(cx, cy, 9.2 * s, 0, Math.PI * 2);
+        g.arc(cx, cy, 8.8 * s, 0, Math.PI * 2);
         g.stroke();
 
-        // Crossed spikes / X mark
-        g.strokeStyle = "#ff5c4d";
-        g.lineWidth = Math.max(1.2, 1.4 * s);
+        // Bold crimson-orange X mark
+        g.strokeStyle = "#ff453a";
+        g.lineWidth = Math.max(1.6, 1.8 * s);
         g.beginPath();
-        g.moveTo(11.5 * s, 11.5 * s);
-        g.lineTo(20.5 * s, 20.5 * s);
-        g.moveTo(20.5 * s, 11.5 * s);
-        g.lineTo(11.5 * s, 20.5 * s);
+        g.moveTo(10.8 * s, 10.8 * s);
+        g.lineTo(21.2 * s, 21.2 * s);
+        g.moveTo(21.2 * s, 10.8 * s);
+        g.lineTo(10.8 * s, 21.2 * s);
         g.stroke();
     }
 
@@ -1983,44 +2003,95 @@ export class MapperTilesetRenderer {
         }
     }
 
-    private drawBattlemapDoors(g: CanvasRenderingContext2D, s: number, room: Room, pack: ResolvedPack) {
-        const drawDoorRect = (x: number, y: number, w: number, h: number, ex: RoomExit | undefined) => {
+    private drawBattlemapDoors(g: CanvasRenderingContext2D, s: number, room: Room, pack: ResolvedPack, highContrast: boolean) {
+        const drawDoorRect = (x: number, y: number, w: number, h: number, horiz: boolean, ex: RoomExit | undefined) => {
             if (!ex || ex.type === ExitType.Normal) return;
             const locked = ex.type === ExitType.Locked;
             g.save();
-            // Frame / shadow
-            g.fillStyle = "#160e08";
-            g.fillRect(x - 0.6 * s, y - 0.6 * s, w + 1.2 * s, h + 1.2 * s);
-            // Wooden plank door vs dark iron locked gate
-            g.fillStyle = locked ? "#3c3f4a" : pack.wood;
-            g.fillRect(x, y, w, h);
-            g.strokeStyle = locked ? "#e8b948" : "#c79a52";
-            g.lineWidth = Math.max(0.8, 0.65 * s);
-            g.strokeRect(x, y, w, h);
-            // Tiny golden keyhole / latch dot
-            g.fillStyle = locked ? "#ffd25a" : "#e6c98a";
-            g.beginPath();
-            g.arc(x + w / 2, y + h / 2, Math.max(0.9, 0.85 * s), 0, Math.PI * 2);
-            g.fill();
+            if (highContrast) {
+                // High-contrast unmistakable bars even at 28% zoom:
+                // Door = bright amber-orange bar; Locked = bright sky-cyan bar + protruding gold padlock square
+                const pad = 1.0 * s;
+                g.fillStyle = "#000000";
+                g.fillRect(x - pad, y - pad, w + pad * 2, h + pad * 2);
+
+                g.fillStyle = locked ? "#2ec8ff" : "#f59f2a";
+                g.fillRect(x, y, w, h);
+
+                g.strokeStyle = "#ffffff";
+                g.lineWidth = Math.max(0.7, 0.55 * s);
+                g.strokeRect(x, y, w, h);
+
+                const cx = x + w / 2;
+                const cy = y + h / 2;
+                if (locked) {
+                    const lk = 4.2 * s;
+                    g.fillStyle = "#000000";
+                    g.fillRect(cx - lk / 2 - 0.8 * s, cy - lk / 2 - 0.8 * s, lk + 1.6 * s, lk + 1.6 * s);
+                    g.fillStyle = "#ffe047";
+                    g.fillRect(cx - lk / 2, cy - lk / 2, lk, lk);
+                } else {
+                    // Crisp dark center latch line
+                    g.fillStyle = "#1c0f04";
+                    if (horiz) {
+                        g.fillRect(cx - 0.9 * s, y + 0.4 * s, 1.8 * s, h - 0.8 * s);
+                    } else {
+                        g.fillRect(x + 0.4 * s, cy - 0.9 * s, w - 0.8 * s, 1.8 * s);
+                    }
+                }
+            } else {
+                // Soft integrated tabletop style
+                g.fillStyle = "#160e08";
+                g.fillRect(x - 0.7 * s, y - 0.7 * s, w + 1.4 * s, h + 1.4 * s);
+                g.fillStyle = locked ? "#2f5a75" : pack.wood;
+                g.fillRect(x, y, w, h);
+                g.strokeStyle = locked ? "#ffd25a" : "#d9a959";
+                g.lineWidth = Math.max(0.85, 0.75 * s);
+                g.strokeRect(x, y, w, h);
+                g.fillStyle = locked ? "#ffe066" : "#ebd096";
+                g.beginPath();
+                g.arc(x + w / 2, y + h / 2, Math.max(1.1, (locked ? 1.35 : 0.95) * s), 0, Math.PI * 2);
+                g.fill();
+            }
             g.restore();
         };
 
-        drawDoorRect(11 * s, 0.6 * s, 10 * s, 2.6 * s, room.exits.n);
-        drawDoorRect(11 * s, 28.8 * s, 10 * s, 2.6 * s, room.exits.s);
-        drawDoorRect(0.6 * s, 11 * s, 2.6 * s, 10 * s, room.exits.w);
-        drawDoorRect(28.8 * s, 11 * s, 2.6 * s, 10 * s, room.exits.e);
+        const bw = highContrast ? 12.4 * s : 10.6 * s;
+        const bt = highContrast ? 3.8 * s : 2.8 * s;
+        const bo = (32 * s - bw) / 2;
+        drawDoorRect(bo, 0.3 * s, bw, bt, true, room.exits.n);
+        drawDoorRect(bo, 31.7 * s - bt, bw, bt, true, room.exits.s);
+        drawDoorRect(0.3 * s, bo, bt, bw, false, room.exits.w);
+        drawDoorRect(31.7 * s - bt, bo, bt, bw, false, room.exits.e);
 
         const drawDiagDoor = (x: number, y: number, ex: RoomExit | undefined) => {
             if (!ex || ex.type === ExitType.Normal) return;
             const locked = ex.type === ExitType.Locked;
             g.save();
-            g.fillStyle = locked ? "#3c3f4a" : pack.wood;
-            g.strokeStyle = locked ? "#ffd25a" : "#e6c98a";
-            g.lineWidth = Math.max(0.8, 0.7 * s);
-            g.beginPath();
-            g.arc(x, y, 2.3 * s, 0, Math.PI * 2);
-            g.fill();
-            g.stroke();
+            const r = (highContrast ? 3.1 : 2.4) * s;
+            if (highContrast) {
+                g.fillStyle = "#000000";
+                g.beginPath();
+                g.arc(x, y, r + 0.9 * s, 0, Math.PI * 2);
+                g.fill();
+                g.fillStyle = locked ? "#2ec8ff" : "#f59f2a";
+                g.beginPath();
+                g.arc(x, y, r, 0, Math.PI * 2);
+                g.fill();
+                if (locked) {
+                    const lk = 2.6 * s;
+                    g.fillStyle = "#ffe047";
+                    g.fillRect(x - lk / 2, y - lk / 2, lk, lk);
+                }
+            } else {
+                g.fillStyle = locked ? "#2f5a75" : pack.wood;
+                g.strokeStyle = locked ? "#ffd25a" : "#e6c98a";
+                g.lineWidth = Math.max(0.85, 0.75 * s);
+                g.beginPath();
+                g.arc(x, y, r, 0, Math.PI * 2);
+                g.fill();
+                g.stroke();
+            }
             g.restore();
         };
         drawDiagDoor(3.2 * s, 3.2 * s, room.exits.nw);
@@ -2029,100 +2100,155 @@ export class MapperTilesetRenderer {
         drawDiagDoor(28.8 * s, 28.8 * s, room.exits.se);
     }
 
-    private drawVerticalAndSpecialMarkers(g: CanvasRenderingContext2D, s: number, room: Room, pack: ResolvedPack) {
-        // Up stairs (top-left inside room)
+    private drawVerticalAndSpecialMarkers(g: CanvasRenderingContext2D, s: number, room: Room, pack: ResolvedPack, highContrast: boolean) {
+        // Up exit (top-left — canonical TS2 position)
         if (room.exits.u) {
-            const x = 4.2 * s;
-            const y = 4.2 * s;
-            const w = 6.2 * s;
-            const h = 6.2 * s;
             g.save();
-            g.fillStyle = "rgba(12, 9, 7, 0.85)";
-            g.fillRect(x, y, w, h);
-            for (let i = 0; i < 3; i++) {
-                g.fillStyle = i === 0 ? "#d9c298" : i === 1 ? "#a8916b" : "#705f45";
-                g.fillRect(x + 0.7 * s, y + (0.8 + i * 1.65) * s, w - 1.4 * s, 1.2 * s);
+            if (highContrast) {
+                const x = 1.6 * s;
+                const y = 1.6 * s;
+                const w = 8.8 * s;
+                const h = 8.8 * s;
+                this.roundRectPath(g, x, y, w, h, 1.8 * s);
+                g.fillStyle = "#ffffff";
+                g.fill();
+                g.strokeStyle = "#000000";
+                g.lineWidth = Math.max(1.3, 1.3 * s);
+                g.stroke();
+
+                // Bold pure black UP arrow
+                g.fillStyle = "#000000";
+                g.beginPath();
+                g.moveTo(x + w / 2, y + 1.5 * s);
+                g.lineTo(x + w - 1.5 * s, y + h - 2.0 * s);
+                g.lineTo(x + 1.5 * s, y + h - 2.0 * s);
+                g.closePath();
+                g.fill();
+            } else {
+                const x = 3.6 * s;
+                const y = 3.6 * s;
+                const w = 7.2 * s;
+                const h = 7.2 * s;
+                g.fillStyle = "rgba(12, 9, 7, 0.88)";
+                g.fillRect(x, y, w, h);
+                for (let i = 0; i < 3; i++) {
+                    g.fillStyle = i === 0 ? "#d9c298" : i === 1 ? "#a8916b" : "#705f45";
+                    g.fillRect(x + 0.7 * s, y + (0.9 + i * 1.9) * s, w - 1.4 * s, 1.35 * s);
+                }
+                g.strokeStyle = "#f2cf7e";
+                g.lineWidth = Math.max(0.85, 0.75 * s);
+                g.strokeRect(x, y, w, h);
+                g.fillStyle = "#fff1c2";
+                g.beginPath();
+                g.moveTo(x + w / 2, y + 1.0 * s);
+                g.lineTo(x + w - 1.4 * s, y + 4.1 * s);
+                g.lineTo(x + 1.4 * s, y + 4.1 * s);
+                g.closePath();
+                g.fill();
             }
-            g.strokeStyle = "#f2cf7e";
-            g.lineWidth = Math.max(0.8, 0.65 * s);
-            g.strokeRect(x, y, w, h);
-            // Tiny up triangle
-            g.fillStyle = "#fff1c2";
-            g.beginPath();
-            g.moveTo(x + w / 2, y + 0.9 * s);
-            g.lineTo(x + w - 1.3 * s, y + 3.4 * s);
-            g.lineTo(x + 1.3 * s, y + 3.4 * s);
-            g.closePath();
-            g.fill();
             g.restore();
         }
 
-        // Down stairs (bottom-left inside room)
+        // Down exit (bottom-left — canonical TS2 position)
         if (room.exits.d) {
-            const x = 4.2 * s;
-            const y = 21.6 * s;
-            const w = 6.2 * s;
-            const h = 6.2 * s;
             g.save();
-            g.fillStyle = "rgba(12, 9, 7, 0.88)";
-            g.fillRect(x, y, w, h);
-            for (let i = 0; i < 3; i++) {
-                g.fillStyle = i === 0 ? "#857154" : i === 1 ? "#5c4d39" : "#30271d";
-                g.fillRect(x + 0.7 * s, y + (0.8 + i * 1.65) * s, w - 1.4 * s, 1.2 * s);
+            if (highContrast) {
+                const x = 1.6 * s;
+                const y = 21.6 * s;
+                const w = 8.8 * s;
+                const h = 8.8 * s;
+                this.roundRectPath(g, x, y, w, h, 1.8 * s);
+                g.fillStyle = "#ffe27a";
+                g.fill();
+                g.strokeStyle = "#000000";
+                g.lineWidth = Math.max(1.3, 1.3 * s);
+                g.stroke();
+
+                // Bold pure black DOWN arrow
+                g.fillStyle = "#000000";
+                g.beginPath();
+                g.moveTo(x + w / 2, y + h - 1.5 * s);
+                g.lineTo(x + w - 1.5 * s, y + 2.0 * s);
+                g.lineTo(x + 1.5 * s, y + 2.0 * s);
+                g.closePath();
+                g.fill();
+            } else {
+                const x = 3.6 * s;
+                const y = 21.2 * s;
+                const w = 7.2 * s;
+                const h = 7.2 * s;
+                g.fillStyle = "rgba(12, 9, 7, 0.90)";
+                g.fillRect(x, y, w, h);
+                for (let i = 0; i < 3; i++) {
+                    g.fillStyle = i === 0 ? "#857154" : i === 1 ? "#5c4d39" : "#30271d";
+                    g.fillRect(x + 0.7 * s, y + (0.9 + i * 1.9) * s, w - 1.4 * s, 1.35 * s);
+                }
+                g.strokeStyle = "#cfa14f";
+                g.lineWidth = Math.max(0.85, 0.75 * s);
+                g.strokeRect(x, y, w, h);
+                g.fillStyle = "#f2cf7e";
+                g.beginPath();
+                g.moveTo(x + w / 2, y + h - 1.0 * s);
+                g.lineTo(x + w - 1.4 * s, y + h - 4.1 * s);
+                g.lineTo(x + 1.4 * s, y + h - 4.1 * s);
+                g.closePath();
+                g.fill();
             }
-            g.strokeStyle = "#cfa14f";
-            g.lineWidth = Math.max(0.8, 0.65 * s);
-            g.strokeRect(x, y, w, h);
-            // Tiny down triangle
-            g.fillStyle = "#f2cf7e";
-            g.beginPath();
-            g.moveTo(x + w / 2, y + h - 0.9 * s);
-            g.lineTo(x + w - 1.3 * s, y + h - 3.4 * s);
-            g.lineTo(x + 1.3 * s, y + h - 3.4 * s);
-            g.closePath();
-            g.fill();
             g.restore();
         }
 
-        // Other exit (portal / non-teleport)
-        if (room.exits.other && !(room.exits.other.name || "").toLowerCase().match("teleport")) {
-            g.save();
-            g.fillStyle = "rgba(38, 18, 62, 0.85)";
-            g.strokeStyle = "#b985ff";
-            g.lineWidth = Math.max(0.9, 0.8 * s);
-            g.beginPath();
-            g.arc(25.2 * s, 7.2 * s, 2.7 * s, 0, Math.PI * 2);
-            g.fill();
-            g.stroke();
-            g.restore();
-        }
-
-        // Special exit
+        // Special exit (bottom-right diamond if not already an 'other' portal)
         if (room.exits.special) {
             g.save();
-            g.fillStyle = "rgba(18, 42, 54, 0.88)";
-            g.strokeStyle = "#6ee0ff";
-            g.lineWidth = Math.max(0.9, 0.8 * s);
+            g.fillStyle = highContrast ? "#000000" : "rgba(18, 42, 54, 0.88)";
+            g.strokeStyle = highContrast ? "#ffffff" : "#6ee0ff";
+            g.lineWidth = Math.max(1.0, 0.9 * s);
+            const r = (highContrast ? 3.4 : 2.6) * s;
+            const cx = 25.0 * s;
+            const cy = 24.6 * s;
             g.beginPath();
-            g.moveTo(25.2 * s, 22.0 * s);
-            g.lineTo(27.8 * s, 24.6 * s);
-            g.lineTo(25.2 * s, 27.2 * s);
-            g.lineTo(22.6 * s, 24.6 * s);
+            g.moveTo(cx, cy - r);
+            g.lineTo(cx + r, cy);
+            g.lineTo(cx, cy + r);
+            g.lineTo(cx - r, cy);
             g.closePath();
             g.fill();
             g.stroke();
+            if (highContrast) {
+                g.fillStyle = "#5ee7ff";
+                g.beginPath();
+                g.arc(cx, cy, 1.3 * s, 0, Math.PI * 2);
+                g.fill();
+            }
             g.restore();
         }
 
-        // Teleport arcane circle
+        // Teleport arcane 4-pointed magenta-violet star (distinct shape & color — never blue water or circle)
         if (room.teleport) {
             g.save();
-            g.strokeStyle = "rgba(142, 225, 255, 0.78)";
-            g.lineWidth = Math.max(0.9, 0.8 * s);
+            const cx = 16 * s;
+            const cy = 16 * s;
+            const rOut = (highContrast ? 7.6 : 6.6) * s;
+            const rIn = (highContrast ? 2.6 : 2.2) * s;
             g.beginPath();
-            g.arc(16 * s, 16 * s, 6.2 * s, 0, Math.PI * 2);
+            for (let i = 0; i < 8; i++) {
+                const ang = (i * Math.PI) / 4 - Math.PI / 2;
+                const rad = i % 2 === 0 ? rOut : rIn;
+                const px = cx + Math.cos(ang) * rad;
+                const py = cy + Math.sin(ang) * rad;
+                if (i === 0) g.moveTo(px, py);
+                else g.lineTo(px, py);
+            }
+            g.closePath();
+            g.fillStyle = highContrast ? "rgba(217, 94, 255, 0.88)" : "rgba(198, 118, 255, 0.58)";
+            g.fill();
+            g.strokeStyle = highContrast ? "#160420" : "#f0c8ff";
+            g.lineWidth = Math.max(1.1, 1.05 * s);
             g.stroke();
-            g.fillStyle = "rgba(130, 190, 255, 0.22)";
+
+            g.fillStyle = "#fff0ff";
+            g.beginPath();
+            g.arc(cx, cy, 1.4 * s, 0, Math.PI * 2);
             g.fill();
             g.restore();
         }
@@ -2143,62 +2269,79 @@ export class MapperTilesetRenderer {
 
         ctx.save();
 
-        // Warm torchlight halo illuminating current tile
+        // Crisp emerald-gold halo illuminating current tile (no red — red is reserved for DTs)
         const auraR = (14 + pulse * 2.2) * scale;
         const aura = ctx.createRadialGradient(cx, cy, 2 * scale, cx, cy, auraR);
-        aura.addColorStop(0, "rgba(255, 212, 118, 0.36)");
-        aura.addColorStop(0.55, "rgba(207, 161, 79, 0.14)");
-        aura.addColorStop(1, "rgba(207, 161, 79, 0)");
+        aura.addColorStop(0, "rgba(72, 240, 130, 0.42)");
+        aura.addColorStop(0.55, "rgba(245, 210, 120, 0.16)");
+        aura.addColorStop(1, "rgba(72, 240, 130, 0)");
         ctx.fillStyle = aura;
         ctx.beginPath();
         ctx.arc(cx, cy, auraR, 0, Math.PI * 2);
         ctx.fill();
 
-        const r = Math.max(5.5, 7.6 * scale);
-        const ringColor = token?.ringColor || "#f5d182";
-        const fillColor = token?.color || "#a61c22";
-
-        // Drop shadow under VTT token
-        ctx.fillStyle = "rgba(0, 0, 0, 0.65)";
-        ctx.beginPath();
-        ctx.arc(cx + 1.2 * scale, cy + 1.6 * scale, r + 0.8 * scale, 0, Math.PI * 2);
-        ctx.fill();
+        const r = Math.max(5.8, 7.8 * scale);
+        const ringColor = token?.ringColor || "#fff3b0";
+        const fillColor = token?.color || "#148f44";
 
         const img = token?.image ? this.getImage(token.image) : null;
         if (img) {
+            ctx.fillStyle = "rgba(0, 0, 0, 0.65)";
+            ctx.beginPath();
+            ctx.arc(cx + 1.2 * scale, cy + 1.6 * scale, r + 0.8 * scale, 0, Math.PI * 2);
+            ctx.fill();
+
             ctx.save();
             ctx.beginPath();
             ctx.arc(cx, cy, r, 0, Math.PI * 2);
             ctx.clip();
             ctx.drawImage(img, cx - r, cy - r, r * 2, r * 2);
             ctx.restore();
-        } else {
-            // Ornate fantasy hero medallion token
-            const grad = ctx.createRadialGradient(cx - r * 0.3, cy - r * 0.3, r * 0.1, cx, cy, r);
-            grad.addColorStop(0, "#e64045");
-            grad.addColorStop(1, fillColor);
-            ctx.fillStyle = grad;
+
+            ctx.strokeStyle = ringColor;
+            ctx.lineWidth = Math.max(1.5, (1.5 + pulse * 0.45) * scale);
             ctx.beginPath();
             ctx.arc(cx, cy, r, 0, Math.PI * 2);
+            ctx.stroke();
+        } else {
+            // Unmistakable emerald-gold shield/diamond beacon (never confused with rooms, plazas or teleports)
+            const drawDiamond = (ox: number, oy: number, rad: number) => {
+                ctx.beginPath();
+                ctx.moveTo(cx + ox, cy + oy - rad * 1.15);
+                ctx.lineTo(cx + ox + rad * 1.05, cy + oy);
+                ctx.lineTo(cx + ox, cy + oy + rad * 1.15);
+                ctx.lineTo(cx + ox - rad * 1.05, cy + oy);
+                ctx.closePath();
+            };
+
+            // Deep drop shadow
+            ctx.fillStyle = "rgba(0, 0, 0, 0.82)";
+            drawDiamond(1.0 * scale, 1.4 * scale, r + 1.1 * scale);
             ctx.fill();
 
-            // Inner golden compass star
-            ctx.fillStyle = "#fff1c7";
-            ctx.beginPath();
-            ctx.moveTo(cx, cy - r * 0.56);
-            ctx.lineTo(cx + r * 0.24, cy);
-            ctx.lineTo(cx, cy + r * 0.56);
-            ctx.lineTo(cx - r * 0.24, cy);
-            ctx.closePath();
+            // Emerald radial body
+            const grad = ctx.createRadialGradient(cx - r * 0.25, cy - r * 0.25, r * 0.1, cx, cy, r * 1.1);
+            grad.addColorStop(0, "#5cff96");
+            grad.addColorStop(1, fillColor);
+            ctx.fillStyle = grad;
+            drawDiamond(0, 0, r);
+            ctx.fill();
+
+            // Crisp dark-then-gold bezel
+            ctx.strokeStyle = "#06140c";
+            ctx.lineWidth = Math.max(2.4, 2.4 * scale);
+            ctx.lineJoin = "round";
+            ctx.stroke();
+
+            ctx.strokeStyle = ringColor;
+            ctx.lineWidth = Math.max(1.3, (1.3 + pulse * 0.4) * scale);
+            ctx.stroke();
+
+            // Bright white center pip
+            ctx.fillStyle = "#ffffff";
+            drawDiamond(0, 0, r * 0.34);
             ctx.fill();
         }
-
-        // Gilded outer bezel with subtle breathing pulse
-        ctx.strokeStyle = ringColor;
-        ctx.lineWidth = Math.max(1.4, (1.4 + pulse * 0.45) * scale);
-        ctx.beginPath();
-        ctx.arc(cx, cy, r, 0, Math.PI * 2);
-        ctx.stroke();
 
         ctx.restore();
     }

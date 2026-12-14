@@ -2506,7 +2506,7 @@ export class MapperDrawing {
         if (isRpgTiles) {
             const currentZone = this.zoneId ? this.mapper.idToZone.get(this.zoneId) : null;
             const pack = this.rpgRenderer.resolvePackForZone(currentZone, this.rpgTileset);
-            this.rpgRenderer.drawRoomTile(ctx, rect, room, scale, pack, this.shouldDrawWalls(), this.selectedExit, this.selectedReverseExit);
+            this.rpgRenderer.drawRoomTile(ctx, rect, room, scale, pack, this.shouldDrawWalls(), this.selectedExit, this.selectedReverseExit, this.rpgHighContrast);
         } else {
             const key = this.roomHash(room);
             if (!this.$drawCache[key]) return;
