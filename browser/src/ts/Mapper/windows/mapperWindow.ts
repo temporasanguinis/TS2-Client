@@ -294,7 +294,7 @@ export class MapperWindow implements IBaseWindow {
                                         <li class='custom' data-option-type="mapper" data-option-name="toggle-rpg-contrast">Simboli RPG: Alto contrasto / Morbido</li>
                                     </ul>
                                 </li>
-                                <li  class='custom' data-option-type="mapper" data-option-name="legend">Leggenda</li>
+                                <li  class='custom' data-option-type="mapper" data-option-name="legend">Legenda</li>
                                 <li type='separator'></li>
                                 <li  class='custom' data-option-type="mapper" data-option-name="info">Informazioni</li>
                                 <li  class='custom' data-option-type="mapper" data-option-name="mapversion">Versione mappa</li>

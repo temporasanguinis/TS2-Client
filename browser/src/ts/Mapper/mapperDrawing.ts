@@ -2381,6 +2381,12 @@ export class MapperDrawing {
     
     public DrawLegend(ctx:CanvasRenderingContext2D, x:number, y:number, nc:number) {
         if (!this._showLegend) return;
+
+        if (this.getEffectiveMapStyle() === "rpg-tiles") {
+            this.drawRpgLegend(ctx, x, y);
+            return;
+        }
+
         ctx.strokeStyle = 'black';
         const rows = 6;
         const colWidth = 230;
@@ -2389,7 +2395,6 @@ export class MapperDrawing {
 
         if (!nc) {
             ctx.fillStyle = '#eae4d6';
-            //ctx.clearRect(x + 30, y + 35, 130, 145);
 
             ctx.fillRoundedRect(x + 50, y + 5, 115, 30, 5);
             ctx.strokeRoundedRect(x + 50, y + 5, 115, 30, 5)
@@ -2399,7 +2404,7 @@ export class MapperDrawing {
 
             ctx.font = 'bold 14pt Arial';
             ctx.fillStyle = 'black';
-            ctx.fillText("Leggenda:", x + 60, y + 27);
+            ctx.fillText("Legenda:", x + 60, y + 27);
         }
 
         ctx.fillStyle = 'black';
@@ -2411,7 +2416,183 @@ export class MapperDrawing {
             ctx.drawImage(RoomTypeImages.get(index), x + 50 + xoffset, y + 50 + index%rows * 70)
             ctx.fillText(roomTypeName, x + 120 + xoffset, y + 90 + index%rows * 70);
         }
+    }
 
+    private drawRpgLegend(ctx: CanvasRenderingContext2D, x: number, y: number) {
+        const currentZone = this.zoneId ? this.mapper.idToZone.get(this.zoneId) : null;
+        const pack = this.rpgRenderer.resolvePackForZone(currentZone, this.rpgTileset);
+        const hc = this.rpgHighContrast;
+
+        const pad = 16;
+        const tileScale = 1.45; // 46px tile
+        const tileSz = Math.ceil(32 * tileScale);
+        const rowH = tileSz + 10;
+        const terrainRows = 8;
+        const colW = 225;
+        const panelW = colW * 3 + pad * 2;
+        const headerH = 44;
+        const panelH = headerH + terrainRows * rowH + 22;
+
+        const maxW = Math.max(260, this.canvas.width - 24);
+        const maxH = Math.max(240, this.canvas.height - 24);
+        const fitScale = Math.min(1, maxW / panelW, maxH / panelH);
+
+        ctx.save();
+        ctx.translate(x + 12, y + 12);
+        ctx.scale(fitScale, fitScale);
+
+        // Panel background & gilded medieval border
+        ctx.fillStyle = "rgba(20, 14, 10, 0.94)";
+        ctx.strokeStyle = "#cfa14f";
+        ctx.lineWidth = 2;
+        ctx.fillRoundedRect(0, 0, panelW, panelH, 8);
+        ctx.strokeRoundedRect(0, 0, panelW, panelH, 8);
+
+        // Title bar
+        ctx.fillStyle = "#f5d182";
+        ctx.font = 'bold 15pt Georgia, serif';
+        ctx.fillText(`Legenda RPG — ${pack.label}`, pad, 29);
+
+        ctx.fillStyle = "#b8a37f";
+        ctx.font = '11pt Georgia, serif';
+        const modeTag = hc ? "Simboli: Alto contrasto" : "Simboli: Stile morbido";
+        const tagW = ctx.measureText(modeTag).width;
+        ctx.fillText(modeTag, panelW - pad - tagW, 28);
+
+        ctx.strokeStyle = "rgba(207, 161, 79, 0.45)";
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(pad, headerH - 4);
+        ctx.lineTo(panelW - pad, headerH - 4);
+        ctx.stroke();
+
+        // Columns 1 & 2: All 16 RoomTypes rendered live with the active pack
+        const baseExits: any = {
+            n: { to_room: -1, to_dir: ExitDir.South, type: ExitType.Normal },
+            e: { to_room: -2, to_dir: ExitDir.West, type: ExitType.Normal },
+        };
+        ctx.font = 'bold 11.5pt Georgia, serif';
+        for (let idx = 0; idx < RoomTypeNames.size; idx++) {
+            const col = Math.floor(idx / terrainRows);
+            const row = idx % terrainRows;
+            const rx = pad + col * colW;
+            const ry = headerH + 6 + row * rowH;
+            const sampleRoom: any = {
+                id: 90000 + idx,
+                name: RoomTypeNames.get(idx) || "",
+                type: idx,
+                exits: idx === RoomType.DeathTrap ? {} : baseExits,
+                teleport: false,
+                color: null,
+            };
+            const rect = { x: rx, y: ry, x2: rx + tileSz, y2: ry + tileSz, w: tileSz, h: tileSz };
+            this.rpgRenderer.drawRoomTile(ctx, rect, sampleRoom, tileScale, pack, true, null, null, hc);
+            ctx.fillStyle = idx === RoomType.DeathTrap ? "#ff7a70" : "#efe2c3";
+            ctx.fillText(RoomTypeNames.get(idx) || "", rx + tileSz + 10, ry + tileSz / 2 + 5);
+        }
+
+        // Vertical divider before Column 3 (Symbols & Exits)
+        const col3X = pad + colW * 2;
+        ctx.strokeStyle = "rgba(207, 161, 79, 0.32)";
+        ctx.beginPath();
+        ctx.moveTo(col3X - 10, headerH + 4);
+        ctx.lineTo(col3X - 10, panelH - 12);
+        ctx.stroke();
+
+        const drawSymbolRow = (rowIdx: number, label: string, drawFn: (rx: number, ry: number) => void, labelColor = "#efe2c3") => {
+            const rx = col3X;
+            const ry = headerH + 6 + rowIdx * rowH;
+            drawFn(rx, ry);
+            ctx.fillStyle = labelColor;
+            ctx.font = 'bold 11.5pt Georgia, serif';
+            ctx.fillText(label, rx + tileSz + 10, ry + tileSz / 2 + 5);
+        };
+
+        const sampleTile = (rx: number, ry: number, overrides: any) => {
+            const r: any = {
+                id: 91000 + Math.round(ry),
+                name: "",
+                type: RoomType.Inside,
+                exits: {},
+                teleport: false,
+                color: null,
+                ...overrides,
+            };
+            const rect = { x: rx, y: ry, x2: rx + tileSz, y2: ry + tileSz, w: tileSz, h: tileSz };
+            this.rpgRenderer.drawRoomTile(ctx, rect, r, tileScale, pack, true, null, null, hc);
+            return rect;
+        };
+
+        // 0: Player position
+        drawSymbolRow(0, "La tua posizione", (rx, ry) => {
+            const rect = sampleTile(rx, ry, {});
+            this.rpgRenderer.drawPlayerToken(ctx, rect, tileScale, 0, this.mapper.playerToken);
+        }, "#8ff0b0");
+
+        // 1: Door (closed)
+        drawSymbolRow(1, "Porta chiusa", (rx, ry) => {
+            sampleTile(rx, ry, {
+                exits: { e: { to_room: -1, to_dir: ExitDir.West, type: ExitType.Door }, n: { to_room: -2, to_dir: ExitDir.South, type: ExitType.Door } }
+            });
+        });
+
+        // 2: Locked door
+        drawSymbolRow(2, "Porta a chiave", (rx, ry) => {
+            sampleTile(rx, ry, {
+                exits: { e: { to_room: -1, to_dir: ExitDir.West, type: ExitType.Locked }, n: { to_room: -2, to_dir: ExitDir.South, type: ExitType.Locked } }
+            });
+        });
+
+        // 3: Up & Down exits
+        drawSymbolRow(3, "Uscite Up / Down", (rx, ry) => {
+            sampleTile(rx, ry, {
+                exits: {
+                    u: { to_room: -1, to_dir: ExitDir.Down, type: ExitType.Normal },
+                    d: { to_room: -2, to_dir: ExitDir.Up, type: ExitType.Normal }
+                }
+            });
+        });
+
+        // 4: Other / Portal exit
+        drawSymbolRow(4, "Portale / Other", (rx, ry) => {
+            sampleTile(rx, ry, {});
+            const ox = rx + tileSz * 0.84;
+            const oy = ry + tileSz * 0.84;
+            const fill = hc ? "#ffffff" : "#d8b4ff";
+            const rad = hc ? 4.8 : 4.2;
+            this.drawTriangle(ctx, ExitDir.South, ox, oy, rad, tileScale, fill, "#080604");
+            this.drawTriangle(ctx, ExitDir.North, ox, oy, rad, tileScale, fill, "#080604");
+        });
+
+        // 5: Teleport
+        drawSymbolRow(5, "Stanza Teleport", (rx, ry) => {
+            sampleTile(rx, ry, { teleport: true });
+        }, "#e6b8ff");
+
+        // 6: Timed DT (red room color)
+        drawSymbolRow(6, "Trappola a tempo", (rx, ry) => {
+            sampleTile(rx, ry, { color: "rgb(210, 35, 35)" });
+        }, "#ff9990");
+
+        // 7: One-Way vs Two-Way links
+        drawSymbolRow(7, "One-Way / Two-Way", (rx, ry) => {
+            // Top: Two-Way corridor
+            this.rpgRenderer.drawLink(ctx, rx + 2, ry + 13, rx + tileSz - 2, ry + 13, tileScale, pack, false, false, false, "");
+            // Bottom: One-Way dashed + arrow
+            this.rpgRenderer.drawLink(ctx, rx + 2, ry + 34, rx + tileSz - 6, ry + 34, tileScale, pack, true, false, false, "");
+            this.drawTriangle(
+                ctx,
+                ExitDir.East,
+                rx + tileSz - 7,
+                ry + 34,
+                hc ? 5.2 : 4.4,
+                tileScale,
+                hc ? "#ffffff" : "#f2cf7e",
+                hc ? "#060504" : "#16100b"
+            );
+        });
+
+        ctx.restore();
     }
 
     private translate(ctx:CanvasRenderingContext2D, amt:number, scale:number) {
