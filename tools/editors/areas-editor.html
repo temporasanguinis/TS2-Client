@@ -120,6 +120,37 @@
       border-color: var(--gold);
     }
     .row:hover { border-color: var(--bronze); }
+    .row.drag-over {
+      border-color: #6bc484 !important;
+      background: #172e1e !important;
+      box-shadow: 0 0 10px rgba(107,196,132,0.4);
+    }
+    button.connect-btn {
+      border-color: #6bc484;
+      color: #d6ffe0;
+      background: linear-gradient(180deg, #224d31, #132b1c);
+    }
+    button.connect-btn:hover { background: linear-gradient(180deg, #2d6641, #193b26); }
+    .folder-badge {
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid #6e5028;
+      background: #231910;
+      color: #d8c6a3;
+      white-space: nowrap;
+    }
+    .folder-badge.connected {
+      border-color: #4ea86a;
+      background: #102618;
+      color: #b5f5c6;
+    }
+    .thumb.broken {
+      border-color: #c94a4e;
+      color: #ffb3b5;
+      background: #2b1113;
+      font-weight: 600;
+    }
     .zid {
       font-family: Consolas, monospace;
       font-size: 12px;
@@ -206,6 +237,8 @@
   <header>
     <h1>Tempora Sanguinis — Editor Immagini Zone &amp; Sotto-aree</h1>
     <span class="stats" id="stats"></span>
+    <span class="folder-badge" id="folderBadge" title="Collega la cartella images/rpg/areas/ (o TS2-Client/) per salvare areas.json e immagini trascinate direttamente su disco">Modalita' download</span>
+    <button id="btnConnectFolder" class="connect-btn" title="Collega TS2-Client/ o images/rpg/areas/: carica areas.json + immagini locali e abilita auto-save + drag&drop">Collega Cartella Aree</button>
     <label class="btn">
       Importa areas.json
       <input type="file" id="fileImport" accept=".json" style="display:none" />
@@ -221,13 +254,17 @@
     <button class="tab active" id="tabZones">Zone del Mapper</button>
     <button class="tab" id="tabRooms">Location specifiche (VNUM / Intervalli)</button>
     <button class="tab" id="tabSubAreas">Sotto-aree (Multi-stanza per Zona)</button>
-    <input type="text" id="search" placeholder="Cerca per nome o ID..." style="width:220px" />
+    <input type="text" id="search" placeholder="Cerca per nome o ID..." style="width:200px" />
     <select id="filter">
       <option value="all">Mostra tutte</option>
       <option value="empty">Solo senza immagine</option>
+      <option value="missing">Solo senza immagine o file mancante</option>
       <option value="filled">Solo con immagine</option>
     </select>
-    <input type="text" id="cdnPrefix" placeholder="Prefisso rapido es. https://cdn.temporasanguinis.it/" style="flex:1;min-width:200px" value="https://cdn.temporasanguinis.it/" />
+    <label style="font-size:12px;color:var(--muted);display:inline-flex;align-items:center;gap:5px;cursor:pointer;" title="Ridimensiona automaticamente le immagini trascinate > 640px in JPG compresso per tenere leggero il repository GitHub">
+      <input type="checkbox" id="chkAutoResize" checked /> Ottimizza auto (max 640px JPG)
+    </label>
+    <input type="text" id="cdnPrefix" placeholder="Prefisso rapido es. https://cdn.temporasanguinis.it/" style="flex:1;min-width:180px" value="https://cdn.temporasanguinis.it/" />
   </div>
 
   <main id="list"></main>
@@ -1449,6 +1486,183 @@
     const filterEl = document.getElementById("filter");
     const prefixEl = document.getElementById("cdnPrefix");
 
+    let areasDirHandle = null;
+    let connectedAreasLabel = "";
+    const localAreaFiles = new Map(); // filename or relPath -> objectURL
+    const brokenUrls = new Set();
+
+    function basenameOf(p) { return String(p || "").split(/[\\/]/).pop(); }
+
+    async function tryGetSubDir(parent, name, create = false) {
+      try { return await parent.getDirectoryHandle(name, { create }); } catch { return null; }
+    }
+    async function tryReadText(dir, fname) {
+      try { const fh = await dir.getFileHandle(fname); return await (await fh.getFile()).text(); } catch { return null; }
+    }
+    async function writeTextToDir(dir, fname, text) {
+      const fh = await dir.getFileHandle(fname, { create: true });
+      const w = await fh.createWritable(); await w.write(text); await w.close();
+    }
+    async function autoSaveAreasJson(silent = false) {
+      if (!areasDirHandle) return false;
+      await writeTextToDir(areasDirHandle, "areas.json", JSON.stringify(data, null, 2) + "\n");
+      if (!silent) showToast(`Salvato areas.json in ${connectedAreasLabel}!`);
+      return true;
+    }
+
+    function updateFolderUI() {
+      const badge = document.getElementById("folderBadge");
+      const btn = document.getElementById("btnExport");
+      if (areasDirHandle) {
+        badge.className = "folder-badge connected";
+        badge.textContent = `Auto-save: ${connectedAreasLabel}`;
+        btn.textContent = "Salva areas.json";
+      } else {
+        badge.className = "folder-badge";
+        badge.textContent = "Modalita' download";
+        btn.textContent = "Scarica areas.json";
+      }
+    }
+
+    async function optimizeImageFile(file, maxDim = 640, quality = 0.84) {
+      const autoOpt = document.getElementById("chkAutoResize")?.checked;
+      if (!autoOpt) return { blob: file, ext: (file.name.split(".").pop() || "jpg").toLowerCase().replace(/[^a-z0-9]/g, "") || "jpg", resized: false };
+      return new Promise((resolve) => {
+        const url = URL.createObjectURL(file);
+        const img = new Image();
+        img.onload = () => {
+          URL.revokeObjectURL(url);
+          let w = img.naturalWidth, h = img.naturalHeight;
+          const scale = (w > maxDim || h > maxDim) ? Math.min(maxDim / w, maxDim / h) : 1;
+          const nw = Math.max(1, Math.round(w * scale)), nh = Math.max(1, Math.round(h * scale));
+          const cv = document.createElement("canvas");
+          cv.width = nw; cv.height = nh;
+          cv.getContext("2d").drawImage(img, 0, 0, nw, nh);
+          cv.toBlob((blob) => {
+            resolve({ blob: blob || file, ext: "jpg", resized: scale < 1 || !/\.jpe?g$/i.test(file.name), dims: `${nw}x${nh}` });
+          }, "image/jpeg", quality);
+        };
+        img.onerror = () => { URL.revokeObjectURL(url); resolve({ blob: file, ext: "jpg", resized: false }); };
+        img.src = url;
+      });
+    }
+
+    async function handleDroppedImageForEntry(file, entry, id, entryKind, inpEl, thumbEl) {
+      if (!file || !/^image\//i.test(file.type)) return showToast("Trascina un file immagine (JPG, PNG o WebP)");
+      const opt = await optimizeImageFile(file, 640, 0.84);
+      const fname = `${entryKind === "rooms" ? "room" : "zone"}-${String(id).replace(/[^a-z0-9_-]/gi, "_")}.${opt.ext}`;
+      const relPath = `images/rpg/areas/${fname}`;
+      if (areasDirHandle) {
+        const fh = await areasDirHandle.getFileHandle(fname, { create: true });
+        const w = await fh.createWritable(); await w.write(opt.blob); await w.close();
+      } else {
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(opt.blob); a.download = fname; a.click();
+      }
+      const objUrl = URL.createObjectURL(opt.blob);
+      localAreaFiles.set(fname, objUrl);
+      localAreaFiles.set(relPath, objUrl);
+      brokenUrls.delete(relPath);
+      entry.image = relPath;
+      if (inpEl) inpEl.value = relPath;
+      if (thumbEl) setThumb(thumbEl, relPath);
+      updateStats();
+      await autoSaveAreasJson(true);
+      const kb = Math.round(opt.blob.size / 1024);
+      showToast(`Assegnata ${fname} (${opt.dims ? opt.dims + ", " : ""}${kb} KB)${areasDirHandle ? " + areas.json salvato!" : " — collega la cartella per l'auto-save!"}`);
+    }
+
+    function isEntryMissingImage(imgVal) {
+      if (!imgVal) return true;
+      if (brokenUrls.has(imgVal)) return true;
+      if (areasDirHandle && imgVal.startsWith("images/rpg/areas/")) {
+        return !localAreaFiles.has(imgVal) && !localAreaFiles.has(basenameOf(imgVal));
+      }
+      return false;
+    }
+
+    async function connectAreasFolder() {
+      if (!window.showDirectoryPicker) return showToast("Usa Chrome o Edge per il salvataggio diretto su cartella.");
+      let picked;
+      try { picked = await window.showDirectoryPicker({ mode: "readwrite" }); }
+      catch (err) { if (err && err.name === "AbortError") return; return showToast("Impossibile aprire la cartella."); }
+
+      let aDir = picked, pubDir = null, label = picked.name;
+      const bDir = await tryGetSubDir(picked, "browser");
+      const sDir = bDir ? await tryGetSubDir(bDir, "static") : await tryGetSubDir(picked, "static");
+      const pDir = sDir ? await tryGetSubDir(sDir, "public") : null;
+      const candPub = pDir || ((await tryGetSubDir(picked, "images")) ? picked : null);
+      if (candPub) {
+        pubDir = candPub;
+        const iDir = await tryGetSubDir(candPub, "images", true);
+        const rDir = iDir ? await tryGetSubDir(iDir, "rpg", true) : null;
+        const subA = rDir ? await tryGetSubDir(rDir, "areas", true) : null;
+        if (subA) { aDir = subA; label = `${picked.name}/.../areas`; }
+      }
+      areasDirHandle = aDir;
+      connectedAreasLabel = label;
+
+      const aj = await tryReadText(aDir, "areas.json");
+      let loadedAreas = false;
+      if (aj) {
+        try {
+          const parsed = JSON.parse(aj);
+          if (parsed.zones) {
+            for (const k of Object.keys(parsed.zones)) {
+              const v = parsed.zones[k];
+              data.zones[k] = typeof v === "string"
+                ? { name: data.zones[k]?.name || ("Zona " + k), image: normalizeUrl(v) }
+                : { name: v.name || data.zones[k]?.name || ("Zona " + k), image: normalizeUrl(v.image || "") };
+            }
+          }
+          if (parsed.rooms) {
+            for (const k of Object.keys(parsed.rooms)) {
+              const v = parsed.rooms[k];
+              data.rooms[k] = typeof v === "string"
+                ? { name: "Stanza " + k, image: normalizeUrl(v) }
+                : { name: v.name || ("Stanza " + k), image: normalizeUrl(v.image || "") };
+            }
+          }
+          loadedAreas = true;
+        } catch {}
+      }
+
+      let imgCount = 0;
+      for await (const [name, handle] of aDir.entries()) {
+        if (handle.kind === "file" && /\.(?:jpe?g|png|webp|gif)$/i.test(name)) {
+          try {
+            const f = await handle.getFile();
+            const u = URL.createObjectURL(f);
+            localAreaFiles.set(name, u);
+            localAreaFiles.set(`images/rpg/areas/${name}`, u);
+            imgCount++;
+          } catch {}
+        }
+      }
+
+      if (pubDir) {
+        const mp = await tryReadText(pubDir, "mapperData.json");
+        if (mp) {
+          try {
+            const db = JSON.parse(mp);
+            mapperZones = (db.zones || []).slice().sort((a, b) => a.id - b.id);
+            mapperZoneById = new Map(mapperZones.map(z => [z.id, z]));
+            mapperAllRooms = (db.rooms || []).slice().sort((a, b) => (a.vnum || a.id) - (b.vnum || b.id));
+            mapperRoomsByZone = new Map();
+            for (const rm of mapperAllRooms) {
+              if (!mapperRoomsByZone.has(rm.zone_id)) mapperRoomsByZone.set(rm.zone_id, []);
+              mapperRoomsByZone.get(rm.zone_id).push(rm);
+            }
+          } catch {}
+        }
+      }
+
+      brokenUrls.clear();
+      updateFolderUI();
+      render();
+      showToast(`Cartella collegata (${label}): ${loadedAreas ? "areas.json caricato, " : ""}${imgCount} immagini locali trovate!`);
+    }
+
     function showToast(msg) {
       const t = document.getElementById("toast");
       t.textContent = msg;
@@ -1505,13 +1719,30 @@
 
     function setThumb(thumb, url) {
       thumb.innerHTML = "";
+      thumb.classList.remove("broken");
       if (!url) {
-        thumb.textContent = "Nessuna";
+        thumb.textContent = "Trascina img qui";
         return;
       }
+      const localUrl = localAreaFiles.get(url) || localAreaFiles.get(basenameOf(url));
+      const candidates = localUrl
+        ? [localUrl]
+        : (/^https?:|^data:|^blob:/i.test(url) ? [url] : [url, `http://localhost:6060/${url.replace(/^\/+/, "")}`]);
       const img = document.createElement("img");
-      img.src = url;
-      img.onerror = () => { thumb.textContent = "Anteprima N/D"; };
+      let idx = 0;
+      img.onload = () => { brokenUrls.delete(url); thumb.classList.remove("broken"); };
+      img.onerror = () => {
+        idx++;
+        if (idx < candidates.length) {
+          img.src = candidates[idx];
+        } else {
+          brokenUrls.add(url);
+          thumb.innerHTML = "";
+          thumb.classList.add("broken");
+          thumb.textContent = "File mancante";
+        }
+      };
+      img.src = candidates[0];
       thumb.appendChild(img);
     }
 
@@ -1780,11 +2011,21 @@
         const entry = source[id];
         const imgVal = (entry.image || "").trim();
         if (flt === "empty" && imgVal) continue;
+        if (flt === "missing" && !isEntryMissingImage(imgVal)) continue;
         if (flt === "filled" && !imgVal) continue;
         if (q && !id.toLowerCase().includes(q) && !(entry.name || "").toLowerCase().includes(q) && !imgVal.toLowerCase().includes(q)) continue;
 
         const row = document.createElement("div");
         row.className = mode === "rooms" ? "row room-row" : "row";
+        row.title = "Trascina qui un file .jpg/.png/.webp per ottimizzarlo e assegnarlo subito";
+        row.addEventListener("dragover", (e) => { e.preventDefault(); row.classList.add("drag-over"); });
+        row.addEventListener("dragleave", () => row.classList.remove("drag-over"));
+        row.addEventListener("drop", async (e) => {
+          e.preventDefault();
+          row.classList.remove("drag-over");
+          const f = e.dataTransfer?.files?.[0];
+          if (f) await handleDroppedImageForEntry(f, entry, id, mode, inp, thumb);
+        });
 
         const idSpan = document.createElement("span");
         idSpan.className = "zid";
@@ -1909,8 +2150,16 @@
       reader.readAsText(f);
     };
 
-    document.getElementById("btnExport").onclick = () => {
-      const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+    document.getElementById("btnConnectFolder").onclick = connectAreasFolder;
+
+    document.getElementById("btnExport").onclick = async () => {
+      if (areasDirHandle) {
+        try {
+          await autoSaveAreasJson(false);
+          return;
+        } catch {}
+      }
+      const blob = new Blob([JSON.stringify(data, null, 2) + "\n"], { type: "application/json" });
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
       a.download = "areas.json";

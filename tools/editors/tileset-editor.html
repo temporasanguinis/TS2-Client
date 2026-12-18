@@ -420,6 +420,64 @@
       background: #3b1316;
       color: #ffc8c9;
     }
+    .map-editor-layout {
+      display: grid;
+      grid-template-columns: 1fr 310px;
+      gap: 12px;
+      height: 100%;
+      min-height: 520px;
+    }
+    .map-canvas-wrap {
+      display: flex;
+      flex-direction: column;
+      background: #0d0a08;
+      border: 1px solid var(--bronze);
+      border-radius: 6px;
+      overflow: hidden;
+      min-height: 500px;
+    }
+    #mapEditorCanvas {
+      flex: 1;
+      width: 100%;
+      min-height: 460px;
+      display: block;
+      cursor: pointer;
+    }
+    .map-status-bar {
+      padding: 6px 10px;
+      background: #17110c;
+      border-top: 1px solid #352616;
+      font-size: 11.5px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .map-side-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      overflow-y: auto;
+    }
+    .map-card {
+      background: var(--panel);
+      border: 1px solid #3a2a16;
+      border-radius: 5px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .map-card input[type=number] {
+      background: #120d09;
+      color: var(--text);
+      border: 1px solid var(--bronze);
+      border-radius: 4px;
+      padding: 4px 7px;
+      font-size: 12px;
+      width: 92px;
+    }
     .toast {
       position: fixed;
       bottom: 18px;
@@ -454,6 +512,7 @@
     <button class="tab active" id="tabInspect">Ispettore Set &amp; Legenda</button>
     <button class="tab" id="tabPacks">Modifica Stili &amp; Preset Tile</button>
     <button class="tab" id="tabStudio">Studio Disegno Tile</button>
+    <button class="tab" id="tabMap">Mappa Interattiva</button>
     <button class="tab" id="tabZones">Zone &rarr; Macrotematica</button>
     <span style="width:1px;height:22px;background:#3a2a16;margin:0 4px;"></span>
 
@@ -498,6 +557,24 @@
       <button id="btnStudioFromPreset" title="Ripristina la base procedurale per questa variante">Carica base procedurale</button>
       <button class="soft" id="btnStudioClear">Tela vuota</button>
       <label class="btn soft">Importa PNG<input type="file" id="studioFilePng" accept="image/png,image/jpeg,image/webp" style="display:none" /></label>
+    </div>
+
+    <div id="mapToolbar" style="display:none;flex-wrap:wrap;gap:8px;align-items:center;flex:1;">
+      <label style="font-size:12px;color:var(--muted);">Zona:</label>
+      <select id="mapZoneSel" style="max-width:230px;"></select>
+      <label style="font-size:12px;color:var(--muted);">Livello:</label>
+      <select id="mapLevelSel"></select>
+      <label style="font-size:12px;color:var(--muted);">Strumento:</label>
+      <select id="mapModeSel" title="Scegli come interagire con la mappa">
+        <option value="select">Seleziona stanza (clicca per modificare)</option>
+        <option value="pan">Sposta mappa (trascina la vista)</option>
+        <option value="paint">Pennello Tile (clicca/trascina per dipingere)</option>
+        <option value="bgdrag">Sposta immagine di sfondo (allinea dietro la mappa)</option>
+      </select>
+      <button class="soft" id="btnMapZoomOut" title="Riduci ingrandimento mappa">Zoom -</button>
+      <span id="mapZoomPct" style="font-size:11.5px;color:var(--gold-hi);font-family:Consolas,monospace;min-width:42px;text-align:center;">100%</span>
+      <button class="soft" id="btnMapZoomIn" title="Aumenta ingrandimento mappa">Zoom +</button>
+      <button class="soft" id="btnMapFit" title="Centra e adatta tutta la zona nella finestra">Centra e adatta</button>
     </div>
 
     <div id="zonesToolbar" style="display:none;flex-wrap:wrap;gap:8px;align-items:center;flex:1;">
@@ -571,11 +648,23 @@ let highContrast = true;
 let previewScale = 2.0;
 let inspectVariant = 0;
 let studioVariant = 0;
+let studioTargetRoom = null; // when editing a single room tile from Interactive Map
 let showAllVariants = false;
 let tilesetsDirHandle = null;
 let mapperDirHandle = null;
 let connectedFolderLabel = "";
 const localPngCache = new Map();
+let mapEditorZoneId = 1;
+let mapEditorLevel = 0;
+let mapEditorScale = 1.0;
+let mapEditorPanX = 0;
+let mapEditorPanY = 0;
+let mapEditorSelectedRoom = null;
+let mapEditorHoverRoom = null;
+let mapEditorMode = "select";
+let mapEditorBrushTile = "";
+let mapEditorNeedsFit = true;
+const zoneBgImgCache = new Map();
 let studioTool = "brush";
 let studioColor = "#8b7b66";
 let studioSize = 8;
@@ -2459,6 +2548,31 @@ function applyStudioStamp(ctx, stamp, x, y, sz, col) {
     ctx.fillStyle = col; ctx.fillRect(x - tw/2, y - th/2, tw, th);
     ctx.strokeStyle = "rgba(18,14,12,0.8)"; ctx.lineWidth = 1.4; ctx.strokeRect(x - tw/2, y - th/2, tw, th);
     ctx.strokeStyle = "rgba(255,245,220,0.25)"; ctx.strokeRect(x - tw/2 + 3, y - th/2 + 3, tw - 6, th - 6);
+  } else if (stamp === "stamp_fountain") {
+    // Stone fountain basin with turquoise water & central jet
+    ctx.fillStyle = "rgba(0,0,0,0.42)"; ctx.beginPath(); ctx.arc(x+2, y+2, r*1.35, 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle = "#b8b0a0"; ctx.beginPath(); ctx.arc(x, y, r*1.3, 0, Math.PI*2); ctx.fill();
+    ctx.strokeStyle = "#3a352c"; ctx.lineWidth = 1.6; ctx.stroke();
+    ctx.fillStyle = "#1c6b8c"; ctx.beginPath(); ctx.arc(x, y, r*0.95, 0, Math.PI*2); ctx.fill();
+    ctx.strokeStyle = "rgba(145,230,250,0.7)"; ctx.lineWidth = 1.3;
+    ctx.beginPath(); ctx.arc(x, y, r*0.62, 0, Math.PI*2); ctx.stroke();
+    ctx.fillStyle = "#d8d0c0"; ctx.beginPath(); ctx.arc(x, y, r*0.32, 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle = "#d8f8ff"; ctx.beginPath(); ctx.arc(x, y, r*0.16, 0, Math.PI*2); ctx.fill();
+  } else if (stamp === "stamp_statue") {
+    // Pedestal + sculpted statue silhouette with metallic/marble rim
+    const pw = r * 1.5, ph = r * 1.5;
+    ctx.fillStyle = "rgba(0,0,0,0.45)"; ctx.fillRect(x - pw/2 + 2, y - ph/2 + 2, pw, ph);
+    ctx.fillStyle = "#8a8376"; ctx.fillRect(x - pw/2, y - ph/2, pw, ph);
+    ctx.strokeStyle = "#221e19"; ctx.lineWidth = 1.5; ctx.strokeRect(x - pw/2, y - ph/2, pw, ph);
+    ctx.fillStyle = col; ctx.beginPath(); ctx.arc(x, y, r*0.58, 0, Math.PI*2); ctx.fill();
+    ctx.strokeStyle = "rgba(255,248,225,0.65)"; ctx.lineWidth = 1.3; ctx.stroke();
+    ctx.fillStyle = "rgba(255,250,235,0.45)"; ctx.beginPath(); ctx.arc(x - r*0.18, y - r*0.18, r*0.2, 0, Math.PI*2); ctx.fill();
+  } else if (stamp === "stamp_altar") {
+    const aw = r * 1.9, ah = r * 1.25;
+    ctx.fillStyle = "rgba(0,0,0,0.42)"; ctx.fillRect(x - aw/2 + 2, y - ah/2 + 2, aw, ah);
+    ctx.fillStyle = "#e6dcc8"; ctx.fillRect(x - aw/2, y - ah/2, aw, ah);
+    ctx.strokeStyle = "#9c7a38"; ctx.lineWidth = 1.8; ctx.strokeRect(x - aw/2, y - ah/2, aw, ah);
+    ctx.fillStyle = col; ctx.fillRect(x - aw*0.32, y - ah*0.28, aw*0.64, ah*0.56);
   }
   ctx.restore();
 }
@@ -2473,18 +2587,30 @@ function renderStudio() {
   const slotCount = Math.max(5, existing.length);
   const currentCustomPath = existing[studioVariant] || null;
   const tools = [
-    ["brush", "Pennello"], ["line", "Linea"], ["rect", "Rettangolo"], ["rectStroke", "Cornice"],
+    ["brush", "Pennello"], ["eyedropper", "Contagocce"], ["line", "Linea"], ["rect", "Rettangolo"], ["rectStroke", "Cornice"],
     ["circle", "Cerchio"], ["circleStroke", "Anello"], ["fill", "Riempi"], ["eraser", "Gomma"]
   ];
   const stamps = [
-    ["stamp_tree", "Albero"], ["stamp_pine", "Pino"], ["stamp_bush", "Cespuglio"], ["stamp_rock", "Roccia"],
-    ["stamp_brick", "Mattone"], ["stamp_crack", "Crepa"], ["stamp_pillar", "Colonna"], ["stamp_table", "Tavolo"],
-    ["stamp_grate", "Grata fogna"], ["stamp_well", "Pozzo"], ["stamp_wave", "Onda"],
-    ["stamp_torch", "Braciere"], ["stamp_rune", "Runa/Stella"], ["stamp_tomb", "Sarcofago"]
+    ["stamp_fountain", "Fontana"], ["stamp_statue", "Statua"], ["stamp_altar", "Altare"], ["stamp_grate", "Grata fogna"],
+    ["stamp_well", "Pozzo"], ["stamp_tree", "Albero"], ["stamp_pine", "Pino"], ["stamp_bush", "Cespuglio"],
+    ["stamp_rock", "Roccia"], ["stamp_brick", "Mattone"], ["stamp_crack", "Crepa"], ["stamp_pillar", "Colonna"],
+    ["stamp_table", "Tavolo"], ["stamp_wave", "Onda"], ["stamp_torch", "Braciere"], ["stamp_rune", "Runa/Stella"], ["stamp_tomb", "Sarcofago"]
   ];
   const quickSwatches = [p.stone, p.stoneDark, p.wallTop, p.wallHighlight, p.grass, p.forestCanopy, p.water, p.waterAccent, p.wood, p.sand, p.path, "#f5d182", "#140e0a"];
 
   main.innerHTML = `
+    ${studioTargetRoom ? `
+      <div class="alert-box ok" style="margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+        <div>
+          <strong>Modalita' Stanza Singola:</strong> ${escapeHtml(studioTargetRoom.name || "(senza nome)")}
+          <span class="pack-id">#${studioTargetRoom.vnum ?? studioTargetRoom.id}</span>
+          &mdash; Salvera' <code>room_${studioTargetRoom.vnum ?? studioTargetRoom.id}.png</code> in <code>roomTiles</code>.
+        </div>
+        <div class="pill-bar">
+          <button id="btnStudioSaveRoom" class="connect-btn">Salva Tile per questa Stanza</button>
+          <button id="btnStudioBackMap" class="soft">Torna alla Mappa</button>
+        </div>
+      </div>` : ""}
     <div class="studio-wrap">
       <div class="studio-canvas-box">
         <strong style="color:var(--gold-hi);font-size:13px;">Tela 128&times;128 — ${escapeHtml(rt.name)} (Var. ${studioVariant})</strong>
@@ -2494,6 +2620,11 @@ function renderStudio() {
           <label style="font-size:11.5px;color:var(--muted);display:inline-flex;align-items:center;gap:4px;"><input type="checkbox" id="chkStudioGrid" checked /> Griglia</label>
           <button class="soft" id="btnStudioUndo">Annulla</button>
           <button class="soft" id="btnStudioDownload" title="Scarica una copia PNG standalone senza modificare tilesets.json">Scarica PNG</button>
+        </div>
+        <div class="pill-bar" style="width:100%;justify-content:center;">
+          <button class="soft" id="btnStudioFlipH" style="font-size:11px;padding:3px 7px;" title="Specchia orizzontalmente per creare una nuova variante coerente">Specchia H</button>
+          <button class="soft" id="btnStudioFlipV" style="font-size:11px;padding:3px 7px;" title="Specchia verticalmente per creare una nuova variante coerente">Specchia V</button>
+          <button class="soft" id="btnStudioRot90" style="font-size:11px;padding:3px 7px;" title="Ruota di 90 gradi in senso orario">Ruota 90&deg;</button>
         </div>
         <button id="btnStudioOverwrite" class="connect-btn" style="width:100%;justify-content:center;" title="${tilesetsDirHandle ? "Sovrascrive direttamente il PNG della variante selezionata e aggiorna tilesets.json in automatico" : "Salva il PNG della variante selezionata e aggiorna tilesets.json (collega la cartella in alto per farlo senza download)"}">${currentCustomPath ? `Salva &amp; Sovrascrivi Var. ${studioVariant}` : `Salva su Slot Var. ${studioVariant}`}</button>
         <button id="btnStudioBind" style="width:100%;justify-content:center;" title="Crea un nuovo file PNG con numero progressivo libero e lo aggiunge alle varianti esistenti di questa famiglia senza toccare le altre">+ Salva come Nuova Variante</button>
@@ -2632,6 +2763,26 @@ function renderStudio() {
     redrawStudioDisplays();
   };
 
+  const transformStudioBuffer = (mode) => {
+    const tmp = document.createElement("canvas");
+    tmp.width = 128; tmp.height = 128;
+    const tg = tmp.getContext("2d");
+    tg.drawImage(studioBuffer, 0, 0);
+    const ctx = studioBuffer.getContext("2d");
+    ctx.save();
+    ctx.clearRect(0, 0, 128, 128);
+    if (mode === "fliph") { ctx.translate(128, 0); ctx.scale(-1, 1); }
+    else if (mode === "flipv") { ctx.translate(0, 128); ctx.scale(1, -1); }
+    else if (mode === "rot90") { ctx.translate(128, 0); ctx.rotate(Math.PI / 2); }
+    ctx.drawImage(tmp, 0, 0);
+    ctx.restore();
+    pushStudioHistory();
+    redrawStudioDisplays();
+  };
+  $("btnStudioFlipH").onclick = () => { transformStudioBuffer("fliph"); showToast("Specchiata orizzontalmente (H)"); };
+  $("btnStudioFlipV").onclick = () => { transformStudioBuffer("flipv"); showToast("Specchiata verticalmente (V)"); };
+  $("btnStudioRot90").onclick = () => { transformStudioBuffer("rot90"); showToast("Ruotata di 90°"); };
+
   const triggerAutoDownloadPng = (filename) => {
     const a = document.createElement("a");
     a.href = studioBuffer.toDataURL("image/png");
@@ -2724,6 +2875,25 @@ function renderStudio() {
   $("btnStudioDownload").onclick = () => saveTileAction("only");
   $("btnStudioBind").onclick = () => saveTileAction("add");
   $("btnStudioOverwrite").onclick = () => saveTileAction("overwrite");
+  if ($("btnStudioBackMap")) {
+    $("btnStudioBackMap").onclick = () => { studioTargetRoom = null; switchTab("map"); };
+  }
+  if ($("btnStudioSaveRoom")) {
+    $("btnStudioSaveRoom").onclick = async () => {
+      if (!studioTargetRoom) return;
+      const rKey = String(studioTargetRoom.vnum ?? studioTargetRoom.id);
+      const fname = `room_${rKey}.png`;
+      const wroteDisk = await savePngDirectOrDownload(fname);
+      if (!manifest.roomTiles) manifest.roomTiles = {};
+      manifest.roomTiles[rKey] = `images/rpg/tilesets/${fname}`;
+      if (wroteDisk) {
+        await autoSaveManifest(true);
+        showToast(`Salvata tile singola ${fname} per "${studioTargetRoom.name}" + tilesets.json aggiornato!`);
+      } else {
+        showToast(`Scaricata ${fname} e collegata a roomTiles[${rKey}] — collega la cartella per l'auto-save!`);
+      }
+    };
+  }
 
   const cv = $("studioCanvas");
   const getXY = (ev) => {
@@ -2734,6 +2904,18 @@ function renderStudio() {
 
   cv.onmousedown = (ev) => {
     const pt = getXY(ev);
+    if (studioTool === "eyedropper") {
+      const px = Math.max(0, Math.min(127, Math.floor(pt.x)));
+      const py = Math.max(0, Math.min(127, Math.floor(pt.y)));
+      const d = bCtx.getImageData(px, py, 1, 1).data;
+      const hex = "#" + [d[0], d[1], d[2]].map(v => v.toString(16).padStart(2, "0")).join("");
+      studioColor = hex;
+      if ($("studioColInp")) $("studioColInp").value = hex;
+      studioTool = "brush";
+      main.querySelectorAll(".tool-btn").forEach(x => x.classList.toggle("active", x.dataset.tool === studioTool));
+      showToast(`Colore catturato: ${hex} (tornato al Pennello)`);
+      return;
+    }
     if (studioTool === "fill") {
       bCtx.save(); bCtx.globalAlpha = studioAlpha; bCtx.fillStyle = studioColor; bCtx.fillRect(0, 0, 128, 128); bCtx.restore();
       pushStudioHistory(); redrawStudioDisplays(); return;
@@ -2796,15 +2978,865 @@ function renderStudio() {
   cv.onmouseleave = endDraw;
 }
 
+function getRoomKey(rm) {
+  return String(rm.vnum != null ? rm.vnum : rm.id);
+}
+
+function getRoomOverrideValue(rm) {
+  if (!manifest.roomTiles || !rm) return "";
+  if (rm.vnum != null && manifest.roomTiles[String(rm.vnum)]) return manifest.roomTiles[String(rm.vnum)];
+  return manifest.roomTiles[String(rm.id)] || "";
+}
+
+function getAllAvailablePngPaths() {
+  const set = new Set();
+  for (const pk of Object.values(manifest.packs || {})) {
+    for (const val of Object.values(pk.tiles || {})) {
+      const arr = Array.isArray(val) ? val : [val];
+      for (const u of arr) if (u) set.add(u);
+    }
+  }
+  for (const val of Object.values(manifest.roomTiles || {})) {
+    if (val && !val.startsWith("variant:") && !val.startsWith("procedural:")) set.add(val);
+  }
+  for (const key of localPngCache.keys()) {
+    if (key.startsWith("images/rpg/tilesets/") && /\.png$/i.test(key)) set.add(key);
+  }
+  return [...set].sort();
+}
+
+function getZoneBgForLevel(zid, lvl) {
+  const mBg = manifest.zoneBackgrounds && manifest.zoneBackgrounds[String(zid)];
+  const zDb = loadedMapperDb && (loadedMapperDb.zones || []).find(z => z.id === zid);
+  const rawImg = (mBg && mBg.image) || (zDb && zDb.image) || "";
+  const off = (mBg && mBg.image) ? (mBg.imageOffset || { x: 0, y: 0 }) : ((zDb && zDb.imageOffset) || { x: 0, y: 0 });
+  const scale = (mBg && typeof mBg.imageScale === "number" && mBg.imageScale > 0) ? mBg.imageScale : 1;
+  if (!rawImg) return { url: "", offset: { x: off.x || 0, y: off.y || 0 }, scale: 1, source: "none", rawSpec: "" };
+  const byLvl = new Map();
+  let curLvl = 0;
+  for (const part of rawImg.split(";")) {
+    const seg = part.split("#");
+    if (seg.length === 2) { curLvl = parseInt(seg[0], 10); byLvl.set(curLvl, seg[1]); }
+    else { byLvl.set(curLvl, seg[0]); }
+    curLvl++;
+  }
+  const url = byLvl.get(lvl) ?? byLvl.get(0) ?? "";
+  return { url, offset: { x: off.x || 0, y: off.y || 0 }, scale, source: (mBg && mBg.image) ? "manifest" : "mapperData", rawSpec: rawImg };
+}
+
+function getOrLoadZoneBgImage(url, onLoadCb) {
+  if (!url) return null;
+  const cached = zoneBgImgCache.get(url) || localPngCache.get(url) || localPngCache.get(basenameOf(url));
+  if (cached) return (cached.complete && cached.naturalWidth > 0) ? cached : null;
+  const img = new Image();
+  zoneBgImgCache.set(url, img);
+  const candidates = [];
+  if (/^(?:https?:|data:|blob:)/i.test(url)) {
+    candidates.push(url);
+  } else {
+    candidates.push(url, `http://localhost:6060/${url.replace(/^\/+/, "")}`, `https://www.temporasanguinis.it/client/${url.replace(/^\/+/, "")}`);
+  }
+  let idx = 0;
+  img.onload = () => { if (onLoadCb) onLoadCb(); };
+  img.onerror = () => {
+    idx++;
+    if (idx < candidates.length) img.src = candidates[idx];
+  };
+  img.src = candidates[0];
+  return null;
+}
+
+function populateMapZoneSelects() {
+  const zSel = $("mapZoneSel");
+  if (!zSel) return;
+  if (!zSel.options.length || zSel.options.length !== zones.length) {
+    zSel.innerHTML = zones.map(z => `<option value="${z.id}">#${z.id} ${escapeHtml(z.name || z.label || "")}</option>`).join("");
+  }
+  if (!zones.some(z => z.id === mapEditorZoneId) && zones.length) mapEditorZoneId = zones[0].id;
+  zSel.value = String(mapEditorZoneId);
+
+  const lSel = $("mapLevelSel");
+  const rooms = (mapperRoomsByZone && mapperRoomsByZone.get(mapEditorZoneId)) || [];
+  const levels = [...new Set(rooms.map(r => r.z || 0))].sort((a, b) => a - b);
+  if (!levels.length) {
+    lSel.innerHTML = `<option value="0">Lv. 0</option>`;
+    mapEditorLevel = 0;
+  } else {
+    if (!levels.includes(mapEditorLevel)) mapEditorLevel = levels.includes(0) ? 0 : levels[0];
+    lSel.innerHTML = levels.map(l => `<option value="${l}">Lv. ${l} (${rooms.filter(r => (r.z || 0) === l).length} st.)</option>`).join("");
+    lSel.value = String(mapEditorLevel);
+  }
+}
+
+function parseOverrideForPicker(val, fallbackPackId, fallbackTypeKey) {
+  if (val && val.startsWith("pack:")) {
+    const parts = val.slice(5).split(":");
+    return { mode: "pack", packId: parts[0] || fallbackPackId, typeKey: parts[1] || fallbackTypeKey, variant: Number(parts[2] || 0) };
+  }
+  if (val && val.startsWith("variant:")) {
+    return { mode: "pack", packId: fallbackPackId, typeKey: fallbackTypeKey, variant: Number(val.slice(8) || 0) };
+  }
+  if (val && val.startsWith("procedural:")) {
+    const parts = val.slice(11).split(":");
+    return { mode: "pack", packId: fallbackPackId, typeKey: parts[0] || fallbackTypeKey, variant: Number(parts[1] || 0) };
+  }
+  if (val) {
+    return { mode: "png", pngPath: val, packId: fallbackPackId, typeKey: fallbackTypeKey, variant: 0 };
+  }
+  return { mode: "auto", packId: fallbackPackId, typeKey: fallbackTypeKey, variant: 0 };
+}
+
+function drawOverridePreview(canvasEl, overrideVal, zonePackId, fallbackRtId) {
+  if (!canvasEl) return;
+  const g = canvasEl.getContext("2d");
+  const sz = canvasEl.width;
+  let effPackId = zonePackId;
+  let rtId = fallbackRtId;
+  let vIdx = 0;
+  let drawnPng = false;
+  let forceProc = false;
+  if (overrideVal) {
+    if (overrideVal.startsWith("pack:")) {
+      const parts = overrideVal.slice(5).split(":");
+      if (parts[0] && manifest.packs[parts[0]]) effPackId = parts[0];
+      const rtM = ROOM_TYPES.find(t => t.key === parts[1]);
+      if (rtM) rtId = rtM.id;
+      vIdx = parseInt(parts[2] || "0", 10) || 0;
+    } else if (overrideVal.startsWith("variant:")) {
+      vIdx = parseInt(overrideVal.slice(8) || "0", 10) || 0;
+    } else if (overrideVal.startsWith("procedural:")) {
+      forceProc = true;
+      const parts = overrideVal.slice(11).split(":");
+      const rtM = ROOM_TYPES.find(t => t.key === parts[0]);
+      if (rtM) rtId = rtM.id;
+      vIdx = parseInt(parts[1] || "0", 10) || 0;
+    } else {
+      const img = getLocalPngImage(overrideVal);
+      if (img) {
+        g.clearRect(0, 0, sz, sz);
+        g.drawImage(img, 0, 0, sz, sz);
+        drawnPng = true;
+      }
+    }
+  }
+  const effP = resolvePack(effPackId);
+  if (!drawnPng && !forceProc) {
+    const rtObj = ROOM_TYPES.find(t => t.id === rtId) || ROOM_TYPES[0];
+    const pngList = getPackTileList(effPackId, rtObj.key);
+    if (pngList.length) {
+      const img = getLocalPngImage(pngList[vIdx % pngList.length]);
+      if (img) {
+        g.clearRect(0, 0, sz, sz);
+        g.drawImage(img, 0, 0, sz, sz);
+        drawnPng = true;
+      }
+    }
+  }
+  if (!drawnPng) {
+    g.fillStyle = effP.background || "#12100d";
+    g.fillRect(0, 0, sz, sz);
+    drawRpgTile(g, 0, 0, sz, rtId, effP, { exits: {}, variant: vIdx });
+  }
+}
+
+function buildCrossPackPickerHtml(prefix, currentVal, zonePackId, fallbackTypeKey) {
+  const parsed = parseOverrideForPicker(currentVal, zonePackId, fallbackTypeKey);
+  const allPackIds = Object.keys(manifest.packs);
+  const pngs = getAllAvailablePngPaths();
+  return `
+    <div style="display:flex;gap:8px;align-items:center;">
+      <canvas id="${prefix}PrevCv" width="52" height="52" style="width:52px;height:52px;border:1px solid var(--gold);border-radius:4px;background:#120d09;flex-shrink:0;"></canvas>
+      <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;">
+        <label style="font-size:11px;color:var(--muted);">1. Scegli Set / Stile di origine:</label>
+        <select id="${prefix}PackSel" style="width:100%;font-size:11.5px;">
+          ${allPackIds.map(id => `<option value="${id}" ${parsed.packId === id ? "selected" : ""}>${escapeHtml(manifest.packs[id].label || id)} (${id})</option>`).join("")}
+        </select>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 78px;gap:6px;">
+      <div>
+        <label style="font-size:11px;color:var(--muted);display:block;margin-bottom:2px;">2. Tipo di terreno:</label>
+        <select id="${prefix}TypeSel" style="width:100%;font-size:11.5px;">
+          ${ROOM_TYPES.map(rt => `<option value="${rt.key}" ${parsed.typeKey === rt.key ? "selected" : ""}>${escapeHtml(rt.name)}</option>`).join("")}
+        </select>
+      </div>
+      <div>
+        <label style="font-size:11px;color:var(--muted);display:block;margin-bottom:2px;">3. Variante:</label>
+        <select id="${prefix}VarSel" style="width:100%;font-size:11.5px;">
+          ${[0,1,2,3,4].map(v => `<option value="${v}" ${parsed.variant === v ? "selected" : ""}>Var. ${v}</option>`).join("")}
+        </select>
+      </div>
+    </div>
+    <button id="${prefix}ApplyPackBtn" class="connect-btn" style="width:100%;justify-content:center;">${prefix === "brush" ? "Usa questa tile come Pennello" : "Applica questa tile alla stanza"}</button>
+    <div style="border-top:1px dashed #3a2a16;padding-top:6px;margin-top:2px;">
+      <label style="font-size:11px;color:var(--muted);display:block;margin-bottom:2px;">Oppure assegna un file PNG diretto:</label>
+      <select id="${prefix}PngSel" style="width:100%;font-size:11.5px;">
+        <option value="">-- Scegli un file PNG --</option>
+        ${pngs.map(pth => `<option value="${escapeAttr(pth)}" ${currentVal === pth ? "selected" : ""}>${escapeHtml(basenameOf(pth))}</option>`).join("")}
+      </select>
+    </div>
+  `;
+}
+
+function renderMapEditor() {
+  const main = $("mainContent");
+  populateMapZoneSelects();
+  if (!mapperRoomsByZone) {
+    main.innerHTML = `
+      <div class="alert-box warn" style="max-width:640px;">
+        <strong>Carica prima <code>mapperData.json</code> per aprire la Mappa Interattiva!</strong><br/><br/>
+        Puoi farlo in due modi:
+        <ul style="margin:6px 0 0 18px;">
+          <li>Clicca <strong>Collega Cartella Tileset</strong> in alto e seleziona <code>TS2-Client/</code> (o <code>static/public/</code>): carica tutto in automatico.</li>
+          <li>Oppure clicca <strong>Carica mapperData.json</strong> nella barra in alto.</li>
+        </ul>
+      </div>`;
+    return;
+  }
+
+  const roomsAll = mapperRoomsByZone.get(mapEditorZoneId) || [];
+  const rooms = roomsAll.filter(r => (r.z || 0) === mapEditorLevel);
+  const packId = (manifest.zoneTilesets && manifest.zoneTilesets[String(mapEditorZoneId)]) || "default";
+  const p = resolvePack(packId);
+  const bgInfo = getZoneBgForLevel(mapEditorZoneId, mapEditorLevel);
+  const selRoom = mapEditorSelectedRoom && rooms.find(r => r.id === mapEditorSelectedRoom.id) ? mapEditorSelectedRoom : null;
+  const selOverride = selRoom ? getRoomOverrideValue(selRoom) : "";
+  const selTypeObj = selRoom ? (ROOM_TYPES.find(t => t.id === (selRoom.type ?? 0)) || ROOM_TYPES[0]) : ROOM_TYPES[0];
+  const modeHelp = {
+    select: "Modalita' SELEZIONA: clicca una stanza per modificarla • Rotella = zoom • Tasto destro o Shift+trascina = sposta mappa",
+    pan: "Modalita' SPOSTA MAPPA: trascina col tasto sinistro per muovere la vista • Rotella = zoom",
+    paint: "Modalita' PENNELLO TILE: clicca o trascina sulle stanze per dipingerle con la tile scelta a destra",
+    bgdrag: "Modalita' SPOSTA SFONDO: trascina col tasto sinistro per allineare l'immagine di sfondo dietro la mappa"
+  }[mapEditorMode] || "";
+
+  main.innerHTML = `
+    <div class="map-editor-layout">
+      <div class="map-canvas-wrap">
+        <canvas id="mapEditorCanvas"></canvas>
+        <div class="map-status-bar">
+          <span id="mapHoverInfo">${modeHelp}</span>
+          <span>Zona #${mapEditorZoneId} &bull; Set: <strong>${escapeHtml(packId)}</strong> &bull; ${rooms.length} stanze</span>
+        </div>
+      </div>
+      <div class="map-side-panel">
+        <div class="map-card">
+          <div class="section-title">${mapEditorMode === "paint" ? "Pennello Tile (dipingi stanze)" : "Singola Stanza / Location"}</div>
+          ${mapEditorMode === "paint" ? `
+            <span class="hint">Scegli una tile (anche da un altro set!) o un PNG, poi clicca/trascina sulle stanze:</span>
+            ${buildCrossPackPickerHtml("brush", mapEditorBrushTile, packId, "inside")}
+            <button id="btnBrushClearMode" class="soft" style="width:100%;justify-content:center;" title="Imposta il pennello su 'Cancella override' per ripristinare le stanze al set della zona">Pennello Gomma (ripristina automatiche)</button>
+          ` : selRoom ? `
+            <div style="font-size:12.5px;color:var(--gold-hi);font-weight:600;">${escapeHtml(selRoom.name || "(senza nome)")}</div>
+            <div class="alert-box ok" style="padding:5px 7px;font-size:11px;">
+              Modifica <strong>SOLO questa singola stanza</strong> (<code>#${getRoomKey(selRoom)}</code>): le altre stanze dello stesso stile non cambiano.
+            </div>
+            <div class="hint">Tipo: <strong>${escapeHtml(selTypeObj.name)}</strong>${selOverride ? ` &bull; Override: <code>${escapeHtml(selOverride)}</code>` : ""}</div>
+            ${buildCrossPackPickerHtml("room", selOverride, packId, selTypeObj.key)}
+            <div style="border-top:1px solid #3a2a16;padding-top:7px;margin-top:4px;">
+              <div style="font-size:11.5px;color:var(--gold-hi);font-weight:600;margin-bottom:5px;">Disegna / Aggiungi elementi su questa stanza:</div>
+              <div style="display:flex;gap:8px;align-items:flex-start;">
+                <canvas id="mapMiniCanvas" width="128" height="128" style="width:112px;height:112px;border:1px solid var(--gold);border-radius:4px;cursor:crosshair;flex-shrink:0;image-rendering:pixelated;background:#120d09;" title="Clicca o trascina per disegnare o timbrare direttamente su questa stanza"></canvas>
+                <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:5px;">
+                  <div style="display:flex;gap:5px;align-items:center;font-size:11px;">
+                    <label style="display:inline-flex;align-items:center;gap:4px;">Col: <input type="color" id="miniColInp" value="${toHex(studioColor)}" style="width:24px;height:20px;" /></label>
+                    <label style="display:inline-flex;align-items:center;gap:3px;">Dim: <input type="range" id="miniSzInp" min="4" max="24" value="12" style="width:52px;" /></label>
+                  </div>
+                  <div style="display:flex;flex-wrap:wrap;gap:3px;" id="miniToolBar">
+                    <button type="button" class="tool-btn active" data-mtool="stamp_fountain" style="padding:2px 5px;font-size:10.5px;">Fontana</button>
+                    <button type="button" class="tool-btn" data-mtool="stamp_statue" style="padding:2px 5px;font-size:10.5px;">Statua</button>
+                    <button type="button" class="tool-btn" data-mtool="stamp_grate" style="padding:2px 5px;font-size:10.5px;">Grata</button>
+                    <button type="button" class="tool-btn" data-mtool="stamp_altar" style="padding:2px 5px;font-size:10.5px;">Altare</button>
+                    <button type="button" class="tool-btn" data-mtool="stamp_well" style="padding:2px 5px;font-size:10.5px;">Pozzo</button>
+                    <button type="button" class="tool-btn" data-mtool="stamp_pillar" style="padding:2px 5px;font-size:10.5px;">Colonna</button>
+                    <button type="button" class="tool-btn" data-mtool="stamp_tree" style="padding:2px 5px;font-size:10.5px;">Albero</button>
+                    <button type="button" class="tool-btn" data-mtool="stamp_torch" style="padding:2px 5px;font-size:10.5px;">Braciere</button>
+                    <button type="button" class="tool-btn" data-mtool="stamp_tomb" style="padding:2px 5px;font-size:10.5px;">Sarcofago</button>
+                    <button type="button" class="tool-btn" data-mtool="brush" style="padding:2px 5px;font-size:10.5px;">Pennello</button>
+                  </div>
+                </div>
+              </div>
+              <div class="pill-bar" style="margin-top:6px;">
+                <button id="btnMiniUndo" class="soft" style="font-size:11px;padding:3px 7px;">Annulla</button>
+                <button id="btnMiniSaveRoom" class="connect-btn" style="flex:1;justify-content:center;font-size:11px;padding:4px 7px;">Salva disegno su questa stanza</button>
+              </div>
+            </div>
+            <div class="pill-bar" style="margin-top:4px;">
+              <button id="btnMapEditInStudio" class="soft" style="flex:1;justify-content:center;font-size:11px;">Apri nello Studio grande</button>
+            </div>
+            ${selOverride ? `<button id="btnMapClearRoomTile" class="danger" style="width:100%;justify-content:center;font-size:11px;">Ripristina tile automatica della zona</button>` : ""}
+          ` : `
+            <span class="hint">Clicca una stanza sulla mappa a sinistra per assegnarle una tile di qualsiasi set, una variante specifica, un PNG o disegnarla nello Studio 128&times;128.</span>
+          `}
+        </div>
+
+        <div class="map-card">
+          <div class="section-title">Immagine di Sfondo Zona (Lv. ${mapEditorLevel})</div>
+          <div class="hint">
+            ${bgInfo.url
+              ? `Attiva: <code>${escapeHtml(basenameOf(bgInfo.url))}</code> <span style="opacity:0.7;">(${bgInfo.source === "manifest" ? "tilesets.json" : "mapperData.json"})</span>`
+              : `Nessuna immagine di sfondo su questa zona.`}
+          </div>
+          <label class="btn connect-btn" style="justify-content:center;">Carica Immagine Sfondo (JPG/PNG)<input type="file" id="mapBgFileInp" accept="image/jpeg,image/png,image/webp" style="display:none" /></label>
+          <div style="display:flex;gap:8px;align-items:center;font-size:12px;">
+            <label>X: <input type="number" id="mapBgOffX" step="50" value="${Math.round(bgInfo.offset.x)}" /></label>
+            <label>Y: <input type="number" id="mapBgOffY" step="50" value="${Math.round(bgInfo.offset.y)}" /></label>
+          </div>
+          <div style="display:flex;gap:6px;align-items:center;font-size:12px;">
+            <label style="white-space:nowrap;">Scala:</label>
+            <input type="range" id="mapBgScaleRange" min="10" max="400" step="2" value="${Math.round((bgInfo.scale || 1) * 100)}" style="flex:1;" />
+            <input type="number" id="mapBgScaleNum" min="5" max="1000" step="5" value="${Math.round((bgInfo.scale || 1) * 100)}" style="width:62px;" />%
+          </div>
+          <div class="pill-bar">
+            <button id="btnMapFitBgToZone" class="soft" style="flex:1;justify-content:center;" title="Ridimensiona e centra automaticamente l'immagine di sfondo per coprire tutte le stanze della zona">Adatta sfondo alla zona</button>
+          </div>
+          <div class="pill-bar">
+            <button id="btnMapDragBg" class="${mapEditorMode === "bgdrag" ? "connect-btn" : "soft"}" style="flex:1;justify-content:center;">${mapEditorMode === "bgdrag" ? "Sposta sfondo attivo" : "Allinea sfondo col mouse"}</button>
+            <button id="btnMapSaveBgOff" class="soft" title="Salva posizione e scala sfondo in tilesets.json">Salva X/Y/Scala</button>
+          </div>
+          ${bgInfo.source === "manifest" ? `<button id="btnMapRemoveBg" class="danger" style="width:100%;justify-content:center;">Rimuovi Sfondo (tilesets.json)</button>` : ""}
+          <div class="hint" style="font-size:10.5px;">
+            Salvata in <code>tilesets.json</code> (<code>zoneBackgrounds</code>): non tocca <code>mapperData.json</code> e non interferisce mai col mappaggio in gioco!
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+
+  const cv = $("mapEditorCanvas");
+  const rectBox = cv.getBoundingClientRect();
+  cv.width = Math.max(400, Math.floor(rectBox.width));
+  cv.height = Math.max(460, Math.floor(rectBox.height));
+  cv.style.cursor = mapEditorMode === "pan" ? "grab" : (mapEditorMode === "bgdrag" ? "move" : (mapEditorMode === "paint" ? "crosshair" : "pointer"));
+
+  const updateZoomLabel = () => {
+    const el = $("mapZoomPct");
+    if (el) el.textContent = `${Math.round(mapEditorScale * 100)}%`;
+  };
+
+  const fitView = () => {
+    if (!rooms.length) { mapEditorScale = 1; mapEditorPanX = 0; mapEditorPanY = 0; updateZoomLabel(); return; }
+    let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+    for (const r of rooms) {
+      if (r.x < minX) minX = r.x; if (r.x > maxX) maxX = r.x;
+      if (r.y < minY) minY = r.y; if (r.y > maxY) maxY = r.y;
+    }
+    const wUnits = Math.max(120, (maxX - minX) / 7.5 + 96);
+    const hUnits = Math.max(120, (maxY - minY) / 7.5 + 96);
+    mapEditorScale = Math.max(0.25, Math.min(2.2, Math.min((cv.width - 40) / wUnits, (cv.height - 40) / hUnits)));
+    mapEditorPanX = ((minX + maxX) / 2) / 7.5;
+    mapEditorPanY = ((minY + maxY) / 2) / 7.5;
+    mapEditorNeedsFit = false;
+    updateZoomLabel();
+  };
+  if (mapEditorNeedsFit) fitView();
+  else updateZoomLabel();
+
+  const worldToCanvas = (wx, wy) => ({
+    x: (wx / 7.5 - mapEditorPanX) * mapEditorScale + cv.width / 2,
+    y: (wy / 7.5 - mapEditorPanY) * mapEditorScale + cv.height / 2
+  });
+
+  const paintMapCanvas = () => {
+    const g = cv.getContext("2d");
+    g.fillStyle = p.background || "#12100d";
+    g.fillRect(0, 0, cv.width, cv.height);
+
+    // 1. Zone background image (exact same transform & imageScale as TS2 mapperDrawing.ts!)
+    const curBg = getZoneBgForLevel(mapEditorZoneId, mapEditorLevel);
+    if (curBg.url) {
+      const bgImg = getOrLoadZoneBgImage(curBg.url, paintMapCanvas);
+      if (bgImg) {
+        const pt = worldToCanvas(curBg.offset.x, curBg.offset.y);
+        const sBg = curBg.scale || 1;
+        g.drawImage(bgImg, pt.x, pt.y, bgImg.naturalWidth * mapEditorScale * sBg, bgImg.naturalHeight * mapEditorScale * sBg);
+      }
+    }
+
+    // 2. Exits / links
+    const tileSz = Math.max(8, 32 * mapEditorScale);
+    const byId = new Map(rooms.map(r => [r.id, r]));
+    g.strokeStyle = p.bridgeColor || "#c7ae82";
+    g.lineWidth = Math.max(1.5, 3 * mapEditorScale);
+    for (const r of rooms) {
+      const p1 = worldToCanvas(r.x, r.y);
+      for (const ex of Object.values(r.exits || {})) {
+        const dst = ex && byId.get(ex.to_room);
+        if (!dst) continue;
+        const p2 = worldToCanvas(dst.x, dst.y);
+        g.beginPath();
+        g.moveTo(p1.x + tileSz / 2, p1.y + tileSz / 2);
+        g.lineTo(p2.x + tileSz / 2, p2.y + tileSz / 2);
+        g.stroke();
+      }
+    }
+
+    // 3. Rooms (respecting roomTiles cross-pack/PNG/variant overrides + pack PNGs + dark-gray marble glaze)
+    for (const r of rooms) {
+      const pt = worldToCanvas(r.x, r.y);
+      if (pt.x + tileSz < -4 || pt.y + tileSz < -4 || pt.x > cv.width + 4 || pt.y > cv.height + 4) continue;
+      const ov = getRoomOverrideValue(r);
+      let effPackId = packId;
+      let rtId = r.type ?? 0;
+      let vIdx = Math.abs(Math.imul(r.id | 0, 2654435761) >>> 0) % 5;
+      let drawnPng = false;
+      let forceProc = false;
+
+      if (ov) {
+        if (ov.startsWith("pack:")) {
+          const parts = ov.slice(5).split(":");
+          if (parts[0] && manifest.packs[parts[0]]) effPackId = parts[0];
+          const rtMatch = ROOM_TYPES.find(t => t.key === parts[1]);
+          if (rtMatch) rtId = rtMatch.id;
+          const n = parseInt(parts[2] || "0", 10);
+          if (!isNaN(n)) vIdx = n;
+        } else if (ov.startsWith("variant:")) {
+          const n = parseInt(ov.slice(8), 10);
+          if (!isNaN(n)) vIdx = n;
+        } else if (ov.startsWith("procedural:")) {
+          forceProc = true;
+          const parts = ov.slice(11).split(":");
+          if (parts.length === 2) {
+            const rtMatch = ROOM_TYPES.find(t => t.key === parts[0]);
+            if (rtMatch) rtId = rtMatch.id;
+            vIdx = parseInt(parts[1], 10) || 0;
+          }
+        } else {
+          const img = getLocalPngImage(ov);
+          if (img) {
+            g.drawImage(img, pt.x + 2 * mapEditorScale, pt.y + 2 * mapEditorScale, tileSz - 4 * mapEditorScale, tileSz - 4 * mapEditorScale);
+            drawnPng = true;
+          }
+        }
+      }
+      const effP = resolvePack(effPackId);
+      if (!drawnPng && !forceProc) {
+        const rtObj = ROOM_TYPES.find(t => t.id === rtId) || ROOM_TYPES[0];
+        const pngList = getPackTileList(effPackId, rtObj.key);
+        if (pngList.length) {
+          const img = getLocalPngImage(pngList[vIdx % pngList.length]);
+          if (img) {
+            g.drawImage(img, pt.x + 2 * mapEditorScale, pt.y + 2 * mapEditorScale, tileSz - 4 * mapEditorScale, tileSz - 4 * mapEditorScale);
+            drawnPng = true;
+          }
+        }
+      }
+      if (!drawnPng) {
+        drawRpgTile(g, pt.x, pt.y, tileSz, rtId, effP, { exits: {}, variant: vIdx, color: null });
+      }
+      // Room custom color glaze (matches TS2 mapperTilesetRenderer.ts!)
+      if (r.color && r.color !== "rgb(255,255,255)" && r.color !== "#ffffff") {
+        const mRgb = r.color.match(/^rgb\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*\)$/i);
+        const isDarkGray = mRgb && Number(mRgb[1]) === Number(mRgb[2]) && Number(mRgb[2]) === Number(mRgb[3]) && Number(mRgb[1]) <= 150;
+        g.save();
+        if (isDarkGray) {
+          g.globalCompositeOperation = "multiply"; g.globalAlpha = 0.86; g.fillStyle = "#2b303a";
+          g.fillRect(pt.x + 2 * mapEditorScale, pt.y + 2 * mapEditorScale, tileSz - 4 * mapEditorScale, tileSz - 4 * mapEditorScale);
+          g.globalCompositeOperation = "source-over"; g.globalAlpha = 0.24; g.fillStyle = "#161920";
+          g.fillRect(pt.x + 2 * mapEditorScale, pt.y + 2 * mapEditorScale, tileSz - 4 * mapEditorScale, tileSz - 4 * mapEditorScale);
+        } else {
+          g.globalAlpha = 0.36; g.fillStyle = r.color;
+          g.fillRect(pt.x + 2 * mapEditorScale, pt.y + 2 * mapEditorScale, tileSz - 4 * mapEditorScale, tileSz - 4 * mapEditorScale);
+        }
+        g.restore();
+      }
+      if (ov) {
+        g.fillStyle = "#48e58d";
+        g.beginPath(); g.arc(pt.x + tileSz - 4, pt.y + 4, Math.max(2.5, 3 * mapEditorScale), 0, Math.PI * 2); g.fill();
+      }
+      if (mapEditorHoverRoom && mapEditorHoverRoom.id === r.id) {
+        g.strokeStyle = "rgba(245,209,130,0.8)"; g.lineWidth = 2; g.strokeRect(pt.x, pt.y, tileSz, tileSz);
+      }
+      if (selRoom && selRoom.id === r.id) {
+        g.strokeStyle = "#5cf29c"; g.lineWidth = 2.6; g.strokeRect(pt.x - 1, pt.y - 1, tileSz + 2, tileSz + 2);
+      }
+    }
+  };
+  paintMapCanvas();
+
+  const findRoomAt = (mx, my) => {
+    const tileSz = Math.max(8, 32 * mapEditorScale);
+    for (let i = rooms.length - 1; i >= 0; i--) {
+      const r = rooms[i];
+      const pt = worldToCanvas(r.x, r.y);
+      if (mx >= pt.x && mx <= pt.x + tileSz && my >= pt.y && my <= pt.y + tileSz) return r;
+    }
+    return null;
+  };
+
+  const applyTileToRoom = async (rm, val) => {
+    if (!rm) return;
+    const key = getRoomKey(rm);
+    if (!manifest.roomTiles) manifest.roomTiles = {};
+    if (val) manifest.roomTiles[key] = val;
+    else delete manifest.roomTiles[key];
+    await autoSaveManifest(true);
+    paintMapCanvas();
+  };
+
+  let draggingPan = false, draggingBg = false, painting = false, lastX = 0, lastY = 0;
+  cv.oncontextmenu = (e) => e.preventDefault();
+  cv.onmousedown = async (e) => {
+    const r = cv.getBoundingClientRect();
+    const mx = e.clientX - r.left, my = e.clientY - r.top;
+    lastX = e.clientX; lastY = e.clientY;
+    if (e.button === 2 || e.button === 1 || e.shiftKey || mapEditorMode === "pan") {
+      draggingPan = true; cv.style.cursor = "grabbing"; return;
+    }
+    if (mapEditorMode === "bgdrag") {
+      draggingBg = true; cv.style.cursor = "move"; return;
+    }
+    const hit = findRoomAt(mx, my);
+    if (mapEditorMode === "paint") {
+      painting = true;
+      if (hit) await applyTileToRoom(hit, mapEditorBrushTile);
+      return;
+    }
+    if (hit) {
+      mapEditorSelectedRoom = hit;
+      renderMapEditor();
+    }
+  };
+  cv.onmousemove = async (e) => {
+    const rect = cv.getBoundingClientRect();
+    const mx = e.clientX - rect.left, my = e.clientY - rect.top;
+    const dx = e.clientX - lastX, dy = e.clientY - lastY;
+    lastX = e.clientX; lastY = e.clientY;
+
+    if (draggingPan) {
+      mapEditorPanX -= dx / mapEditorScale;
+      mapEditorPanY -= dy / mapEditorScale;
+      paintMapCanvas();
+      return;
+    }
+    if (draggingBg) {
+      if (!manifest.zoneBackgrounds) manifest.zoneBackgrounds = {};
+      const key = String(mapEditorZoneId);
+      const cur = getZoneBgForLevel(mapEditorZoneId, mapEditorLevel);
+      if (cur.url) {
+        if (!manifest.zoneBackgrounds[key]) {
+          manifest.zoneBackgrounds[key] = { image: cur.rawSpec || cur.url, imageOffset: { x: cur.offset.x, y: cur.offset.y } };
+        }
+        manifest.zoneBackgrounds[key].imageOffset.x = Math.round((manifest.zoneBackgrounds[key].imageOffset.x || 0) + (dx / mapEditorScale) * 7.5);
+        manifest.zoneBackgrounds[key].imageOffset.y = Math.round((manifest.zoneBackgrounds[key].imageOffset.y || 0) + (dy / mapEditorScale) * 7.5);
+        $("mapBgOffX").value = manifest.zoneBackgrounds[key].imageOffset.x;
+        $("mapBgOffY").value = manifest.zoneBackgrounds[key].imageOffset.y;
+        paintMapCanvas();
+      }
+      return;
+    }
+    const hit = findRoomAt(mx, my);
+    if (painting && hit) {
+      await applyTileToRoom(hit, mapEditorBrushTile);
+    }
+    if (hit !== mapEditorHoverRoom) {
+      mapEditorHoverRoom = hit;
+      const hi = $("mapHoverInfo");
+      if (hi) hi.textContent = hit ? `${hit.name || "(senza nome)"} [#${getRoomKey(hit)}]${getRoomOverrideValue(hit) ? " • Tile: " + getRoomOverrideValue(hit) : ""}` : modeHelp;
+      paintMapCanvas();
+    }
+  };
+  const stopDrag = async () => {
+    if (draggingBg) {
+      await autoSaveManifest(true);
+      showToast("Posizione sfondo aggiornata" + (tilesetsDirHandle ? " e salvata in tilesets.json!" : "!"));
+    }
+    draggingPan = false; draggingBg = false; painting = false;
+    cv.style.cursor = mapEditorMode === "pan" ? "grab" : (mapEditorMode === "bgdrag" ? "move" : (mapEditorMode === "paint" ? "crosshair" : "pointer"));
+  };
+  cv.onmouseup = stopDrag;
+  cv.onmouseleave = stopDrag;
+  cv.onwheel = (e) => {
+    e.preventDefault();
+    const factor = e.deltaY < 0 ? 1.15 : 0.87;
+    mapEditorScale = Math.max(0.2, Math.min(3.5, mapEditorScale * factor));
+    updateZoomLabel();
+    paintMapCanvas();
+  };
+
+  // Wire cross-pack picker for Room or Brush
+  const wireCrossPicker = (prefix, onApply, initialVal, fallbackRtId) => {
+    const pSel = $(`${prefix}PackSel`), tSel = $(`${prefix}TypeSel`), vSel = $(`${prefix}VarSel`);
+    const pngSel = $(`${prefix}PngSel`), applyBtn = $(`${prefix}ApplyPackBtn`), prevCv = $(`${prefix}PrevCv`);
+    if (!pSel) return;
+    const currentPackSpec = () => `pack:${pSel.value}:${tSel.value}:${vSel.value}`;
+    const refreshPrev = (explicitVal) => drawOverridePreview(prevCv, explicitVal !== undefined ? explicitVal : currentPackSpec(), packId, fallbackRtId);
+    refreshPrev(initialVal || currentPackSpec());
+    pSel.onchange = () => { if (pngSel) pngSel.value = ""; refreshPrev(); };
+    tSel.onchange = () => { if (pngSel) pngSel.value = ""; refreshPrev(); };
+    vSel.onchange = () => { if (pngSel) pngSel.value = ""; refreshPrev(); };
+    if (applyBtn) applyBtn.onclick = () => onApply(currentPackSpec());
+    if (pngSel) pngSel.onchange = () => { if (pngSel.value) { refreshPrev(pngSel.value); onApply(pngSel.value); } };
+  };
+
+  if (mapEditorMode === "paint") {
+    wireCrossPicker("brush", (val) => {
+      mapEditorBrushTile = val;
+      showToast(`Pennello impostato su: ${val}`);
+    }, mapEditorBrushTile, 0);
+    if ($("btnBrushClearMode")) {
+      $("btnBrushClearMode").onclick = () => {
+        mapEditorBrushTile = "";
+        showToast("Pennello Gomma attivo: clicca sulle stanze per ripristinarle");
+      };
+    }
+  } else if (selRoom) {
+    wireCrossPicker("room", async (val) => {
+      await applyTileToRoom(selRoom, val);
+      showToast(`Applicata "${val}" SOLO a "${selRoom.name}" (#${getRoomKey(selRoom)})${tilesetsDirHandle ? " — salvata in tilesets.json" : ""}!`);
+      renderMapEditor();
+    }, selOverride, selRoom.type ?? 0);
+
+    // Inline Mini-Studio right inside the Single Room card!
+    const miniCv = $("mapMiniCanvas");
+    if (miniCv) {
+      const mCtx = miniCv.getContext("2d");
+      drawOverridePreview(miniCv, selOverride, packId, selRoom.type ?? 0);
+      const miniHist = [mCtx.getImageData(0, 0, 128, 128)];
+      let miniTool = "stamp_fountain";
+      let miniCol = $("miniColInp").value || "#cfa14f";
+      let miniSz = Number($("miniSzInp").value || 12);
+      let miniDrawing = false;
+      let miniLast = null;
+
+      $("miniToolBar").querySelectorAll(".tool-btn").forEach(b => {
+        b.onclick = () => {
+          miniTool = b.dataset.mtool;
+          $("miniToolBar").querySelectorAll(".tool-btn").forEach(x => x.classList.toggle("active", x.dataset.mtool === miniTool));
+        };
+      });
+      $("miniColInp").oninput = (e) => { miniCol = e.target.value; };
+      $("miniSzInp").oninput = (e) => { miniSz = Number(e.target.value); };
+
+      const getMiniXY = (ev) => {
+        const r = miniCv.getBoundingClientRect();
+        return { x: ((ev.clientX - r.left) / r.width) * 128, y: ((ev.clientY - r.top) / r.height) * 128 };
+      };
+      miniCv.onmousedown = (ev) => {
+        const pt = getMiniXY(ev);
+        if (miniTool.startsWith("stamp_")) {
+          applyStudioStamp(mCtx, miniTool, pt.x, pt.y, miniSz, miniCol);
+          miniHist.push(mCtx.getImageData(0, 0, 128, 128));
+          if (miniHist.length > 20) miniHist.shift();
+          return;
+        }
+        miniDrawing = true; miniLast = pt;
+        mCtx.save(); mCtx.fillStyle = miniCol; mCtx.beginPath(); mCtx.arc(pt.x, pt.y, miniSz / 3, 0, Math.PI * 2); mCtx.fill(); mCtx.restore();
+      };
+      miniCv.onmousemove = (ev) => {
+        if (!miniDrawing || !miniLast) return;
+        const pt = getMiniXY(ev);
+        mCtx.save(); mCtx.strokeStyle = miniCol; mCtx.lineWidth = Math.max(2, miniSz * 0.65); mCtx.lineCap = "round";
+        mCtx.beginPath(); mCtx.moveTo(miniLast.x, miniLast.y); mCtx.lineTo(pt.x, pt.y); mCtx.stroke(); mCtx.restore();
+        miniLast = pt;
+      };
+      const endMini = () => {
+        if (!miniDrawing) return;
+        miniDrawing = false; miniLast = null;
+        miniHist.push(mCtx.getImageData(0, 0, 128, 128));
+        if (miniHist.length > 20) miniHist.shift();
+      };
+      miniCv.onmouseup = endMini; miniCv.onmouseleave = endMini;
+
+      $("btnMiniUndo").onclick = () => {
+        if (miniHist.length <= 1) return showToast("Nulla da annullare");
+        miniHist.pop();
+        mCtx.putImageData(miniHist[miniHist.length - 1], 0, 0);
+      };
+      $("btnMiniSaveRoom").onclick = async () => {
+        const rKey = getRoomKey(selRoom);
+        const fname = `room_${rKey}.png`;
+        if (tilesetsDirHandle) {
+          await writeCanvasPngToDir(tilesetsDirHandle, fname, miniCv);
+        } else {
+          const a = document.createElement("a");
+          a.href = miniCv.toDataURL("image/png"); a.download = fname; a.click();
+          const blob = await new Promise((res) => miniCv.toBlob(res, "image/png"));
+          if (blob) await cachePngBlob(fname, blob);
+        }
+        if (!manifest.roomTiles) manifest.roomTiles = {};
+        manifest.roomTiles[rKey] = `images/rpg/tilesets/${fname}`;
+        await autoSaveManifest(true);
+        paintMapCanvas();
+        showToast(`Salvato ${fname} SOLO per "${selRoom.name}" (#${rKey})${tilesetsDirHandle ? " + tilesets.json aggiornato" : ""}!`);
+      };
+    }
+  }
+
+  if ($("btnMapClearRoomTile")) {
+    $("btnMapClearRoomTile").onclick = async () => {
+      await applyTileToRoom(selRoom, "");
+      showToast("Ripristinata tile automatica per la stanza");
+      renderMapEditor();
+    };
+  }
+  if ($("btnMapEditInStudio")) {
+    $("btnMapEditInStudio").onclick = () => {
+      studioTargetRoom = selRoom;
+      selectedPackId = packId;
+      $("studioPackSel").value = packId;
+      $("studioTypeSel").value = String(selRoom.type ?? 0);
+      studioVariant = Math.abs(Math.imul(selRoom.id | 0, 2654435761) >>> 0) % 5;
+      studioInitialized = false;
+      switchTab("studio");
+      const ov = getRoomOverrideValue(selRoom);
+      const ovImg = ov && !ov.startsWith("variant:") && !ov.startsWith("procedural:") && !ov.startsWith("pack:") ? getLocalPngImage(ov) : null;
+      if (ovImg) {
+        const ctx = studioBuffer.getContext("2d");
+        ctx.clearRect(0, 0, 128, 128);
+        ctx.drawImage(ovImg, 0, 0, 128, 128);
+        studioHistory = []; pushStudioHistory(); redrawStudioDisplays();
+      }
+    };
+  }
+  if ($("btnMapDragBg")) {
+    $("btnMapDragBg").onclick = () => {
+      mapEditorMode = mapEditorMode === "bgdrag" ? "select" : "bgdrag";
+      $("mapModeSel").value = mapEditorMode;
+      renderMapEditor();
+    };
+  }
+  const applyBgScaleLive = (pct) => {
+    const cur = getZoneBgForLevel(mapEditorZoneId, mapEditorLevel);
+    if (!cur.url) return;
+    if (!manifest.zoneBackgrounds) manifest.zoneBackgrounds = {};
+    const key = String(mapEditorZoneId);
+    if (!manifest.zoneBackgrounds[key]) {
+      manifest.zoneBackgrounds[key] = { image: cur.rawSpec || cur.url, imageOffset: { x: cur.offset.x, y: cur.offset.y }, imageScale: 1 };
+    }
+    manifest.zoneBackgrounds[key].imageScale = Math.max(0.05, Math.min(10, pct / 100));
+    paintMapCanvas();
+  };
+  if ($("mapBgScaleRange")) {
+    $("mapBgScaleRange").oninput = () => {
+      const v = Number($("mapBgScaleRange").value);
+      if ($("mapBgScaleNum")) $("mapBgScaleNum").value = v;
+      applyBgScaleLive(v);
+    };
+    $("mapBgScaleRange").onchange = async () => { await autoSaveManifest(true); };
+  }
+  if ($("mapBgScaleNum")) {
+    $("mapBgScaleNum").oninput = () => {
+      const v = Number($("mapBgScaleNum").value) || 100;
+      if ($("mapBgScaleRange")) $("mapBgScaleRange").value = Math.max(10, Math.min(400, v));
+      applyBgScaleLive(v);
+    };
+    $("mapBgScaleNum").onchange = async () => { await autoSaveManifest(true); };
+  }
+  if ($("btnMapFitBgToZone")) {
+    $("btnMapFitBgToZone").onclick = async () => {
+      const cur = getZoneBgForLevel(mapEditorZoneId, mapEditorLevel);
+      if (!cur.url) return showToast("Carica prima un'immagine di sfondo!");
+      const bgImg = getOrLoadZoneBgImage(cur.url, null);
+      if (!bgImg || !rooms.length) return showToast("Attendi il caricamento dell'immagine di sfondo...");
+      const minX = Math.min(...rooms.map(r => r.x)) - 240;
+      const maxX = Math.max(...rooms.map(r => r.x)) + 480;
+      const minY = Math.min(...rooms.map(r => r.y)) - 240;
+      const maxY = Math.max(...rooms.map(r => r.y)) + 480;
+      const neededW = (maxX - minX) / 7.5;
+      const neededH = (maxY - minY) / 7.5;
+      const fitScale = Math.max(neededW / bgImg.naturalWidth, neededH / bgImg.naturalHeight);
+      const imgWorldW = bgImg.naturalWidth * fitScale * 7.5;
+      const imgWorldH = bgImg.naturalHeight * fitScale * 7.5;
+      const offX = Math.round((minX + maxX) / 2 - imgWorldW / 2);
+      const offY = Math.round((minY + maxY) / 2 - imgWorldH / 2);
+      if (!manifest.zoneBackgrounds) manifest.zoneBackgrounds = {};
+      manifest.zoneBackgrounds[String(mapEditorZoneId)] = {
+        image: cur.rawSpec || cur.url,
+        imageOffset: { x: offX, y: offY },
+        imageScale: Number(fitScale.toFixed(3))
+      };
+      await autoSaveManifest(true);
+      showToast(`Sfondo adattato alla zona (scala ${Math.round(fitScale * 100)}%)${tilesetsDirHandle ? " e salvato!" : "!"}`);
+      renderMapEditor();
+    };
+  }
+  if ($("btnMapSaveBgOff")) {
+    $("btnMapSaveBgOff").onclick = async () => {
+      const cur = getZoneBgForLevel(mapEditorZoneId, mapEditorLevel);
+      if (!cur.url) return showToast("Carica prima un'immagine di sfondo!");
+      if (!manifest.zoneBackgrounds) manifest.zoneBackgrounds = {};
+      manifest.zoneBackgrounds[String(mapEditorZoneId)] = {
+        image: cur.rawSpec || cur.url,
+        imageOffset: { x: Number($("mapBgOffX").value) || 0, y: Number($("mapBgOffY").value) || 0 },
+        imageScale: Number(((Number($("mapBgScaleNum")?.value) || 100) / 100).toFixed(3))
+      };
+      await autoSaveManifest(true);
+      paintMapCanvas();
+      showToast("Posizione e scala sfondo salvate" + (tilesetsDirHandle ? " in tilesets.json!" : "!"));
+    };
+  }
+  if ($("btnMapRemoveBg")) {
+    $("btnMapRemoveBg").onclick = async () => {
+      if (manifest.zoneBackgrounds) delete manifest.zoneBackgrounds[String(mapEditorZoneId)];
+      await autoSaveManifest(true);
+      showToast("Sfondo rimosso da tilesets.json");
+      renderMapEditor();
+    };
+  }
+  if ($("mapBgFileInp")) {
+    $("mapBgFileInp").onchange = async (e) => {
+      const f = e.target.files[0]; if (!f) return;
+      const ext = (f.name.split(".").pop() || "jpg").toLowerCase().replace(/[^a-z0-9]/g, "") || "jpg";
+      const fname = `bg_zona_${mapEditorZoneId}_lv${mapEditorLevel}.${ext}`;
+      const relPath = `images/rpg/tilesets/${fname}`;
+      if (tilesetsDirHandle) {
+        const fh = await tilesetsDirHandle.getFileHandle(fname, { create: true });
+        const w = await fh.createWritable();
+        await w.write(f);
+        await w.close();
+      } else {
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(f); a.download = fname; a.click();
+      }
+      const blobUrl = URL.createObjectURL(f);
+      const img = new Image();
+      img.onload = async () => {
+        zoneBgImgCache.set(relPath, img);
+        localPngCache.set(fname, img);
+        localPngCache.set(relPath, img);
+        let minX = 0, minY = 0;
+        if (rooms.length) {
+          minX = Math.min(...rooms.map(r => r.x)) - 240;
+          minY = Math.min(...rooms.map(r => r.y)) - 240;
+        }
+        if (!manifest.zoneBackgrounds) manifest.zoneBackgrounds = {};
+        const key = String(mapEditorZoneId);
+        const existingSpec = manifest.zoneBackgrounds[key]?.image || "";
+        const lvlMap = new Map();
+        if (existingSpec) {
+          let cL = 0;
+          for (const part of existingSpec.split(";")) {
+            const s = part.split("#");
+            if (s.length === 2) { cL = parseInt(s[0], 10); lvlMap.set(cL, s[1]); }
+            else { lvlMap.set(cL, s[0]); }
+            cL++;
+          }
+        }
+        lvlMap.set(mapEditorLevel, relPath);
+        const newSpec = [...lvlMap.entries()].sort((a, b) => a[0] - b[0]).map(([l, u]) => `${l}#${u}`).join(";");
+        manifest.zoneBackgrounds[key] = {
+          image: newSpec,
+          imageOffset: { x: Math.round(minX), y: Math.round(minY) }
+        };
+        await autoSaveManifest(true);
+        showToast(`Sfondo ${fname} salvato${tilesetsDirHandle ? " + tilesets.json aggiornato" : ""}! Usa "Allinea sfondo col mouse" per rifinire X/Y.`);
+        renderMapEditor();
+      };
+      img.src = blobUrl;
+    };
+  }
+}
+
 function switchTab(tab) {
   currentTab = tab;
-  ["inspect", "packs", "studio", "zones"].forEach(t => {
+  ["inspect", "packs", "studio", "map", "zones"].forEach(t => {
     $("tab" + t[0].toUpperCase() + t.slice(1)).classList.toggle("active", t === tab);
     $(t + "Toolbar").style.display = t === tab ? "flex" : "none";
   });
   if (tab === "inspect") renderInspector();
   else if (tab === "packs") renderPacks();
   else if (tab === "studio") renderStudio();
+  else if (tab === "map") renderMapEditor();
   else renderZones();
 }
 
@@ -2814,8 +3846,29 @@ function escapeAttr(s) { return escapeHtml(s).replace(/"/g,"&quot;"); }
 
 $("tabInspect").onclick = () => switchTab("inspect");
 $("tabPacks").onclick = () => switchTab("packs");
-$("tabStudio").onclick = () => switchTab("studio");
+$("tabStudio").onclick = () => { studioTargetRoom = null; switchTab("studio"); };
+$("tabMap").onclick = () => switchTab("map");
 $("tabZones").onclick = () => switchTab("zones");
+
+$("mapZoneSel").onchange = () => {
+  mapEditorZoneId = Number($("mapZoneSel").value);
+  mapEditorSelectedRoom = null;
+  mapEditorNeedsFit = true;
+  renderMapEditor();
+};
+$("mapLevelSel").onchange = () => {
+  mapEditorLevel = Number($("mapLevelSel").value);
+  mapEditorSelectedRoom = null;
+  mapEditorNeedsFit = true;
+  renderMapEditor();
+};
+$("mapModeSel").onchange = () => {
+  mapEditorMode = $("mapModeSel").value;
+  renderMapEditor();
+};
+$("btnMapZoomIn").onclick = () => { mapEditorScale = Math.min(3.5, mapEditorScale * 1.25); renderMapEditor(); };
+$("btnMapZoomOut").onclick = () => { mapEditorScale = Math.max(0.2, mapEditorScale * 0.8); renderMapEditor(); };
+$("btnMapFit").onclick = () => { mapEditorNeedsFit = true; renderMapEditor(); };
 
 $("inspectPackSel").onchange = () => { selectedPackId = $("inspectPackSel").value; $("studioPackSel").value = selectedPackId; renderInspector(); };
 $("inspectVarSel").onchange = () => { inspectVariant = Number($("inspectVarSel").value); renderInspector(); };
@@ -2967,7 +4020,7 @@ $("btnExportZip").onclick = async () => {
   const seenNames = new Set();
   for (const [key, img] of localPngCache.entries()) {
     const fname = basenameOf(key);
-    if (!/\.png$/i.test(fname) || seenNames.has(fname)) continue;
+    if (!/\.(?:png|jpe?g|webp)$/i.test(fname) || seenNames.has(fname)) continue;
     seenNames.add(fname);
     try {
       const res = await fetch(img.src);
@@ -3023,6 +4076,7 @@ function preloadManifestPngsFromServer() {
     refreshTimer = setTimeout(() => {
       if (currentTab === "inspect") renderInspector();
       else if (currentTab === "studio") { studioInitialized = false; renderStudio(); }
+      else if (currentTab === "map") renderMapEditor();
     }, 120);
   };
   for (const relPath of urls) {
@@ -3032,7 +4086,6 @@ function preloadManifestPngsFromServer() {
     const tryIdx = (idx) => {
       if (idx >= candidates.length) return;
       const img = new Image();
-      img.crossOrigin = "anonymous";
       img.onload = () => {
         localPngCache.set(fname, img);
         localPngCache.set(relPath, img);
@@ -3045,10 +4098,27 @@ function preloadManifestPngsFromServer() {
   }
 }
 
+async function autoPreloadMapperDataFromServer() {
+  if (loadedMapperDb) return;
+  for (const url of ["mapperData.json", "http://localhost:6060/mapperData.json"]) {
+    try {
+      const res = await fetch(url);
+      if (!res.ok) continue;
+      const db = await res.json();
+      if (db && db.rooms) {
+        await loadMapperDbObject(db);
+        if (currentTab === "map") renderMapEditor();
+        return;
+      }
+    } catch {}
+  }
+}
+
 populatePackSelects();
 updateStats();
 switchTab("inspect");
 preloadManifestPngsFromServer();
+autoPreloadMapperDataFromServer();
 </script>
 </body>
 </html>

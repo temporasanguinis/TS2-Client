@@ -375,15 +375,34 @@ export class MenuBar {
             $("#windowList").append("<li>&lt;nessuna&gt;</li>");
             return;
         }
+        let hasClosed = false;
+        let self = this;
         for (const iterator of windows) {
             if (iterator == "Mapper") continue;
-            let li = $("<li class='jqx-item jqx-menu-item jqx-rc-all' role='menuitem'>" + iterator + "</li>");
-            let self = this;
+            const wDef = this.windowManager?.windows?.get(iterator);
+            const isVis = wDef ? !!wDef.data.visible : true;
+            if (!isVis) hasClosed = true;
+            const label = (wDef && wDef.data.displayTitle)
+                ? wDef.data.displayTitle
+                : (WindowManager.getDefaultTitle(iterator));
+            const tip = WindowManager.getDefaultTooltip(iterator);
+            const dot = isVis
+                ? "<span style='color:#4ade80;margin-right:6px;' title='Aperta'>&#9679;</span>"
+                : "<span style='color:#94a3b8;margin-right:6px;' title='Chiusa — clicca per riaprire'>&#9675;</span>";
+            let li = $("<li class='jqx-item jqx-menu-item jqx-rc-all' role='menuitem'" + (tip ? " title='" + tip.replace(/'/g, "&#39;") + "'" : "") + ">" + dot + label + (isVis ? "" : " <span style='opacity:0.65;font-size:11px;'>(chiusa)</span>") + "</li>");
             li.on("click", () => {
                 self.windowManager.show(iterator);
                 (<any>$("#menuBar")).jqxMenu('closeItem',"finestre")
             });
             $("#windowList").append(li);
+        }
+        if (hasClosed) {
+            let liAll = $("<li class='jqx-item jqx-menu-item jqx-rc-all' role='menuitem' style='border-top:1px solid rgba(255,255,255,0.12);margin-top:3px;padding-top:4px;color:#fbbf24;'>&#8635; Riapri tutte le chiuse</li>");
+            liAll.on("click", () => {
+                self.windowManager.reopenAllClosed();
+                (<any>$("#menuBar")).jqxMenu('closeItem',"finestre")
+            });
+            $("#windowList").append(liAll);
         }
     }
 

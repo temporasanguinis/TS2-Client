@@ -154,14 +154,19 @@ export class MapperDrawing {
     cachedImgUrl: string;
     cachedImgOffsetX: number = 0;
     cachedImgOffsetY: number = 0;
+    cachedImgScale: number = 1;
     public customZoneImage():HTMLImageElement {
         if (this.zoneId && this.drawZoneImages) {
             const z = this.mapper.idToZone.get(this.zoneId)
-            const imgurl = z?.image||null;
+            const manifestBg = !z?.image ? this.rpgRenderer?.getZoneBackground(this.zoneId) : null;
+            const imgurl = z?.image || manifestBg?.image || null;
+            const offset = z?.image ? z.imageOffset : manifestBg?.imageOffset;
+            const imgScale = !z?.image && manifestBg && typeof manifestBg.imageScale === "number" && manifestBg.imageScale > 0 ? manifestBg.imageScale : 1;
             if (imgurl && imgurl != this.cachedImgUrl) {
                 this.setZoneImage(imgurl);
-                this.cachedImgOffsetX = z.imageOffset?.x ?? 0
-                this.cachedImgOffsetY = z.imageOffset?.y ?? 0
+                this.cachedImgOffsetX = offset?.x ?? 0
+                this.cachedImgOffsetY = offset?.y ?? 0
+                this.cachedImgScale = imgScale;
                 let img = this.cachedImg.get(this.level) ?? this.cachedImg.get(0)
                 if (!img) {
                     let imgs = MapperDrawing.zoneImages.get(imgurl)
@@ -169,9 +174,15 @@ export class MapperDrawing {
                 }
                 return img
             } else if (imgurl && imgurl == this.cachedImgUrl && this.cachedImg.size) {
+                if (offset) {
+                    this.cachedImgOffsetX = offset.x ?? 0;
+                    this.cachedImgOffsetY = offset.y ?? 0;
+                }
+                this.cachedImgScale = imgScale;
                 return this.cachedImg.get(this.level) ?? this.cachedImg.get(0)
             } else {
                 this.cachedImgUrl = null
+                this.cachedImgScale = 1
                 this.cachedImg.clear()
                 return null
             }
@@ -245,6 +256,7 @@ export class MapperDrawing {
     mapStyle: MapStyle = "auto";
     rpgTileset: string = "auto";
     rpgHighContrast: boolean = true;
+    rpgAutoTile: boolean = false;
     private rpgRenderer: MapperTilesetRenderer;
     private onTokensChanged = () => { this.rpgRenderer?.clearCache(); this.forcePaint = true; };
     themeDark: boolean = $("body").hasClass("dark");
@@ -424,6 +436,7 @@ export class MapperDrawing {
         this.mapStyle = this.mapperOptions.mapStyle ?? "auto";
         this.rpgTileset = this.mapperOptions.rpgTileset ?? "auto";
         this.rpgHighContrast = this.mapperOptions.rpgHighContrast ?? true;
+        this.rpgAutoTile = this.mapperOptions.rpgAutoTile ?? false;
         this.rpgRenderer?.clearCache();
     }
     clear() {
@@ -1297,8 +1310,9 @@ export class MapperDrawing {
         
         let img:HTMLImageElement;
         if ((img = this.customZoneImage()) && img.complete && img.width && img.height) {
-            let w = img.width * this.scale
-            let h = img.height * this.scale
+            const bgScale = this.cachedImgScale || 1;
+            let w = img.width * this.scale * bgScale
+            let h = img.height * this.scale * bgScale
             let x = -w/2
             let y = -h/2
             const p = {
@@ -2703,7 +2717,22 @@ export class MapperDrawing {
         if (isRpgTiles) {
             const currentZone = this.zoneId ? this.mapper.idToZone.get(this.zoneId) : null;
             const pack = this.rpgRenderer.resolvePackForZone(currentZone, this.rpgTileset);
-            this.rpgRenderer.drawRoomTile(ctx, rect, room, scale, pack, this.shouldDrawWalls(), this.selectedExit, this.selectedReverseExit, this.rpgHighContrast);
+            let sameTypeNeighbors: { n?: boolean; s?: boolean; e?: boolean; w?: boolean } | null = null;
+            if (this.rpgAutoTile) {
+                const rt = room.type ?? RoomType.Inside;
+                const isSame = (ex?: RoomExit) => {
+                    if (!ex || !ex.to_room || ex.to_room === room.id || ex.type !== ExitType.Normal) return false;
+                    const dst = this.mapper.idToRoom.get(ex.to_room);
+                    return !!dst && dst.zone_id === room.zone_id && dst.z === room.z && (dst.type ?? RoomType.Inside) === rt;
+                };
+                sameTypeNeighbors = {
+                    n: isSame(room.exits.n),
+                    s: isSame(room.exits.s),
+                    e: isSame(room.exits.e),
+                    w: isSame(room.exits.w),
+                };
+            }
+            this.rpgRenderer.drawRoomTile(ctx, rect, room, scale, pack, this.shouldDrawWalls(), this.selectedExit, this.selectedReverseExit, this.rpgHighContrast, sameTypeNeighbors);
         } else {
             const key = this.roomHash(room);
             if (!this.$drawCache[key]) return;

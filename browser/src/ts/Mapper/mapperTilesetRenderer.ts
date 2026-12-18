@@ -43,11 +43,19 @@ export interface TilesetPackConfig {
     tiles?: { [roomTypeKey: string]: string | string[] };
 }
 
+export interface ZoneBackgroundConfig {
+    image: string;
+    imageOffset?: { x: number; y: number };
+    imageScale?: number;
+}
+
 export interface TilesetManifest {
     version?: number;
     defaultPack?: string;
     packs: { [packId: string]: TilesetPackConfig };
     zoneTilesets?: { [zoneKey: string]: string };
+    roomTiles?: { [roomIdOrVnum: string]: string };
+    zoneBackgrounds?: { [zoneKey: string]: ZoneBackgroundConfig };
 }
 
 interface ResolvedPack {
@@ -359,6 +367,22 @@ export class MapperTilesetRenderer {
             id,
             label: packs[id].label || id,
         }));
+    }
+
+    public getRoomTileOverride(room: Room): string | null {
+        MapperTilesetRenderer.ensureManifestLoaded();
+        const map = MapperTilesetRenderer.manifest.roomTiles;
+        if (!map || !room) return null;
+        if (room.vnum != null && map[String(room.vnum)]) return map[String(room.vnum)];
+        if (map[String(room.id)]) return map[String(room.id)];
+        return null;
+    }
+
+    public getZoneBackground(zoneId: number): ZoneBackgroundConfig | null {
+        MapperTilesetRenderer.ensureManifestLoaded();
+        const bgs = MapperTilesetRenderer.manifest.zoneBackgrounds;
+        if (!bgs || !zoneId) return null;
+        return bgs[String(zoneId)] || null;
     }
 
     public resolvePackForZone(zone: Zone | null | undefined, overridePack?: string): ResolvedPack {
@@ -680,7 +704,8 @@ export class MapperTilesetRenderer {
         drawWalls: boolean,
         selectedExit: RoomExit | null,
         selectedReverseExit: RoomExit | null,
-        highContrast: boolean = true
+        highContrast: boolean = true,
+        sameTypeNeighbors: { n?: boolean; s?: boolean; e?: boolean; w?: boolean } | null = null
     ) {
         const tilePx = Math.max(12, Math.ceil(32 * scale));
         const scaleKey = String(tilePx);
@@ -690,15 +715,19 @@ export class MapperTilesetRenderer {
             this.lastPackId = pack.id;
         }
 
+        const roomOverride = this.getRoomTileOverride(room) || "";
         const variant = hashInt(room.id) % 5;
         const rType = room.type ?? RoomType.Inside;
         const exitsMask = this.buildExitsKey(room, selectedExit, selectedReverseExit);
         const colorKey = room.color && room.color !== "rgb(255,255,255)" ? room.color : "";
-        const cacheKey = `${pack.id}|${scaleKey}|${rType}|${variant}|${drawWalls ? 1 : 0}|${exitsMask}|${colorKey}|${room.teleport ? 1 : 0}|${highContrast ? 1 : 0}`;
+        const autoMask = sameTypeNeighbors && this.isAutoTileableOutdoor(rType)
+            ? `${sameTypeNeighbors.n ? 1 : 0}${sameTypeNeighbors.s ? 1 : 0}${sameTypeNeighbors.e ? 1 : 0}${sameTypeNeighbors.w ? 1 : 0}`
+            : "";
+        const cacheKey = `${pack.id}|${scaleKey}|${rType}|${variant}|${drawWalls ? 1 : 0}|${exitsMask}|${colorKey}|${room.teleport ? 1 : 0}|${highContrast ? 1 : 0}|${roomOverride}|${autoMask}`;
 
         let tileCanvas = this.tileCache.get(cacheKey);
         if (!tileCanvas) {
-            tileCanvas = this.renderTileToCanvas(tilePx, scale, room, rType, variant, pack, drawWalls, selectedExit, selectedReverseExit, highContrast);
+            tileCanvas = this.renderTileToCanvas(tilePx, scale, room, rType, variant, pack, drawWalls, selectedExit, selectedReverseExit, highContrast, autoMask ? sameTypeNeighbors : null);
             if (this.tileCache.size > 450) {
                 this.tileCache.clear();
             }
@@ -736,6 +765,20 @@ export class MapperTilesetRenderer {
         return out;
     }
 
+    private isAutoTileableOutdoor(rType: RoomType): boolean {
+        return (
+            rType === RoomType.Forest ||
+            rType === RoomType.Field ||
+            rType === RoomType.Water ||
+            rType === RoomType.Underwater ||
+            rType === RoomType.Desert ||
+            rType === RoomType.Hills ||
+            rType === RoomType.Mountain ||
+            rType === RoomType.Path ||
+            rType === RoomType.Air
+        );
+    }
+
     private renderTileToCanvas(
         size: number,
         scale: number,
@@ -746,7 +789,8 @@ export class MapperTilesetRenderer {
         drawWalls: boolean,
         selectedExit: RoomExit | null,
         selectedReverseExit: RoomExit | null,
-        highContrast: boolean
+        highContrast: boolean,
+        autoJoin: { n?: boolean; s?: boolean; e?: boolean; w?: boolean } | null = null
     ): HTMLCanvasElement {
         const c = document.createElement("canvas");
         c.width = size;
@@ -760,8 +804,8 @@ export class MapperTilesetRenderer {
         const inner = size - m * 2;
         const rad = 2.2 * s;
 
-        // 0. Draw unmistakable cardinal & diagonal exit bridges across the outer gutter
-        this.drawCardinalExitBridges(g, size, s, m, room, pack, selectedExit, selectedReverseExit);
+        // 0. Draw unmistakable cardinal & diagonal exit bridges (or soft seamless outdoor joins when autoJoin is active)
+        this.drawCardinalExitBridges(g, size, s, m, room, rType, pack, selectedExit, selectedReverseExit, autoJoin);
         this.drawDiagonalExits(g, s, room, pack, selectedExit, selectedReverseExit);
 
         // 1. Subtle drop shadow under the tabletop terrain tile
@@ -776,20 +820,68 @@ export class MapperTilesetRenderer {
         this.roundRectPath(g, m, m, inner, inner, rad);
         g.clip();
 
-        const typeName = ROOM_TYPE_KEYS[rType] || "inside";
-        const pngList = pack.tiles[typeName] || pack.tiles[String(rType)];
+        const roomOverride = this.getRoomTileOverride(room);
+        let effPack = pack;
+        let effType = rType;
+        let effVariant = variant;
         let drewCustomPng = false;
-        if (pngList && pngList.length > 0) {
-            const url = pngList[variant % pngList.length];
-            const img = this.getImage(url);
-            if (img) {
-                g.drawImage(img, m, m, inner, inner);
-                drewCustomPng = true;
+        let forceProcedural = false;
+
+        if (roomOverride) {
+            if (roomOverride.startsWith("pack:")) {
+                // Cross-pack room override: "pack:<packId>:<roomTypeKey>:<variant>"
+                const parts = roomOverride.slice(5).split(":");
+                const targetPackId = parts[0];
+                if (targetPackId && MapperTilesetRenderer.manifest.packs[targetPackId]) {
+                    effPack = MapperTilesetRenderer.getResolvedPack(targetPackId);
+                }
+                if (parts[1]) {
+                    const matchedEntry = Object.entries(ROOM_TYPE_KEYS).find(([, k]) => k === parts[1].toLowerCase());
+                    if (matchedEntry) effType = Number(matchedEntry[0]) as RoomType;
+                }
+                if (parts[2] !== undefined) {
+                    const vNum = parseInt(parts[2], 10);
+                    if (!isNaN(vNum) && vNum >= 0) effVariant = vNum;
+                }
+            } else if (roomOverride.startsWith("variant:")) {
+                const vNum = parseInt(roomOverride.slice(8), 10);
+                if (!isNaN(vNum) && vNum >= 0) effVariant = vNum;
+            } else if (roomOverride.startsWith("procedural:")) {
+                forceProcedural = true;
+                const parts = roomOverride.slice(11).split(":");
+                if (parts.length === 2) {
+                    const matchedEntry = Object.entries(ROOM_TYPE_KEYS).find(([, k]) => k === parts[0].toLowerCase());
+                    if (matchedEntry) effType = Number(matchedEntry[0]) as RoomType;
+                    const vNum = parseInt(parts[1], 10);
+                    if (!isNaN(vNum) && vNum >= 0) effVariant = vNum;
+                } else {
+                    const vNum = parseInt(parts[0], 10);
+                    if (!isNaN(vNum) && vNum >= 0) effVariant = vNum;
+                }
+            } else {
+                const img = this.getImage(roomOverride);
+                if (img) {
+                    g.drawImage(img, m, m, inner, inner);
+                    drewCustomPng = true;
+                }
+            }
+        }
+
+        if (!drewCustomPng && !forceProcedural) {
+            const typeName = ROOM_TYPE_KEYS[effType] || "inside";
+            const pngList = effPack.tiles[typeName] || effPack.tiles[String(effType)];
+            if (pngList && pngList.length > 0) {
+                const url = pngList[effVariant % pngList.length];
+                const img = this.getImage(url);
+                if (img) {
+                    g.drawImage(img, m, m, inner, inner);
+                    drewCustomPng = true;
+                }
             }
         }
 
         if (!drewCustomPng) {
-            this.drawProceduralTerrain(g, size, s, room, rType, variant, pack);
+            this.drawProceduralTerrain(g, size, s, room, effType, effVariant, effPack);
         }
 
         // 3. Explicit custom room.color glaze (preserves manual colors like timed DT red, special yellow, or dark/light tiles)
@@ -858,17 +950,83 @@ export class MapperTilesetRenderer {
         s: number,
         m: number,
         room: Room,
+        rType: RoomType,
         pack: ResolvedPack,
         selEx: RoomExit | null,
-        selRev: RoomExit | null
+        selRev: RoomExit | null,
+        autoJoin: { n?: boolean; s?: boolean; e?: boolean; w?: boolean } | null = null
     ) {
         const bw = 6.8 * s;
         const half = bw / 2;
         const cx = size / 2;
         const cy = size / 2;
-        const drawBridge = (x: number, y: number, w: number, h: number, horiz: boolean, ex: RoomExit | undefined) => {
+        const inner = size - m * 2;
+
+        const getOutdoorFill = (): { base: string; accent: string } => {
+            switch (rType) {
+                case RoomType.Forest: return { base: pack.grass, accent: pack.forestCanopy };
+                case RoomType.Field:
+                case RoomType.Hills: return { base: pack.grass, accent: pack.grassAccent };
+                case RoomType.Water: return { base: pack.water, accent: pack.waterAccent };
+                case RoomType.Underwater: return { base: pack.lavaWater ? pack.water : "#0f2e45", accent: pack.waterAccent };
+                case RoomType.Desert: return { base: pack.sand, accent: "rgba(255,240,195,0.28)" };
+                case RoomType.Mountain: return { base: pack.stoneDark, accent: pack.wallTop };
+                case RoomType.Path: return { base: pack.grass, accent: pack.path };
+                case RoomType.Air: return { base: "#325075", accent: "rgba(235,246,255,0.35)" };
+                default: return { base: pack.stone, accent: pack.bridgeColor };
+            }
+        };
+
+        const drawSoftJoin = (dir: "n" | "s" | "e" | "w") => {
+            const { base, accent } = getOutdoorFill();
+            const span = inner - 2 * s;
+            const depth = m + 2.4 * s;
+            g.save();
+            g.fillStyle = base;
+            if (dir === "n") g.fillRect(m + s, 0, span, depth);
+            else if (dir === "s") g.fillRect(m + s, size - depth, span, depth);
+            else if (dir === "w") g.fillRect(0, m + s, depth, span);
+            else g.fillRect(size - depth, m + s, depth, span);
+
+            // Subtle matching organic detail bridging the seam
+            g.fillStyle = accent;
+            g.globalAlpha = rType === RoomType.Forest ? 0.85 : 0.45;
+            if (rType === RoomType.Forest) {
+                const pts = dir === "n" ? [[m + 4 * s, m * 0.6], [size - m - 4 * s, m * 0.6]]
+                    : dir === "s" ? [[m + 4 * s, size - m * 0.6], [size - m - 4 * s, size - m * 0.6]]
+                    : dir === "w" ? [[m * 0.6, m + 4 * s], [m * 0.6, size - m - 4 * s]]
+                    : [[size - m * 0.6, m + 4 * s], [size - m * 0.6, size - m - 4 * s]];
+                for (const [px, py] of pts) {
+                    g.beginPath(); g.arc(px, py, 2.8 * s, 0, Math.PI * 2); g.fill();
+                }
+            } else if (rType === RoomType.Path) {
+                if (dir === "n") g.fillRect(cx - 3.6 * s, 0, 7.2 * s, depth);
+                else if (dir === "s") g.fillRect(cx - 3.6 * s, size - depth, 7.2 * s, depth);
+                else if (dir === "w") g.fillRect(0, cy - 3.6 * s, depth, 7.2 * s);
+                else g.fillRect(size - depth, cy - 3.6 * s, depth, 7.2 * s);
+            } else {
+                g.strokeStyle = accent;
+                g.lineWidth = Math.max(1, 0.9 * s);
+                g.beginPath();
+                if (dir === "n" || dir === "s") {
+                    const y = dir === "n" ? m * 0.55 : size - m * 0.55;
+                    g.moveTo(m + 4 * s, y); g.lineTo(size - m - 4 * s, y);
+                } else {
+                    const x = dir === "w" ? m * 0.55 : size - m * 0.55;
+                    g.moveTo(x, m + 4 * s); g.lineTo(x, size - m - 4 * s);
+                }
+                g.stroke();
+            }
+            g.restore();
+        };
+
+        const drawBridge = (dir: "n" | "s" | "e" | "w", x: number, y: number, w: number, h: number, horiz: boolean, ex: RoomExit | undefined) => {
             if (!this.hasExit(ex, room)) return;
             const isSel = ex === selEx || ex === selRev;
+            if (!isSel && autoJoin && autoJoin[dir]) {
+                drawSoftJoin(dir);
+                return;
+            }
             g.save();
             // Dark casing for sharp silhouette over dark background
             g.fillStyle = "#080605";
@@ -886,10 +1044,10 @@ export class MapperTilesetRenderer {
             g.restore();
         };
 
-        drawBridge(cx - half, 0, bw, m + 1.4 * s, false, room.exits.n);
-        drawBridge(cx - half, size - m - 1.4 * s, bw, m + 1.4 * s, false, room.exits.s);
-        drawBridge(0, cy - half, m + 1.4 * s, bw, true, room.exits.w);
-        drawBridge(size - m - 1.4 * s, cy - half, m + 1.4 * s, bw, true, room.exits.e);
+        drawBridge("n", cx - half, 0, bw, m + 1.4 * s, false, room.exits.n);
+        drawBridge("s", cx - half, size - m - 1.4 * s, bw, m + 1.4 * s, false, room.exits.s);
+        drawBridge("w", 0, cy - half, m + 1.4 * s, bw, true, room.exits.w);
+        drawBridge("e", size - m - 1.4 * s, cy - half, m + 1.4 * s, bw, true, room.exits.e);
     }
 
     private drawTileBezel(g: CanvasRenderingContext2D, size: number, s: number, m: number, room: Room, pack: ResolvedPack) {

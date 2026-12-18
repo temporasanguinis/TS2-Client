@@ -293,6 +293,7 @@ export class MapperWindow implements IBaseWindow {
                                         <li class='custom' data-option-type="mapper" data-option-name="style-rpg-tiles">RPG Top-Down (Tiles)</li>
                                         <li type='separator'></li>
                                         <li class='custom' data-option-type="mapper" data-option-name="toggle-rpg-contrast">Simboli RPG: Alto contrasto / Morbido</li>
+                                        <li class='custom' data-option-type="mapper" data-option-name="toggle-rpg-autotile">Bordi morbidi terreni esterni (Auto-tiling)</li>
                                         <li class='custom' data-option-type="mapper" data-option-name="reload-tilesets">Ricarica Tileset (tilesets.json)</li>
                                     </ul>
                                 </li>
@@ -917,6 +918,17 @@ export class MapperWindow implements IBaseWindow {
                             this.drawing.refresh();
                         }
                         Notification.Show(next ? "Simboli RPG: Alto contrasto (consigliato)" : "Simboli RPG: Stile morbido integrato", false, false, 2000);
+                        break;
+                    }
+                    case "toggle-rpg-autotile": {
+                        const cur = this.mapper.getOptions().rpgAutoTile ?? false;
+                        const next = !cur;
+                        this.mapper.getOptions().rpgAutoTile = next;
+                        this.mapper.saveOptions();
+                        if (this.drawing) {
+                            this.drawing.refresh();
+                        }
+                        Notification.Show(next ? "Auto-tiling terreni esterni: Attivo" : "Auto-tiling terreni esterni: Disattivo (bordi netti)", false, false, 2200);
                         break;
                     }
                     case "reload-tilesets": {

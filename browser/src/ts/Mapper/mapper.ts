@@ -45,6 +45,7 @@ export interface MapperOptions {
     mapStyle?: MapStyle;
     rpgTileset?: string;
     rpgHighContrast?: boolean;
+    rpgAutoTile?: boolean;
 };
 
 export interface Zone {

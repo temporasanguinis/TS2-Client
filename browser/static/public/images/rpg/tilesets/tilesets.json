@@ -743,5 +743,9 @@
     "222": "cavern",
     "223": "castle",
     "224": "castle"
+  },
+  "zoneBackgrounds": {},
+  "roomTiles": {
+    "3025": "pack:default:city:0"
   }
 }
