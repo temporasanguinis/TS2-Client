@@ -41,6 +41,12 @@ export class ProfilesWindow {
                 <div style="display:flex;">
                     <select class="winProfiles-profiles"></select>
                 </div>
+                <div style="display:flex;align-items:center;gap:6px;margin:6px 2px 2px;font-size:12px;">
+                    <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;user-select:none;" title="Attiva un'interfaccia grafica opzionale per accesso, menu e creazione personaggio (se supportata da tema/script)">
+                        <input type="checkbox" class="winProfiles-graphicalLogin" />
+                        <span>Menu grafico di accesso</span>
+                    </label>
+                </div>
                 <div>
                     <button title="Crea profilo" class="winProfiles-crea greenbutton">✚</button>
                     <button title="Cancella selezionato" class="winProfiles-elimina redbutton">&#10006;</button>
@@ -81,10 +87,18 @@ export class ProfilesWindow {
         
         $(this.connectButton).text(connectText);
 
+        const chkGraphicalLogin = win.getElementsByClassName("winProfiles-graphicalLogin")[0] as HTMLInputElement;
+        if (chkGraphicalLogin) {
+            chkGraphicalLogin.checked = localStorage.getItem("graphical_login_ui") === "true";
+            chkGraphicalLogin.addEventListener("change", () => {
+                localStorage.setItem("graphical_login_ui", chkGraphicalLogin.checked ? "true" : "false");
+            });
+        }
+
         const left = ($(window).width()-340)/2;
-        const top = ($(window).height()-150)/2 - 150;
+        const top = ($(window).height()-178)/2 - 150;
         
-        (<any>this.$win).jqxWindow({width: 340, height: 150, showCollapseButton: true, position: {x: left, y: top}});
+        (<any>this.$win).jqxWindow({width: 340, height: 178, showCollapseButton: true, position: {x: left, y: top}});
         $(this.createButton).click(this.handleNew.bind(this));
         $(this.offlineButton).click(this.handleOfflineButtonClick.bind(this));
         $(this.connectButton).click(() => setTimeout(()=>this.handleConnectButtonClick(),1));

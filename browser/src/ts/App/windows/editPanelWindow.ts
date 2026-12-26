@@ -32,6 +32,7 @@ export class EditPanelWindow {
     private $ui_color: JQuery;
     private $ui_backcolor: JQuery;
     private $ui_css: JQuery;
+    private $ui_cssClass: JQuery;
     
     private $ui_stack: JQuery;
     private $ui_position: JQuery;
@@ -104,6 +105,7 @@ export class EditPanelWindow {
                                                     <option value="1">Pannello</option>
                                                     <option value="2">Ancora finestra</option>
                                                     <option value="3">Pulsante a discesa</option>
+                                                    <option value="4">Schede (Tabs)</option>
                                                 </select>
                                             </td>
                                         </tr>
@@ -173,6 +175,14 @@ export class EditPanelWindow {
                                             </td>
                                             <td style="display:flex;">
                                                 <input class="ui-css" type="text" style="flex:1;">
+                                            </td>
+                                        </tr>
+                                        <tr title="Classi CSS opzionali separate da spazio (usate dai temi, es. rpg-slot rpg-icon-slash)">
+                                            <td class="editpanel-firsttd">
+                                                Classi CSS
+                                            </td>
+                                            <td style="display:flex;">
+                                                <input class="ui-cssClass" type="text" style="flex:1;">
                                             </td>
                                         </tr>
                                     </table>
@@ -498,6 +508,7 @@ export class EditPanelWindow {
             [((v:JQuery) => this.$ui_color = v), '.ui-color', 'string', "color"],
             [((v:JQuery) => this.$ui_backcolor = v), '.ui-backcolor', 'string', "background"],
             [((v:JQuery) => this.$ui_css = v), '.ui-css', 'string', "css"],
+            [((v:JQuery) => this.$ui_cssClass = v), '.ui-cssClass', 'string', "cssClass"],
             [((v:JQuery) => this.$ui_position = v), '.ui-position', 'number', "position"],
             [((v:JQuery) => this.$ui_stack = v), '.ui-stack', 'number', "stack"],
             [((v:JQuery) => this.$ui_x = v), '.ui-x', 'number', "x"],
@@ -700,6 +711,9 @@ export class EditPanelWindow {
             case ControlType.DropDownButton:
                 (<any>this.$win).jqxWindow("setTitle","Modifica elemento UI (Pulsante a discesa)")
                 break
+            case ControlType.Tabs:
+                (<any>this.$win).jqxWindow("setTitle","Modifica elemento UI (Schede / Tabs)")
+                break
             default:
                 (<any>this.$win).jqxWindow("setTitle","Modifica elemento UI")
         }
@@ -732,6 +746,10 @@ export class EditPanelWindow {
                 case ControlType.DropDownButton:
                     type = "Pulsante a discesa";
                     icon = "⏬";
+                    break;
+                case ControlType.Tabs:
+                    type = "Schede (Tabs)";
+                    icon = "📑";
                     break;
                 default:
                     type = "Elemento";

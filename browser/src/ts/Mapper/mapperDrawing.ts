@@ -183,6 +183,7 @@ export class MapperDrawing {
     private _selectedExit: RoomExit;
     private static readonly _defaultRoomFillColorLight = "rgb(220,220,220)";
     private static readonly _defaultRoomFillColorDark = "rgb(155,155,155)";
+    private static readonly _defaultRoomFillColorMedieval = "#efe2c3";
     private static readonly zoneImages:Map<string, Map<number, HTMLImageElement>> = new Map()
     private setZoneImage(imgurl: string) {
         if (!this.drawZoneImages) return
@@ -219,12 +220,16 @@ export class MapperDrawing {
     }
 
     public static get defaultRoomFillColor() {
+        if ($("body").hasClass("theme-medieval")) {
+            return MapperDrawing._defaultRoomFillColorMedieval;
+        }
         return $("body").hasClass("dark") ? MapperDrawing._defaultRoomFillColorDark : MapperDrawing._defaultRoomFillColorLight;
     }
     drawWalls: boolean;
     drawAdjacentLevel: boolean;
     drawRoomType: boolean;
     themeDark: boolean = $("body").hasClass("dark");
+    themeMedieval: boolean = $("body").hasClass("theme-medieval");
     //isDarkBackground: boolean = false;
     defaultLightBackground: string = "#C5BFB1";
     defaultDarkBackground: string = "#156aa7";
@@ -1196,12 +1201,18 @@ export class MapperDrawing {
         if (!canvas || !context) return;
 
         let darkTheme = this.themeDark;
-        if ((this._drawTime==1 || this._drawTime % 30 == 0) && darkTheme != (this.themeDark = $("body").hasClass("dark"))) {
+        let medievalTheme = this.themeMedieval;
+        if ((this._drawTime==1 || this._drawTime % 30 == 0) &&
+            (darkTheme != (this.themeDark = $("body").hasClass("dark")) ||
+             medievalTheme != (this.themeMedieval = $("body").hasClass("theme-medieval")))) {
             // theme change
             this.assignThemeColors();
+            this.$drawCache = {};
+            this.$wallsCache = {};
         }
 
-        context.font = `${this.fontSize || 14}pt ${this.font || 'Tahoma, Arial, Helvetica, sans-serif'}`;
+        const defaultMapFont = this.themeMedieval ? 'Georgia, "Palatino Linotype", serif' : 'Tahoma, Arial, Helvetica, sans-serif';
+        context.font = `${this.fontSize || 14}pt ${this.font || defaultMapFont}`;
         context.lineWidth = (0.6 * this.scale)|0;
 
             
@@ -1232,8 +1243,12 @@ export class MapperDrawing {
         }
 
         context.clearRect(0, 0, canvas.width, canvas.height);
-        context.fillStyle = this.backColor || '#C5BFB1';
+        context.fillStyle = this.backColor || (this.themeMedieval ? '#d7c299' : '#C5BFB1');
         context.fillRect(0, 0, canvas.width, canvas.height);
+
+        if (this.themeMedieval && !forExport && !this.customZoneColor()) {
+            this.drawMedievalParchmentOverlay(context, canvas);
+        }
         
         let img:HTMLImageElement;
         if ((img = this.customZoneImage()) && img.complete && img.width && img.height) {
@@ -1450,7 +1465,74 @@ export class MapperDrawing {
 
         
     }
+    private drawMedievalParchmentOverlay(ctx: CanvasRenderingContext2D, canvas: HTMLCanvasElement) {
+        ctx.save();
+        // Warm aged-parchment radial vignette
+        const cx = canvas.width / 2;
+        const cy = canvas.height / 2;
+        const outerR = Math.max(canvas.width, canvas.height) * 0.72;
+        const grad = ctx.createRadialGradient(cx, cy, outerR * 0.25, cx, cy, outerR);
+        grad.addColorStop(0, "rgba(255, 246, 224, 0.16)");
+        grad.addColorStop(0.7, "rgba(120, 84, 42, 0.08)");
+        grad.addColorStop(1, "rgba(56, 34, 14, 0.34)");
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        // Subtle inner sepia border
+        ctx.strokeStyle = "rgba(86, 56, 26, 0.45)";
+        ctx.lineWidth = 4;
+        ctx.strokeRect(8, 8, canvas.width - 16, canvas.height - 16);
+
+        // Delicate compass rose watermark in bottom-right corner
+        const r = Math.min(canvas.width, canvas.height) * 0.085;
+        if (r >= 22) {
+            const rx = canvas.width - r - 28;
+            const ry = canvas.height - r - 28;
+            ctx.translate(rx, ry);
+            ctx.strokeStyle = "rgba(74, 48, 22, 0.22)";
+            ctx.fillStyle = "rgba(74, 48, 22, 0.2)";
+            ctx.lineWidth = 1.5;
+
+            ctx.beginPath();
+            ctx.arc(0, 0, r * 0.82, 0, Math.PI * 2);
+            ctx.stroke();
+
+            for (let i = 0; i < 4; i++) {
+                ctx.save();
+                ctx.rotate((i * Math.PI) / 2);
+                ctx.beginPath();
+                ctx.moveTo(0, -r);
+                ctx.lineTo(r * 0.18, -r * 0.18);
+                ctx.lineTo(0, 0);
+                ctx.closePath();
+                ctx.fill();
+
+                ctx.beginPath();
+                ctx.moveTo(0, -r);
+                ctx.lineTo(-r * 0.18, -r * 0.18);
+                ctx.lineTo(0, 0);
+                ctx.closePath();
+                ctx.stroke();
+                ctx.restore();
+            }
+
+            ctx.font = `bold ${Math.max(12, Math.round(r * 0.32))}px Georgia, serif`;
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.fillStyle = "rgba(74, 48, 22, 0.32)";
+            ctx.fillText("N", 0, -r - 10);
+        }
+        ctx.restore();
+    }
+
     private async assignThemeColors() {
+        if (this.themeMedieval && !this.isCustomBackground) {
+            this.defaultDarkBackground = "#d7c299";
+            this.defaultDarkForeground = "#3a2512";
+            this.wallColor = "#755533";
+            return;
+        }
+        this.wallColor = "#999999";
         const panelback = $("#window-dock-Mapper").parent().css("backgroundColor")
         const panelFore = $("#window-dock-Mapper").parent().css("color")
         if (!this.isCustomBackground && panelback) {
@@ -2344,7 +2426,21 @@ export class MapperDrawing {
         else if (this.markers.get(room.id))
             this.drawMarker(ctx, x+16*scale, y+16*scale, 4, 'yellow', scale);
         if (!forExport && this.current && room.id == this.current.id) {
-            this.drawMarker(ctx, x+16*scale, y+16*scale, 4, `rgb(0,${50+c},${230-c})`, scale);
+            if (this.themeMedieval) {
+                const pulse = 0.5 + 0.5 * Math.sin(this._drawTime / 8);
+                ctx.save();
+                ctx.beginPath();
+                ctx.arc(x + 16 * scale, y + 16 * scale, (6.2 + pulse * 1.4) * scale, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(207, 161, 79, ${0.28 + pulse * 0.28})`;
+                ctx.fill();
+                ctx.lineWidth = Math.max(1.5, 1.2 * scale);
+                ctx.strokeStyle = "#cfa14f";
+                ctx.stroke();
+                ctx.restore();
+                this.drawMarker(ctx, x+16*scale, y+16*scale, 4, `rgb(${165 + Math.round(pulse * 65)}, 28, 32)`, scale);
+            } else {
+                this.drawMarker(ctx, x+16*scale, y+16*scale, 4, `rgb(0,${50+c},${230-c})`, scale);
+            }
             //console.log("active ", rect.x, rect.y, rect.w, rect.h, room.id)
         }
     }
@@ -2547,7 +2643,7 @@ export class MapperDrawing {
             fill = tx.fillStyle != null;
             let fillWalls = false
             
-            tx.strokeStyle = 'black';
+            tx.strokeStyle = this.themeMedieval ? '#3d2712' : 'black';
             tx.lineWidth = (0.6 * scale)|0;
             if (true || !this.isIndoor(room)) {
                 let img:HTMLImageElement = null;

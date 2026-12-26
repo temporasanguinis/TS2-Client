@@ -53,7 +53,8 @@ export enum ControlType {
     Button,
     Panel,
     Window,
-    DropDownButton
+    DropDownButton,
+    Tabs
 }
 
 export enum Position {
@@ -83,6 +84,7 @@ export interface Control {
     h?:number;
     style?:string;
     css?:string;
+    cssClass?:string;
     color?: string;
     background?:string;
     paneId:string;
@@ -135,19 +137,27 @@ export class LayoutManager {
     
     askingUser: Profile;
     
-    findDockingPositions(window: string):Control[] {
-
-        let ret = []
-        let l = this.getCurrent()
-        if (l && l.panes) for (const p of l.panes) {
-            let dp = (p.items || []).filter(i => i.type == ControlType.Window && (i.content == window || !window));
-            if (dp) {
-                for (const D of dp) {
-                    ret.push(D)   
-                }
+    private collectDockingPositions(items: Control[], window: string, out: Control[]) {
+        if (!items) return;
+        for (const c of items) {
+            if (c.type == ControlType.Window && (c.content == window || !window)) {
+                out.push(c);
+            }
+            if (c.items?.length) {
+                this.collectDockingPositions(c.items, window, out);
             }
         }
-        return ret
+    }
+
+    findDockingPositions(window: string):Control[] {
+        let ret: Control[] = [];
+        let l = this.getCurrent();
+        if (l && l.panes) {
+            for (const p of l.panes) {
+                this.collectDockingPositions(p.items || [], window, ret);
+            }
+        }
+        return ret;
     }
 
     isDockingVisible(c:Control) {
@@ -243,7 +253,9 @@ export class LayoutManager {
             return;
         }
         const ccont = $(".ui-control-content", ui);
-        ccont[0].innerHTML = cont;
+        if (ccont.length && c.type != ControlType.Tabs) {
+            ccont[0].innerHTML = cont;
+        }
         this.ApplyStyles(c);
 
         if (parentControl) {
@@ -260,6 +272,7 @@ export class LayoutManager {
         if (c.gauge) this.checkGauge(c);
         if (c.visible) this.checkVisible(c);
         if (c.blink) this.checkBlink(c);
+        if (c.cssClass && c.cssClass.indexOf("%(") != -1) this.checkCssClass(c, false);
     }
 
     public getCurrent():LayoutDefinition {
@@ -702,19 +715,37 @@ Se ora rispondi No dovrai aggiornare manualmente dalla finestra Disposizione sch
             if (c.id)
                 this.parents.set(c.id, control);
         }
+        else if (c.type == ControlType.Tabs) {
+            control = this.createTabs(c);
+            if (c.id)
+                this.parents.set(c.id, control);
+        }
         else {
             control = this.createPanel(c);
             if (c.id)
                 this.parents.set(c.id, control);
         }
 
+        if (c.id) {
+            control.attr("data-ctrl-id", c.id);
+        }
+        if (c.cssClass && c.cssClass.indexOf("%(") == -1) {
+            control.addClass(c.cssClass);
+        }
         if (c.tooltip) {
             control.attr("title", c.tooltip);
         }
         this.controls.set(c, control);
+        if (c.cssClass && c.cssClass.indexOf("%(") != -1) {
+            this.checkCssClass(c, true);
+        }
 
         if (parent && parentControl) {
-            $(".ui-control-content", parentControl).first().append(control);
+            if (parent.type == ControlType.Tabs) {
+                this.attachTabPage(parent, parentControl, c, control);
+            } else {
+                $(".ui-control-content", parentControl).first().append(control);
+            }
         }
 
         if (c.checkbox) {
@@ -893,8 +924,11 @@ Se ora rispondi No dovrai aggiornare manualmente dalla finestra Disposizione sch
         const max = parseInt(vars[1]);
         const val = parseInt(vars[0]);
         let percent = Math.ceil((val/max)*100);
+        if (isNaN(percent)) percent = 0;
         percent = Math.max(0, Math.min(100, percent));
-        (ui[0] as HTMLElement).style.setProperty("background", `linear-gradient(90deg, ${color} 0 ${percent}%, rgba(0,0,0,0.3) ${percent}% ${percent}%, ${bcolor} ${percent+1}% 100%)`, "important");
+        const el = ui[0] as HTMLElement;
+        el.style.setProperty("--gauge-pct", `${percent}%`);
+        el.style.background = `linear-gradient(90deg, ${color} 0 ${percent}%, rgba(0,0,0,0.3) ${percent}% ${percent}%, ${bcolor} ${percent+1}% 100%)`;
     }
 
     checkVisible(c: Control) {
@@ -1053,12 +1087,85 @@ Se ora rispondi No dovrai aggiornare manualmente dalla finestra Disposizione sch
         });
     }
 
+    checkCssClass(c: Control, parseVariable: boolean = false) {
+        let ui = this.controls.get(c);
+        if (!ui || !c.cssClass) return;
+        const prev = (ui.data("dyn-css-classes") as string) || "";
+        if (prev) ui.removeClass(prev);
+        const resolved = this.resolveTemplate(c, c.cssClass, parseVariable, this.variableStyleChangedMap).trim();
+        if (resolved) ui.addClass(resolved);
+        ui.data("dyn-css-classes", resolved);
+    }
+
     deleteLayout() {
         for (const p of this.defaultPanes) {
             $("#"+p.id).empty();
             $("#"+p.id).attr("style","");
             $("#"+p.id).attr("class","");
         }
+    }
+
+    public createTabs(ctrl: Control): JQuery {
+        let style = "";
+        let cls = "layout-tabs";
+        if (ctrl.color) {
+            style += "color:" + ctrl.color + ";";
+        }
+        if (ctrl.background) {
+            style += "background-color:" + ctrl.background + ";";
+        }
+        if (ctrl.w) {
+            style += "width:" + ctrl.w + "px !important;";
+        }
+        if (ctrl.h) {
+            style += "height:" + ctrl.h + "px !important;";
+        }
+        if (ctrl.position == Position.Fill) {
+            style += "flex: 1;";
+        }
+        if (ctrl.css) {
+            style += ctrl.css + ";";
+        }
+        const el = $(`<div tabindex="-1" class="${cls}" style="${style}"><div class="layout-tabs-header"></div><div class="layout-tabs-body"></div></div>`);
+        return el;
+    }
+
+    private attachTabPage(parent: Control, parentControl: JQuery, child: Control, childControl: JQuery) {
+        const header = parentControl.children(".layout-tabs-header").first();
+        const body = parentControl.children(".layout-tabs-body").first();
+        const tabIndex = header.children(".layout-tab-btn").length;
+        const label = child.content || `Scheda ${tabIndex + 1}`;
+
+        const pageWrap = $(`<div class="layout-tab-page"></div>`);
+        // Clear the label text inside the page wrapper so the tab header owns the title cleanly
+        if (child.type == ControlType.Panel && child.items?.length) {
+            const inner = childControl.children(".ui-control-content").first();
+            if (inner.length && inner[0].firstChild && inner[0].firstChild.nodeType === Node.TEXT_NODE) {
+                inner[0].firstChild.textContent = "";
+            }
+        }
+        pageWrap.append(childControl);
+        body.append(pageWrap);
+
+        const tabBtn = $(`<button type="button" tabindex="-1" class="layout-tab-btn">${label}</button>`);
+        if (child.cssClass && child.cssClass.indexOf("%(") == -1) {
+            tabBtn.addClass(child.cssClass);
+        }
+        if (child.tooltip) {
+            tabBtn.attr("title", child.tooltip);
+        }
+        if (tabIndex === 0) {
+            tabBtn.addClass("active");
+            pageWrap.addClass("active");
+        }
+
+        tabBtn.on("click", () => {
+            header.children(".layout-tab-btn").removeClass("active");
+            body.children(".layout-tab-page").removeClass("active");
+            tabBtn.addClass("active");
+            pageWrap.addClass("active");
+        });
+        header.append(tabBtn);
     }
 
     public createWindow(ctrl:Control):JQuery 
@@ -1388,7 +1495,7 @@ Se ora rispondi No dovrai aggiornare manualmente dalla finestra Disposizione sch
         if (ctrl.color) {
             style+= "color:"+ctrl.color+" !important;";
         }
-        if (ctrl.background) {
+        if (ctrl.background && !ctrl.gauge) {
             style+= "background-color:"+ctrl.background+" !important;";
         }
         if (ctrl.x) {
@@ -1606,7 +1713,7 @@ Se ora rispondi No dovrai aggiornare manualmente dalla finestra Disposizione sch
         }
     }
 
-    replaceExpression = (ctrl:Control, parseVariable:boolean, s:string, sthis:any)=>{
+    replaceExpression = (ctrl:Control, parseVariable:boolean, s:string, sthis:any, targetMap:Map<string, Control[]> = this.variableChangedMap)=>{
         let params = this.splitOutsideBrackets(s, ",");
         if (params.length > 4) {
             EvtScriptEmitPrint.fire({owner:"Layout", message:"Espressione non valida nel template di: " + ctrl.content})
@@ -1653,9 +1760,9 @@ Se ora rispondi No dovrai aggiornare manualmente dalla finestra Disposizione sch
             let vars = this.parseVariables(expression)
             for (const variable of vars) {
                 const realName = variable;
-                if (!this.variableChangedMap.has(realName)) this.variableChangedMap.set(realName, []);
-                if (this.variableChangedMap.get(realName).indexOf(ctrl)==-1)
-                    this.variableChangedMap.get(realName).push(ctrl);
+                if (!targetMap.has(realName)) targetMap.set(realName, []);
+                if (targetMap.get(realName).indexOf(ctrl)==-1)
+                    targetMap.get(realName).push(ctrl);
             }
         }
         if (params.length>2) {
@@ -1679,6 +1786,45 @@ Se ora rispondi No dovrai aggiornare manualmente dalla finestra Disposizione sch
             return (compare ? (compareOP(val,compare)) : val);
         }
     };
+
+    private resolveTemplate(ctrl: Control, template: string, parseVariable: boolean, targetMap: Map<string, Control[]>): string {
+        let content = template || "";
+        let sthis = this.getScriptThis();
+        let varPos = -1;
+        let skip = 0;
+        while ((varPos = content.lastIndexOf("%(")) != -1 ||
+               (varPos = content.lastIndexOf("%var(")) != -1) {
+            skip = content[varPos + 1] == "(" ? 1 : 4;
+            varPos += skip;
+            let openBracket = 0;
+            let endPos = -1;
+            for (let index = varPos; index < content.length; index++) {
+                if (content[index] == "(") openBracket++;
+                if (content[index] == ")") openBracket--;
+                if (openBracket == 0) {
+                    endPos = index;
+                    break;
+                }
+            }
+
+            let replacement = null;
+            if (endPos > -1 && endPos != varPos) {
+                replacement = this.replaceExpression(
+                    ctrl,
+                    parseVariable,
+                    content.substring(varPos + 1, endPos),
+                    sthis,
+                    targetMap
+                );
+            } else {
+                EvtScriptEmitPrint.fire({owner: "Layout", message: "Espressione non valida nel template: " + template});
+                break;
+            }
+            replacement = replacement ?? "";
+            content = content.substring(0, varPos - skip) + replacement + content.substring(endPos + 1);
+        }
+        return content;
+    }
 
     createContent(ctrl: Control, parseVariable:boolean) {
         let content = ctrl.content || "";

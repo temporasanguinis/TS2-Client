@@ -1010,6 +1010,22 @@ div:focus-visible {
     font-family: monospace !important;
 }
 
+.courier-prime {
+    font-family: "Courier Prime", "Courier New", monospace !important;
+}
+
+.victor-mono {
+    font-family: "Victor Mono", "Consolas", monospace !important;
+}
+
+.cutive-mono {
+    font-family: "Cutive Mono", "Courier New", monospace !important;
+}
+
+.jetbrains-mono {
+    font-family: "JetBrains Mono", "Consolas", monospace !important;
+}
+
 .messageboxbuttons {
     padding-top: 5px;
     text-align: center;
@@ -2945,4 +2961,303 @@ code.hljs {
     left: 80%;
     -webkit-animation-delay: 3s, 1.5s;
     animation-delay: 6s, 1.5s;
+}
+
+/* ==========================================================================
+   GENERIC LAYOUT TABS (ControlType.Tabs — theme-agnostic base structure)
+   ========================================================================== */
+.layout-tabs {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-height: 0;
+    box-sizing: border-box;
+}
+
+.layout-tabs-header {
+    display: flex;
+    flex-direction: row;
+    flex: none;
+    gap: 2px;
+    border-bottom: 1px solid rgba(128, 128, 128, 0.4);
+}
+
+.layout-tab-btn {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 3px 6px;
+    margin: 0;
+    border: 1px solid rgba(128, 128, 128, 0.4);
+    border-bottom: none;
+    border-radius: 3px 3px 0 0;
+    background: rgba(0, 0, 0, 0.25);
+    color: inherit;
+    font-size: 10px;
+    cursor: pointer;
+    opacity: 0.72;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.layout-tab-btn:hover {
+    opacity: 0.92;
+}
+
+.layout-tab-btn.active {
+    opacity: 1;
+    font-weight: bold;
+    background: rgba(0, 0, 0, 0.5);
+}
+
+.layout-tabs-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.layout-tab-page {
+    display: none;
+    flex: 1 1 auto;
+    min-height: 0;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.layout-tab-page.active {
+    display: flex;
+    flex-direction: column;
+}
+
+.layout-tab-page > div {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.layout-tab-page > div > .ui-control-content {
+    flex: 1 1 auto;
+    min-height: 0;
+    white-space: normal !important;
+    overflow-y: auto;
+}
+
+/* ==========================================================================
+   GENERIC STATUS / AFFLICTION & COMBAT TRANSITIONS
+   Element-agnostic & theme-agnostic: add/remove these classes on any element
+   (terminal, portrait, panel, button, window) via triggers or variable events.
+   Affliction DoTs run 4 seconds total (2s pulse x 2) and finish cleanly.
+   ========================================================================== */
+@keyframes ts-affliction-bleeding {
+    0%, 100% {
+        box-shadow: inset 0 0 0 0 rgba(210, 20, 28, 0), 0 0 0 0 rgba(210, 20, 28, 0);
+        outline: 2px solid rgba(220, 32, 40, 0);
+        outline-offset: -2px;
+    }
+    50% {
+        box-shadow: inset 0 0 26px 5px rgba(215, 22, 30, 0.72), 0 0 12px 2px rgba(215, 22, 30, 0.65);
+        outline: 2px solid rgba(245, 52, 60, 0.92);
+        outline-offset: -2px;
+    }
+}
+
+@keyframes ts-affliction-burning {
+    0%, 100% {
+        box-shadow: inset 0 0 0 0 rgba(255, 92, 24, 0), 0 0 0 0 rgba(255, 92, 24, 0);
+        outline: 2px solid rgba(255, 118, 36, 0);
+        outline-offset: -2px;
+    }
+    50% {
+        box-shadow: inset 0 0 28px 5px rgba(255, 96, 22, 0.72), 0 0 14px 2px rgba(255, 138, 38, 0.68);
+        outline: 2px solid rgba(255, 166, 56, 0.94);
+        outline-offset: -2px;
+    }
+}
+
+@keyframes ts-affliction-chilled {
+    0%, 100% {
+        box-shadow: inset 0 0 0 0 rgba(96, 214, 255, 0), 0 0 0 0 rgba(96, 214, 255, 0);
+        outline: 2px solid rgba(135, 230, 255, 0);
+        outline-offset: -2px;
+    }
+    50% {
+        box-shadow: inset 0 0 28px 5px rgba(96, 214, 255, 0.68), 0 0 14px 2px rgba(135, 232, 255, 0.62);
+        outline: 2px solid rgba(180, 242, 255, 0.92);
+        outline-offset: -2px;
+    }
+}
+
+@keyframes ts-affliction-shocked {
+    0%, 100% {
+        box-shadow: inset 0 0 0 0 rgba(90, 175, 255, 0), 0 0 0 0 rgba(160, 220, 255, 0);
+        outline: 2px solid rgba(155, 218, 255, 0);
+        outline-offset: -2px;
+    }
+    18% {
+        box-shadow: inset 0 0 24px 4px rgba(105, 185, 255, 0.78), 0 0 14px 2px rgba(170, 225, 255, 0.78);
+        outline: 2px solid rgba(215, 244, 255, 0.96);
+        outline-offset: -2px;
+    }
+    30% {
+        box-shadow: inset 0 0 6px 1px rgba(90, 175, 255, 0.25), 0 0 4px 0 rgba(160, 220, 255, 0.2);
+        outline: 2px solid rgba(155, 218, 255, 0.3);
+        outline-offset: -2px;
+    }
+    46% {
+        box-shadow: inset 0 0 30px 6px rgba(130, 205, 255, 0.85), 0 0 16px 3px rgba(200, 238, 255, 0.85);
+        outline: 2px solid rgba(240, 250, 255, 0.98);
+        outline-offset: -2px;
+    }
+    65% {
+        box-shadow: inset 0 0 10px 2px rgba(85, 165, 255, 0.35), 0 0 6px 1px rgba(135, 205, 255, 0.3);
+        outline: 2px solid rgba(155, 218, 255, 0.45);
+        outline-offset: -2px;
+    }
+}
+
+@keyframes ts-affliction-corroded {
+    0%, 100% {
+        box-shadow: inset 0 0 0 0 rgba(112, 224, 52, 0), 0 0 0 0 rgba(112, 224, 52, 0);
+        outline: 2px solid rgba(136, 235, 68, 0);
+        outline-offset: -2px;
+    }
+    50% {
+        box-shadow: inset 0 0 28px 5px rgba(112, 224, 52, 0.68), 0 0 14px 2px rgba(136, 235, 68, 0.6);
+        outline: 2px solid rgba(172, 252, 92, 0.92);
+        outline-offset: -2px;
+    }
+}
+
+@keyframes ts-affliction-shadowed {
+    0%, 100% {
+        box-shadow: inset 0 0 0 0 rgba(118, 44, 178, 0), 0 0 0 0 rgba(92, 28, 148, 0);
+        outline: 2px solid rgba(148, 72, 215, 0);
+        outline-offset: -2px;
+    }
+    50% {
+        box-shadow: inset 0 0 32px 7px rgba(96, 24, 152, 0.82), 0 0 15px 3px rgba(140, 56, 210, 0.7);
+        outline: 2px solid rgba(182, 108, 245, 0.9);
+        outline-offset: -2px;
+    }
+}
+
+@keyframes ts-combat-heavy-hit {
+    0% {
+        box-shadow: inset 0 0 34px 8px rgba(235, 24, 32, 0.88), 0 0 16px 3px rgba(235, 24, 32, 0.75);
+        outline: 2px solid rgba(255, 86, 90, 0.98);
+        outline-offset: -2px;
+        transform: translate3d(0, 0, 0);
+    }
+    8% {
+        transform: translate3d(-3px, 1px, 0);
+    }
+    16% {
+        transform: translate3d(3px, -1px, 0);
+    }
+    24% {
+        transform: translate3d(-2px, 0, 0);
+    }
+    32% {
+        transform: translate3d(0, 0, 0);
+    }
+    100% {
+        box-shadow: inset 0 0 0 0 rgba(235, 24, 32, 0), 0 0 0 0 rgba(235, 24, 32, 0);
+        outline: 2px solid rgba(255, 86, 90, 0);
+        outline-offset: -2px;
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+@keyframes ts-combat-healed {
+    0%, 100% {
+        box-shadow: inset 0 0 0 0 rgba(92, 224, 132, 0), 0 0 0 0 rgba(245, 214, 122, 0);
+        outline: 2px solid rgba(140, 240, 168, 0);
+        outline-offset: -2px;
+    }
+    40% {
+        box-shadow: inset 0 0 24px 4px rgba(84, 218, 128, 0.62), 0 0 12px 2px rgba(245, 214, 122, 0.55);
+        outline: 2px solid rgba(168, 248, 188, 0.9);
+        outline-offset: -2px;
+    }
+}
+
+.bleeding {
+    animation: ts-affliction-bleeding 2s ease-in-out 2;
+}
+
+.burning {
+    animation: ts-affliction-burning 2s ease-in-out 2;
+}
+
+.chilled {
+    animation: ts-affliction-chilled 2s ease-in-out 2;
+}
+
+.shocked {
+    animation: ts-affliction-shocked 2s linear 2;
+}
+
+.corroded {
+    animation: ts-affliction-corroded 2s ease-in-out 2;
+}
+
+/* Shadow DoT (name TBD — aliases included for convenience) */
+.shadowed,
+.withered,
+.cursed {
+    animation: ts-affliction-shadowed 2s ease-in-out 2;
+}
+
+.heavy-hit {
+    animation: ts-combat-heavy-hit 1.8s ease-out 1;
+}
+
+.healed {
+    animation: ts-combat-healed 2s ease-in-out 1;
+}
+
+@keyframes ts-blood-splatter-fade {
+    0% {
+        opacity: 0;
+        transform: translateY(-4px) scale(0.98);
+    }
+    14% {
+        opacity: 0.92;
+        transform: translateY(0) scale(1);
+    }
+    70% {
+        opacity: 0.72;
+        transform: translateY(4px) scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(9px) scale(1);
+    }
+}
+
+.blood-splatter {
+    position: relative;
+}
+
+.blood-splatter::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 30;
+    background:
+        /* Corner & edge organic crimson splatters (center stays 100% clear for text readability) */
+        radial-gradient(circle at 8% 12%, rgba(165, 10, 18, 0.85) 0 4px, rgba(120, 6, 12, 0.45) 7px, transparent 11px),
+        radial-gradient(circle at 14% 18%, rgba(150, 8, 16, 0.78) 0 2.5px, transparent 5px),
+        radial-gradient(circle at 6% 24%, rgba(135, 6, 14, 0.75) 0 2px, transparent 4px),
+        radial-gradient(circle at 92% 14%, rgba(165, 10, 18, 0.82) 0 5px, rgba(115, 5, 10, 0.4) 8px, transparent 13px),
+        radial-gradient(circle at 87% 22%, rgba(145, 8, 14, 0.72) 0 2.5px, transparent 5px),
+        radial-gradient(circle at 94% 28%, rgba(130, 6, 12, 0.7) 0 2px, transparent 4px),
+        radial-gradient(circle at 10% 88%, rgba(155, 8, 15, 0.78) 0 4.5px, transparent 9px),
+        radial-gradient(circle at 89% 86%, rgba(160, 10, 16, 0.82) 0 5px, transparent 10px),
+        radial-gradient(ellipse at center, transparent 58%, rgba(120, 6, 12, 0.42) 86%, rgba(155, 8, 16, 0.72) 100%);
+    animation: ts-blood-splatter-fade 4.2s ease-out 1 forwards;
 }
