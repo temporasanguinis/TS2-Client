@@ -154,14 +154,19 @@ export class MapperDrawing {
     cachedImgUrl: string;
     cachedImgOffsetX: number = 0;
     cachedImgOffsetY: number = 0;
+    cachedImgScale: number = 1;
     public customZoneImage():HTMLImageElement {
         if (this.zoneId && this.drawZoneImages) {
             const z = this.mapper.idToZone.get(this.zoneId)
-            const imgurl = z?.image||null;
+            const manifestBg = !z?.image ? this.rpgRenderer?.getZoneBackground(this.zoneId) : null;
+            const imgurl = z?.image || manifestBg?.image || null;
+            const offset = z?.image ? z.imageOffset : manifestBg?.imageOffset;
+            const imgScale = !z?.image && manifestBg && typeof manifestBg.imageScale === "number" && manifestBg.imageScale > 0 ? manifestBg.imageScale : 1;
             if (imgurl && imgurl != this.cachedImgUrl) {
                 this.setZoneImage(imgurl);
-                this.cachedImgOffsetX = z.imageOffset?.x ?? 0
-                this.cachedImgOffsetY = z.imageOffset?.y ?? 0
+                this.cachedImgOffsetX = offset?.x ?? 0
+                this.cachedImgOffsetY = offset?.y ?? 0
+                this.cachedImgScale = imgScale;
                 let img = this.cachedImg.get(this.level) ?? this.cachedImg.get(0)
                 if (!img) {
                     let imgs = MapperDrawing.zoneImages.get(imgurl)
@@ -169,9 +174,15 @@ export class MapperDrawing {
                 }
                 return img
             } else if (imgurl && imgurl == this.cachedImgUrl && this.cachedImg.size) {
+                if (offset) {
+                    this.cachedImgOffsetX = offset.x ?? 0;
+                    this.cachedImgOffsetY = offset.y ?? 0;
+                }
+                this.cachedImgScale = imgScale;
                 return this.cachedImg.get(this.level) ?? this.cachedImg.get(0)
             } else {
                 this.cachedImgUrl = null
+                this.cachedImgScale = 1
                 this.cachedImg.clear()
                 return null
             }
@@ -193,8 +204,12 @@ export class MapperDrawing {
             this.cachedImg.clear()
             return
         }
-        if (MapperDrawing.zoneImages.get(imgurl)?.size && this.cachedImg && this.cachedImg.size) {
-            return
+        const existing = MapperDrawing.zoneImages.get(imgurl);
+        if (existing && existing.size) {
+            this.cachedImgUrl = imgurl;
+            this.cachedImg.clear();
+            existing.forEach((img, lvl) => this.cachedImg.set(lvl, img));
+            return;
         }
         this.cachedImgUrl = imgurl;
         let lvl = 0
@@ -213,7 +228,19 @@ export class MapperDrawing {
                 zi2l = new Map<number, HTMLImageElement>()
                 MapperDrawing.zoneImages.set(imgurl, zi2l)
             }
-            let img = preloadImage(url)
+            const img = new Image();
+            img.onload = () => {
+                this.forcePaint = true;
+            };
+            const isRelative = Boolean(url) && !/^(?:https?:|data:|blob:|\/)/i.test(url);
+            const alreadyOnProdClient = typeof window !== "undefined" && window.location && /^https?:\/\/(?:www\.)?temporasanguinis\.it\/client\//i.test(window.location.href);
+            if (isRelative && !alreadyOnProdClient) {
+                img.onerror = () => {
+                    img.onerror = null;
+                    img.src = "https://www.temporasanguinis.it/client/" + url;
+                };
+            }
+            img.src = url;
             this.cachedImg.set(lvl, img)
             zi2l.set(lvl, img)
             lvl++
@@ -221,9 +248,6 @@ export class MapperDrawing {
     }
 
     public static get defaultRoomFillColor() {
-        if ($("body").hasClass("theme-medieval")) {
-            return MapperDrawing._defaultRoomFillColorMedieval;
-        }
         return $("body").hasClass("dark") ? MapperDrawing._defaultRoomFillColorDark : MapperDrawing._defaultRoomFillColorLight;
     }
     drawWalls: boolean;
@@ -231,8 +255,10 @@ export class MapperDrawing {
     drawRoomType: boolean;
     mapStyle: MapStyle = "auto";
     rpgTileset: string = "auto";
+    rpgHighContrast: boolean = true;
+    rpgAutoTile: boolean = false;
     private rpgRenderer: MapperTilesetRenderer;
-    private onTokensChanged = () => { this.forcePaint = true; };
+    private onTokensChanged = () => { this.rpgRenderer?.clearCache(); this.forcePaint = true; };
     themeDark: boolean = $("body").hasClass("dark");
     themeMedieval: boolean = $("body").hasClass("theme-medieval");
 
@@ -240,7 +266,7 @@ export class MapperDrawing {
         if (this.mapStyle === "classic" || this.mapStyle === "parchment" || this.mapStyle === "rpg-tiles") {
             return this.mapStyle;
         }
-        return this.themeMedieval ? "parchment" : "classic";
+        return this.themeMedieval ? "rpg-tiles" : "classic";
     }
     //isDarkBackground: boolean = false;
     defaultLightBackground: string = "#C5BFB1";
@@ -409,6 +435,8 @@ export class MapperDrawing {
         this.drawZoneImages = this.mapperOptions.zoneImages ?? true
         this.mapStyle = this.mapperOptions.mapStyle ?? "auto";
         this.rpgTileset = this.mapperOptions.rpgTileset ?? "auto";
+        this.rpgHighContrast = this.mapperOptions.rpgHighContrast ?? true;
+        this.rpgAutoTile = this.mapperOptions.rpgAutoTile ?? false;
         this.rpgRenderer?.clearCache();
     }
     clear() {
@@ -1282,8 +1310,9 @@ export class MapperDrawing {
         
         let img:HTMLImageElement;
         if ((img = this.customZoneImage()) && img.complete && img.width && img.height) {
-            let w = img.width * this.scale
-            let h = img.height * this.scale
+            const bgScale = this.cachedImgScale || 1;
+            let w = img.width * this.scale * bgScale
+            let h = img.height * this.scale * bgScale
             let x = -w/2
             let y = -h/2
             const p = {
@@ -1341,20 +1370,29 @@ export class MapperDrawing {
         }
 
         const prevComposite = context.globalCompositeOperation;
-        context.globalCompositeOperation = isdark ? 'lighten' : 'darken';
+        if (isRpgTiles) {
+            if (this.drawAdjacentLevel) for (const data of drawDataAbove.values()) {
+                this.DrawRect(context, data.rect, data.rect.w/5, -data.rect.h/5, data.room, "rgba(145, 145, 160, 0.22)", null, this.scale);
+            }
+            if (this.drawAdjacentLevel) for (const data of drawDataBelow.values()) {
+                this.DrawRect(context, data.rect, -data.rect.w/5, data.rect.h/5, data.room, "rgba(145, 145, 160, 0.24)", "rgba(115, 115, 128, 0.16)", this.scale);
+            }
+        } else {
+            context.globalCompositeOperation = isdark ? 'lighten' : 'darken';
+                
+            const aboveColor = isdark ? "#666666" : '#888888'
+            if (this.drawAdjacentLevel) for (const data of drawDataAbove.values()) {
+                this.DrawRect(context, data.rect, data.rect.w/5, -data.rect.h/5, data.room, aboveColor, null, this.scale);
+            }
+            context.globalCompositeOperation = isdark ? 'lighten' : 'darken';
             
-        const aboveColor = isdark ? "#666666" : '#888888'
-        if (this.drawAdjacentLevel) for (const data of drawDataAbove.values()) {
-            this.DrawRect(context, data.rect, data.rect.w/5, -data.rect.h/5, data.room, aboveColor, null, this.scale);
+            if (this.drawAdjacentLevel) for (const data of drawDataBelow.values()) {
+                this.DrawRect(context, data.rect, -data.rect.w/5, data.rect.h/5, data.room, "#777777", "#777777", this.scale);
+            }
+            context.globalCompositeOperation = prevComposite
         }
-        context.globalCompositeOperation = isdark ? 'lighten' : 'darken';
-        
-        if (this.drawAdjacentLevel) for (const data of drawDataBelow.values()) {
-            this.DrawRect(context, data.rect, -data.rect.w/5, data.rect.h/5, data.room, "#777777", "#777777", this.scale);
-        }
-        context.globalCompositeOperation = prevComposite
 
-        let strokeColor = 'rgba(127, 127, 127, 0.8)'
+        let strokeColor = isRpgTiles ? 'adjacent' : 'rgba(127, 127, 127, 0.8)'
         let drawLabels = false;
         
         if (this.drawAdjacentLevel) for (const data of drawDataBelow.values()) {
@@ -1368,6 +1406,7 @@ export class MapperDrawing {
         drawLabels = true;
         
         let allLabels:LabelData[] = [];
+        const deferredOverlays: Array<() => void> = [];
 
         if (!isRpgTiles) {
             for (const data of drawData.values()) {
@@ -1375,10 +1414,13 @@ export class MapperDrawing {
             }
         }
         for (const data of drawData.values()) {
-            allLabels = allLabels.concat(this.calculateLabelsAndDrawLinks(context, data, drawData, drawDataBelow, drawDataAbove, strokeColor, drawLabels, 0, 0, isdark))  
+            allLabels = allLabels.concat(this.calculateLabelsAndDrawLinks(context, data, drawData, drawDataBelow, drawDataAbove, strokeColor, drawLabels, 0, 0, isdark, deferredOverlays))  
         }
         for (const data of drawData.values()) {
             this.DrawRoom(context, data.rect, data.room, forExport, this.scale);
+        }
+        for (const drawOverlay of deferredOverlays) {
+            drawOverlay();
         }
 
         for (const l of allLabels) {
@@ -1716,8 +1758,17 @@ export class MapperDrawing {
         this.drawLink(context, outer, steps, exit, "black", offsX, offsY);
         context.lineWidth = oldL
     }
-    calculateLabelsAndDrawLinks(context:CanvasRenderingContext2D, roomData:DrawData, drawData:Map<number,DrawData>, drawDataBelow:Map<number,DrawData>, drawDataAbove:Map<number,DrawData>, strokeColor:string, drawLabels:boolean, offsX:number, offsY:number, isdark:boolean) : LabelData[] {
+    calculateLabelsAndDrawLinks(context:CanvasRenderingContext2D, roomData:DrawData, drawData:Map<number,DrawData>, drawDataBelow:Map<number,DrawData>, drawDataAbove:Map<number,DrawData>, strokeColor:string, drawLabels:boolean, offsX:number, offsY:number, isdark:boolean, deferredOverlays?: Array<() => void>) : LabelData[] {
         const ret:LabelData[] = []
+        const isRpgTiles = this.getEffectiveMapStyle() === "rpg-tiles";
+        const isAdjacentPass = strokeColor === "adjacent";
+        const emitOverlay = (fn: () => void) => {
+            if (deferredOverlays) {
+                deferredOverlays.push(fn);
+            } else {
+                fn();
+            }
+        };
 
         if (drawLabels && roomData.room.shortName && roomData.room.labelDir != undefined) {
             ret.push({
@@ -1761,8 +1812,21 @@ export class MapperDrawing {
                         x: se.xInner + (se.x - se.xInner)/2,
                         y: se.yInner + (se.y - se.yInner)/2
                     }
-                    this.drawTriangle(context, ExitDir.South, roomData.rect.x + offsX + drawPos.x,  roomData.rect.y + offsY + drawPos.y, 4, this.scale, strokeColor)
-                    this.drawTriangle(context, ExitDir.North,  roomData.rect.x + offsX + drawPos.x,  roomData.rect.y + offsY + drawPos.y, 4, this.scale, strokeColor)
+                    const ox = roomData.rect.x + offsX + drawPos.x;
+                    const oy = roomData.rect.y + offsY + drawPos.y;
+                    emitOverlay(() => {
+                        if (isRpgTiles && !isAdjacentPass) {
+                            const fill = this.rpgHighContrast ? "#ffffff" : "#d8b4ff";
+                            const outline = "#080604";
+                            const rad = this.rpgHighContrast ? 4.8 : 4.2;
+                            this.drawTriangle(context, ExitDir.South, ox, oy, rad, this.scale, fill, outline);
+                            this.drawTriangle(context, ExitDir.North, ox, oy, rad, this.scale, fill, outline);
+                        } else {
+                            const c = isAdjacentPass ? "rgba(150, 150, 165, 0.28)" : strokeColor;
+                            this.drawTriangle(context, ExitDir.South, ox, oy, 4, this.scale, c);
+                            this.drawTriangle(context, ExitDir.North, ox, oy, 4, this.scale, c);
+                        }
+                    });
                     continue;
                 }
                 if (destRoom && ex.to_dir && destRoom.exits[ex.to_dir] && destRoom.exits[ex.to_dir].to_room == roomData.room.id && destRoom != roomData.room && roomData.room.exits[destRoom.exits[ex.to_dir].to_dir] && roomData.room.exits[destRoom.exits[ex.to_dir].to_dir].to_room == destRoom.id) {
@@ -1935,49 +1999,63 @@ export class MapperDrawing {
                     }
                     
                     if (marker) { // freccetta per one way
-                        let clr = strokeColor
-                        if ((this.selectedExit && this.selectedExit == ex) ||
-                            (this.selectedReverseExit && this.selectedReverseExit == ex)) {
-                            clr = this.selectedColor
-                        }
-                        switch (<ExitDir>roomExit) {
-                            case ExitDir.North:
-                            case ExitDir.NorthEast:
-                                if (!recursive)
-                                    this.drawTriangle(context, entranceDir, destPosX, destPosy, 4, this.scale, destDrawData && roomData.room.z != destDrawData.room.z ? "gray" : clr)
-                                else
-                                    this.drawCircle(context, destPosX, destPosy, 3, this.scale, clr)
-                                break;
-                            case ExitDir.East:
-                            case ExitDir.SouthEast:
-                                    if (!recursive)
-                                    this.drawTriangle(context, entranceDir, destPosX, destPosy, 4, this.scale, destDrawData && roomData.room.z != destDrawData.room.z ? "gray" : clr)
-                                else
-                                    this.drawCircle(context, destPosX, destPosy, 3, this.scale, clr)
-                                break;
-                            case ExitDir.South:
-                            case ExitDir.SouthWest:
-                                    if (!recursive)
-                                    this.drawTriangle(context, entranceDir, destPosX, destPosy, 4, this.scale, destDrawData && roomData.room.z != destDrawData.room.z ? "gray" : clr)
-                                else
-                                    this.drawCircle(context, destPosX, destPosy, 3, this.scale, clr)
-                                break;
-                            case ExitDir.West:
-                            case ExitDir.NorthWest:
-                                    if (!recursive)
-                                    this.drawTriangle(context, entranceDir, destPosX, destPosy, 4, this.scale, destDrawData && roomData.room.z != destDrawData.room.z ? "gray" : clr)
-                                else
-                                    this.drawCircle(context, destPosX, destPosy, 3, this.scale, clr)
-                                break;
-                            default:
-                                break;
+                        const isSel = !!((this.selectedExit && this.selectedExit == ex) ||
+                            (this.selectedReverseExit && this.selectedReverseExit == ex));
+                        const isOtherZ = isAdjacentPass || !!(destDrawData && roomData.room.z != destDrawData.room.z);
+                        const drawDir = entranceDir;
+                        const px = destPosX;
+                        const py = destPosy;
+                        const isRec = recursive;
+                        const exitKey = <ExitDir>roomExit;
+                        if (
+                            exitKey === ExitDir.North || exitKey === ExitDir.NorthEast ||
+                            exitKey === ExitDir.East || exitKey === ExitDir.SouthEast ||
+                            exitKey === ExitDir.South || exitKey === ExitDir.SouthWest ||
+                            exitKey === ExitDir.West || exitKey === ExitDir.NorthWest
+                        ) {
+                            emitOverlay(() => {
+                                if (isRpgTiles) {
+                                    if (isOtherZ && !isSel) {
+                                        if (!isRec) {
+                                            this.drawTriangle(context, drawDir, px, py, 3.8, this.scale, "rgba(165, 165, 180, 0.35)");
+                                        } else {
+                                            this.drawCircle(context, px, py, 3, this.scale, "rgba(165, 165, 180, 0.35)");
+                                        }
+                                    } else {
+                                        const fill = isSel
+                                            ? this.selectedColor
+                                            : (this.rpgHighContrast ? "#ffffff" : "#f2cf7e");
+                                        const outline = this.rpgHighContrast ? "#060504" : "#16100b";
+                                        const rad = this.rpgHighContrast ? 5.2 : 4.4;
+                                        if (!isRec) {
+                                            this.drawTriangle(context, drawDir, px, py, rad, this.scale, fill, outline);
+                                        } else {
+                                            this.drawCircle(context, px, py, 3.4, this.scale, fill, outline);
+                                        }
+                                    }
+                                } else {
+                                    let clr = isSel ? this.selectedColor : strokeColor;
+                                    if (!isRec) {
+                                        this.drawTriangle(context, drawDir, px, py, 4, this.scale, isOtherZ ? "gray" : clr);
+                                    } else {
+                                        this.drawCircle(context, px, py, 3, this.scale, clr);
+                                    }
+                                }
+                            });
                         }
                     }
                 } else if (destRoom == roomData.room && exitData) {
                     recursive = true
                     const destPosX = roomData.rect.x + exitData.xInner + offsX
                     const destPosy = roomData.rect.y + exitData.yInner + offsY
-                    this.drawCircle(context, destPosX, destPosy, 3, this.scale, strokeColor)
+                    emitOverlay(() => {
+                        if (isRpgTiles && !isAdjacentPass) {
+                            const fill = this.rpgHighContrast ? "#ffffff" : "#f2cf7e";
+                            this.drawCircle(context, destPosX, destPosy, 3.4, this.scale, fill, "#060504");
+                        } else {
+                            this.drawCircle(context, destPosX, destPosy, 3, this.scale, isAdjacentPass ? "rgba(165, 165, 180, 0.35)" : strokeColor);
+                        }
+                    });
                 }
             }
         }
@@ -2007,7 +2085,7 @@ export class MapperDrawing {
             const currentZone = this.zoneId ? this.mapper.idToZone.get(this.zoneId) : null;
             const pack = this.rpgRenderer.resolvePackForZone(currentZone, this.rpgTileset);
             const isDashed = ctx.getLineDash().length > 0;
-            const isOtherZ = color === "gray";
+            const isOtherZ = color === "gray" || color === "adjacent";
             const isSel = color === this.selectedColor || color === this.selectedColorStatic;
             let px = newX;
             let py = newY;
@@ -2231,16 +2309,23 @@ export class MapperDrawing {
         ctx.strokeRect(rect.x+ox, rect.y+oy,rect.w, rect.h);
     }
 
-    public drawCircle(ctx:CanvasRenderingContext2D, cx:number, cy:number, radius:number, scale:number, color:string='black') {
+    public drawCircle(ctx:CanvasRenderingContext2D, cx:number, cy:number, radius:number, scale:number, color:string='black', outlineColor?:string) {
         ctx.beginPath();
         ctx.arc(cx, cy, radius*scale, 0, 2 * Math.PI);
         ctx.closePath();
-        ctx.lineWidth = (0.6 * scale)|0;
+        if (outlineColor) {
+            ctx.save();
+            ctx.lineWidth = Math.max(2.2, 2.0 * scale);
+            ctx.strokeStyle = outlineColor;
+            ctx.stroke();
+            ctx.restore();
+        }
+        ctx.lineWidth = Math.max(1, (0.9 * scale)|0);
         ctx.strokeStyle = color
         ctx.stroke();
     }
 
-    public drawTriangle(ctx:CanvasRenderingContext2D, dir:ExitDir, cx:number, cy:number, radius:number, scale:number, color:string='black') {
+    public drawTriangle(ctx:CanvasRenderingContext2D, dir:ExitDir, cx:number, cy:number, radius:number, scale:number, color:string='black', outlineColor?:string) {
 
         ctx.beginPath();
 
@@ -2311,6 +2396,14 @@ export class MapperDrawing {
         ctx.lineTo((p2.x)|0, (p2.y)|0);
         ctx.lineTo((p3.x)|0, (p3.y)|0);
         ctx.closePath();
+        if (outlineColor) {
+            ctx.save();
+            ctx.strokeStyle = outlineColor;
+            ctx.lineWidth = Math.max(2.0, 2.0 * scale);
+            ctx.lineJoin = "round";
+            ctx.stroke();
+            ctx.restore();
+        }
         ctx.fillStyle = color
         ctx.fill();
         
@@ -2318,6 +2411,12 @@ export class MapperDrawing {
     
     public DrawLegend(ctx:CanvasRenderingContext2D, x:number, y:number, nc:number) {
         if (!this._showLegend) return;
+
+        if (this.getEffectiveMapStyle() === "rpg-tiles") {
+            this.drawRpgLegend(ctx, x, y);
+            return;
+        }
+
         ctx.strokeStyle = 'black';
         const rows = 6;
         const colWidth = 230;
@@ -2326,7 +2425,6 @@ export class MapperDrawing {
 
         if (!nc) {
             ctx.fillStyle = '#eae4d6';
-            //ctx.clearRect(x + 30, y + 35, 130, 145);
 
             ctx.fillRoundedRect(x + 50, y + 5, 115, 30, 5);
             ctx.strokeRoundedRect(x + 50, y + 5, 115, 30, 5)
@@ -2336,7 +2434,7 @@ export class MapperDrawing {
 
             ctx.font = 'bold 14pt Arial';
             ctx.fillStyle = 'black';
-            ctx.fillText("Leggenda:", x + 60, y + 27);
+            ctx.fillText("Legenda:", x + 60, y + 27);
         }
 
         ctx.fillStyle = 'black';
@@ -2348,7 +2446,183 @@ export class MapperDrawing {
             ctx.drawImage(RoomTypeImages.get(index), x + 50 + xoffset, y + 50 + index%rows * 70)
             ctx.fillText(roomTypeName, x + 120 + xoffset, y + 90 + index%rows * 70);
         }
+    }
 
+    private drawRpgLegend(ctx: CanvasRenderingContext2D, x: number, y: number) {
+        const currentZone = this.zoneId ? this.mapper.idToZone.get(this.zoneId) : null;
+        const pack = this.rpgRenderer.resolvePackForZone(currentZone, this.rpgTileset);
+        const hc = this.rpgHighContrast;
+
+        const pad = 16;
+        const tileScale = 1.45; // 46px tile
+        const tileSz = Math.ceil(32 * tileScale);
+        const rowH = tileSz + 10;
+        const terrainRows = 8;
+        const colW = 225;
+        const panelW = colW * 3 + pad * 2;
+        const headerH = 44;
+        const panelH = headerH + terrainRows * rowH + 22;
+
+        const maxW = Math.max(260, this.canvas.width - 24);
+        const maxH = Math.max(240, this.canvas.height - 24);
+        const fitScale = Math.min(1, maxW / panelW, maxH / panelH);
+
+        ctx.save();
+        ctx.translate(x + 12, y + 12);
+        ctx.scale(fitScale, fitScale);
+
+        // Panel background & gilded medieval border
+        ctx.fillStyle = "rgba(20, 14, 10, 0.94)";
+        ctx.strokeStyle = "#cfa14f";
+        ctx.lineWidth = 2;
+        ctx.fillRoundedRect(0, 0, panelW, panelH, 8);
+        ctx.strokeRoundedRect(0, 0, panelW, panelH, 8);
+
+        // Title bar
+        ctx.fillStyle = "#f5d182";
+        ctx.font = 'bold 15pt Georgia, serif';
+        ctx.fillText(`Legenda RPG — ${pack.label}`, pad, 29);
+
+        ctx.fillStyle = "#b8a37f";
+        ctx.font = '11pt Georgia, serif';
+        const modeTag = hc ? "Simboli: Alto contrasto" : "Simboli: Stile morbido";
+        const tagW = ctx.measureText(modeTag).width;
+        ctx.fillText(modeTag, panelW - pad - tagW, 28);
+
+        ctx.strokeStyle = "rgba(207, 161, 79, 0.45)";
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(pad, headerH - 4);
+        ctx.lineTo(panelW - pad, headerH - 4);
+        ctx.stroke();
+
+        // Columns 1 & 2: All 16 RoomTypes rendered live with the active pack
+        const baseExits: any = {
+            n: { to_room: -1, to_dir: ExitDir.South, type: ExitType.Normal },
+            e: { to_room: -2, to_dir: ExitDir.West, type: ExitType.Normal },
+        };
+        ctx.font = 'bold 11.5pt Georgia, serif';
+        for (let idx = 0; idx < RoomTypeNames.size; idx++) {
+            const col = Math.floor(idx / terrainRows);
+            const row = idx % terrainRows;
+            const rx = pad + col * colW;
+            const ry = headerH + 6 + row * rowH;
+            const sampleRoom: any = {
+                id: 90000 + idx,
+                name: RoomTypeNames.get(idx) || "",
+                type: idx,
+                exits: idx === RoomType.DeathTrap ? {} : baseExits,
+                teleport: false,
+                color: null,
+            };
+            const rect = { x: rx, y: ry, x2: rx + tileSz, y2: ry + tileSz, w: tileSz, h: tileSz };
+            this.rpgRenderer.drawRoomTile(ctx, rect, sampleRoom, tileScale, pack, true, null, null, hc);
+            ctx.fillStyle = idx === RoomType.DeathTrap ? "#ff7a70" : "#efe2c3";
+            ctx.fillText(RoomTypeNames.get(idx) || "", rx + tileSz + 10, ry + tileSz / 2 + 5);
+        }
+
+        // Vertical divider before Column 3 (Symbols & Exits)
+        const col3X = pad + colW * 2;
+        ctx.strokeStyle = "rgba(207, 161, 79, 0.32)";
+        ctx.beginPath();
+        ctx.moveTo(col3X - 10, headerH + 4);
+        ctx.lineTo(col3X - 10, panelH - 12);
+        ctx.stroke();
+
+        const drawSymbolRow = (rowIdx: number, label: string, drawFn: (rx: number, ry: number) => void, labelColor = "#efe2c3") => {
+            const rx = col3X;
+            const ry = headerH + 6 + rowIdx * rowH;
+            drawFn(rx, ry);
+            ctx.fillStyle = labelColor;
+            ctx.font = 'bold 11.5pt Georgia, serif';
+            ctx.fillText(label, rx + tileSz + 10, ry + tileSz / 2 + 5);
+        };
+
+        const sampleTile = (rx: number, ry: number, overrides: any) => {
+            const r: any = {
+                id: 91000 + Math.round(ry),
+                name: "",
+                type: RoomType.Inside,
+                exits: {},
+                teleport: false,
+                color: null,
+                ...overrides,
+            };
+            const rect = { x: rx, y: ry, x2: rx + tileSz, y2: ry + tileSz, w: tileSz, h: tileSz };
+            this.rpgRenderer.drawRoomTile(ctx, rect, r, tileScale, pack, true, null, null, hc);
+            return rect;
+        };
+
+        // 0: Player position
+        drawSymbolRow(0, "La tua posizione", (rx, ry) => {
+            const rect = sampleTile(rx, ry, {});
+            this.rpgRenderer.drawPlayerToken(ctx, rect, tileScale, 0, this.mapper.playerToken);
+        }, "#8ff0b0");
+
+        // 1: Door (closed)
+        drawSymbolRow(1, "Porta chiusa", (rx, ry) => {
+            sampleTile(rx, ry, {
+                exits: { e: { to_room: -1, to_dir: ExitDir.West, type: ExitType.Door }, n: { to_room: -2, to_dir: ExitDir.South, type: ExitType.Door } }
+            });
+        });
+
+        // 2: Locked door
+        drawSymbolRow(2, "Porta a chiave", (rx, ry) => {
+            sampleTile(rx, ry, {
+                exits: { e: { to_room: -1, to_dir: ExitDir.West, type: ExitType.Locked }, n: { to_room: -2, to_dir: ExitDir.South, type: ExitType.Locked } }
+            });
+        });
+
+        // 3: Up & Down exits
+        drawSymbolRow(3, "Uscite Up / Down", (rx, ry) => {
+            sampleTile(rx, ry, {
+                exits: {
+                    u: { to_room: -1, to_dir: ExitDir.Down, type: ExitType.Normal },
+                    d: { to_room: -2, to_dir: ExitDir.Up, type: ExitType.Normal }
+                }
+            });
+        });
+
+        // 4: Other / Portal exit
+        drawSymbolRow(4, "Portale / Other", (rx, ry) => {
+            sampleTile(rx, ry, {});
+            const ox = rx + tileSz * 0.84;
+            const oy = ry + tileSz * 0.84;
+            const fill = hc ? "#ffffff" : "#d8b4ff";
+            const rad = hc ? 4.8 : 4.2;
+            this.drawTriangle(ctx, ExitDir.South, ox, oy, rad, tileScale, fill, "#080604");
+            this.drawTriangle(ctx, ExitDir.North, ox, oy, rad, tileScale, fill, "#080604");
+        });
+
+        // 5: Teleport
+        drawSymbolRow(5, "Stanza Teleport", (rx, ry) => {
+            sampleTile(rx, ry, { teleport: true });
+        }, "#e6b8ff");
+
+        // 6: Timed DT (red room color)
+        drawSymbolRow(6, "Trappola a tempo", (rx, ry) => {
+            sampleTile(rx, ry, { color: "rgb(210, 35, 35)" });
+        }, "#ff9990");
+
+        // 7: One-Way vs Two-Way links
+        drawSymbolRow(7, "One-Way / Two-Way", (rx, ry) => {
+            // Top: Two-Way corridor
+            this.rpgRenderer.drawLink(ctx, rx + 2, ry + 13, rx + tileSz - 2, ry + 13, tileScale, pack, false, false, false, "");
+            // Bottom: One-Way dashed + arrow
+            this.rpgRenderer.drawLink(ctx, rx + 2, ry + 34, rx + tileSz - 6, ry + 34, tileScale, pack, true, false, false, "");
+            this.drawTriangle(
+                ctx,
+                ExitDir.East,
+                rx + tileSz - 7,
+                ry + 34,
+                hc ? 5.2 : 4.4,
+                tileScale,
+                hc ? "#ffffff" : "#f2cf7e",
+                hc ? "#060504" : "#16100b"
+            );
+        });
+
+        ctx.restore();
     }
 
     private translate(ctx:CanvasRenderingContext2D, amt:number, scale:number) {
@@ -2443,7 +2717,22 @@ export class MapperDrawing {
         if (isRpgTiles) {
             const currentZone = this.zoneId ? this.mapper.idToZone.get(this.zoneId) : null;
             const pack = this.rpgRenderer.resolvePackForZone(currentZone, this.rpgTileset);
-            this.rpgRenderer.drawRoomTile(ctx, rect, room, scale, pack, this.shouldDrawWalls(), this.selectedExit, this.selectedReverseExit);
+            let sameTypeNeighbors: { n?: boolean; s?: boolean; e?: boolean; w?: boolean } | null = null;
+            if (this.rpgAutoTile) {
+                const rt = room.type ?? RoomType.Inside;
+                const isSame = (ex?: RoomExit) => {
+                    if (!ex || !ex.to_room || ex.to_room === room.id || ex.type !== ExitType.Normal) return false;
+                    const dst = this.mapper.idToRoom.get(ex.to_room);
+                    return !!dst && dst.zone_id === room.zone_id && dst.z === room.z && (dst.type ?? RoomType.Inside) === rt;
+                };
+                sameTypeNeighbors = {
+                    n: isSame(room.exits.n),
+                    s: isSame(room.exits.s),
+                    e: isSame(room.exits.e),
+                    w: isSame(room.exits.w),
+                };
+            }
+            this.rpgRenderer.drawRoomTile(ctx, rect, room, scale, pack, this.shouldDrawWalls(), this.selectedExit, this.selectedReverseExit, this.rpgHighContrast, sameTypeNeighbors);
         } else {
             const key = this.roomHash(room);
             if (!this.$drawCache[key]) return;
@@ -2722,6 +3011,9 @@ export class MapperDrawing {
         if (room.color && room.color != "rgb(255,255,255)") {
             return room.color;
         } else {
+            if (this.getEffectiveMapStyle() === "parchment") {
+                return MapperDrawing._defaultRoomFillColorMedieval;
+            }
             return MapperDrawing.defaultRoomFillColor;
         }
         return null;

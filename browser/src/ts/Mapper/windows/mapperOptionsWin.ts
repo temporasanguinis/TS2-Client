@@ -22,6 +22,8 @@ export class MapperOptionsWin {
     private $zoneVolume: JQuery;
     private $mapStyle: JQuery;
     private $rpgTileset: JQuery;
+    private $rpgHighContrast: JQuery;
+    private $rpgAutoTile: JQuery;
 
     constructor(public mapper:Mapper, private appliedCb: BooleanFunction) {
 
@@ -96,7 +98,7 @@ export class MapperOptionsWin {
                                     Grandezza griglia:
                                 </td>
                                 <td>
-                                    <input type="text" placeholder="[240 default]" class="mapotions-gridsize">
+                                    <input type="text" placeholder="[240 default]" class="mapotions-gridsize" style="width:100%;max-width:235px;box-sizing:border-box;">
                                 </td>
                             </tr>
                             <tr style="height:28px;">
@@ -104,7 +106,7 @@ export class MapperOptionsWin {
                                     Stile mappa:
                                 </td>
                                 <td>
-                                    <select class="mapoptions-style" title="Stile grafico opzionale del mapper">
+                                    <select class="mapoptions-style" title="Stile grafico opzionale del mapper" style="width:100%;max-width:235px;box-sizing:border-box;">
                                         <option value="auto">Automatico (da tema)</option>
                                         <option value="classic">Classico</option>
                                         <option value="parchment">Pergamena</option>
@@ -117,9 +119,25 @@ export class MapperOptionsWin {
                                     Tileset RPG:
                                 </td>
                                 <td>
-                                    <select class="mapoptions-tileset" title="Ambientazione usata nello stile RPG Top-Down">
+                                    <select class="mapoptions-tileset" title="Ambientazione usata nello stile RPG Top-Down" style="width:100%;max-width:235px;box-sizing:border-box;">
                                         <option value="auto">Automatico (da zona)</option>
                                     </select>
+                                </td>
+                            </tr>
+                            <tr style="height:28px;">
+                                <td style="text-align:right;padding-right:10px;">
+                                    Simboli RPG alto contrasto:
+                                </td>
+                                <td>
+                                    <input type="checkbox" title="Se abilitato rende frecce, porte e indicatori RPG molto evidenti anche a zoom ridotto; disattiva per uno stile piu' morbido e integrato" class="mapoptions-rpghighcontrast">
+                                </td>
+                            </tr>
+                            <tr style="height:28px;">
+                                <td style="text-align:right;padding-right:10px;">
+                                    Bordi morbidi terreni esterni:
+                                </td>
+                                <td>
+                                    <input type="checkbox" title="Opzionale: raccorda con bordi morbidi le stanze esterne contigue dello stesso tipo (foreste, mari, prati, deserti) senza spostare le caselle" class="mapoptions-rpgautotile">
                                 </td>
                             </tr>
                         </table>
@@ -210,12 +228,14 @@ export class MapperOptionsWin {
         this.$zoneVolume = $(win.getElementsByClassName("mapoptions-zonevolume")[0]);
         this.$mapStyle = $(win.getElementsByClassName("mapoptions-style")[0]);
         this.$rpgTileset = $(win.getElementsByClassName("mapoptions-tileset")[0]);
+        this.$rpgHighContrast = $(win.getElementsByClassName("mapoptions-rpghighcontrast")[0]);
+        this.$rpgAutoTile = $(win.getElementsByClassName("mapoptions-rpgautotile")[0]);
         
         makeIndeterminate(this.$drawRoomType);
         makeIndeterminate(this.$drawWalls);
 
-        const w = 340
-        const h = 275
+        const w = 450
+        const h = 385
         const left = ($(window).width()-w)/2;
         const top = ($(window).height()-h)/2;
         (<any>this.$win).jqxWindow({width: w, height: h, minHeight: h, minWidth: w, position: { x: left, y: top }});
@@ -264,6 +284,8 @@ export class MapperOptionsWin {
         this.$zoneMusic.prop("checked", this.mapper.getOptions().zoneMusic ?? true)
         this.$mapStyle.val(this.mapper.getOptions().mapStyle ?? "auto")
         this.$rpgTileset.val(this.mapper.getOptions().rpgTileset ?? "auto")
+        this.$rpgHighContrast.prop("checked", this.mapper.getOptions().rpgHighContrast ?? true)
+        this.$rpgAutoTile.prop("checked", this.mapper.getOptions().rpgAutoTile ?? false)
         if (this.mapper.getOptions().drawWalls == undefined) {
             (this.$drawWalls[0] as HTMLInputElement).indeterminate = true
         } else {
@@ -289,6 +311,8 @@ export class MapperOptionsWin {
         opt.zoneVolume = this.$zoneVolume.val()
         opt.mapStyle = (this.$mapStyle.val() as MapStyle) || "auto"
         opt.rpgTileset = (this.$rpgTileset.val() as string) || "auto"
+        opt.rpgHighContrast = this.$rpgHighContrast.prop("checked")
+        opt.rpgAutoTile = this.$rpgAutoTile.prop("checked")
         if ((this.$drawWalls[0] as HTMLInputElement).indeterminate) {
             delete opt.drawWalls
         }

@@ -177,6 +177,36 @@ export class LayoutManager {
     public variableChangedMap = new Map<string, Control[]>();
     public variableStyleChangedMap = new Map<string, Control[]>();
     public changedVariables = new Set<string>();
+    // Hero portrait dynamic damage states (100-81%, 80-61%, 60-31%, 30-0%) & selective hit flash
+    private static heroPortraitPreloaded = new Set<string>();
+    private heroPortraitBase: string | null = null;
+    private heroPortraitIsStatic: boolean = false;
+    private heroPortraitLastClass: string = "";
+    private heroPortraitStage: number = 0;
+    private heroPortraitLastHp: number | null = null;
+    private heroPortraitHitActive: boolean = false;
+    private heroPortraitHitTimer: any = null;
+    private heroPortraitLastHitAt: number = 0;
+    // Day/Night, True Sight, Pitch-Dark, Weather & Biome Ambient FX for rpg_area_scene
+    private areaDayPhase: string = "giorno";
+    private areaLisGlow: boolean = false;
+    private areaWeather: string = "sereno";
+    private areaPitchDark: boolean = false;
+    private areaAmbientOverride: string | null = null;
+    private areaSeason: string = "none";
+    private areaStatus: string | null = null;
+    private areaWeatherRaf: number | null = null;
+    private areaWeatherMode: string = "sereno";
+    private areaAmbientMode: string = "none";
+    private areaSeasonMode: string = "none";
+    private areaWeatherParticles: any[] = [];
+    private areaAmbientParticles: any[] = [];
+    private areaSeasonParticles: any[] = [];
+    private areaBirds: any[] = [];
+    private areaNextBirdAt: number = 0;
+    private areaLightningAlpha: number = 0;
+    private areaNextLightningAt: number = 0;
+    private hpLastPct: number = 100;
     //public controlContentMap = new Map<Control, string>();
 
     private defaultPanes = [
@@ -190,22 +220,99 @@ export class LayoutManager {
         {position: PanelPosition.PaneLeftBottom, id: "column-left-bottom"},
     ];
 
+    public static isMedievalTheme(): boolean {
+        if (document.body.classList.contains("theme-medieval")) return true;
+        const savedStyle = localStorage.getItem("theme_style");
+        if (savedStyle !== null) return savedStyle === "theme-medieval";
+        return !localStorage.getItem("theme_name");
+    }
+
+    public static getBaseLayoutUrl(): string {
+        return LayoutManager.isMedievalTheme() ? "./layout-medieval.json" : "./layout-classic.json";
+    }
+
+    private static isMedievalLayoutDef(layout: LayoutDefinition): boolean {
+        if (!layout) return false;
+        try {
+            const raw = JSON.stringify(layout);
+            return raw.indexOf("rpg-hero-card") !== -1
+                || raw.indexOf("rpg-area-box") !== -1
+                || raw.indexOf("rpg-gear-box") !== -1;
+        } catch {
+            return false;
+        }
+    }
+
     constructor(private profileManager:ProfileManager, private scripting:JsScript, private cmdInput:CommandInput) {
         this.onVariableChanged = throttle(this.onVariableChanged, 333, this) as any;
+        (window as any)._tsPortraitHitFlash = (opts?: { durationMs?: number; force?: boolean }) => {
+            this.triggerHeroPortraitHitFlash(opts);
+        };
+        (window as any)._tsRefreshPortraitDamage = () => {
+            this.updateHeroPortraitDamageState(false);
+        };
+        (window as any)._tsSetDayPhase = (phase: string, opts?: { lis?: boolean }) => {
+            this.setAreaDayPhase(phase, opts);
+        };
+        (window as any)._tsSetWeather = (weather: string) => {
+            this.setAreaWeather(weather);
+        };
+        (window as any)._tsSetPitchDark = (dark: boolean) => {
+            this.areaPitchDark = !!dark;
+            this.applyAreaAtmosphere();
+        };
+        (window as any)._tsSetAmbientBiome = (biome: string | null) => {
+            this.areaAmbientOverride = biome;
+            this.applyAreaAtmosphere();
+        };
+        (window as any)._tsSetSeason = (season: string) => {
+            this.setAreaSeason(season);
+        };
+        (window as any)._tsSetAreaStatus = (status: string | null) => {
+            this.setAreaStatus(status);
+        };
+        (window as any)._tsSyncMudHour = (hour: number) => {
+            const h = Number(hour);
+            if (!Number.isFinite(h)) return;
+            if (h >= 5 && h <= 6) this.setAreaDayPhase("alba", { lis: false });
+            else if (h >= 7 && h <= 17) this.setAreaDayPhase("giorno", { lis: false });
+            else if (h === 18) this.setAreaDayPhase("tramonto", { lis: false });
+            else this.setAreaDayPhase("notte");
+        };
             
         (async () => {
-                this.onlineBaseLayout = await $.ajax(
-                {
-                    url: "./baseLayout.json?rnd="+Math.random(),
-                    headers: {
-                        "Pragma": "no-cache",
-                        "Expires": -1,
-                        "Cache-Control": "no-cache"
-                    }
-                })
-                console.log("New base layout: " + this.onlineBaseLayout.version + " items: " + this.onlineBaseLayout.items?.length)
+                const layoutUrl = LayoutManager.getBaseLayoutUrl();
+                try {
+                    this.onlineBaseLayout = await $.ajax(
+                    {
+                        url: layoutUrl + "?rnd=" + Math.random(),
+                        headers: {
+                            "Pragma": "no-cache",
+                            "Expires": -1,
+                            "Cache-Control": "no-cache"
+                        }
+                    });
+                } catch {
+                    this.onlineBaseLayout = await $.ajax(
+                    {
+                        url: "./baseLayout.json?rnd=" + Math.random(),
+                        headers: {
+                            "Pragma": "no-cache",
+                            "Expires": -1,
+                            "Cache-Control": "no-cache"
+                        }
+                    });
+                }
+                console.log("New base layout (" + layoutUrl + "): " + this.onlineBaseLayout?.version + " items: " + this.onlineBaseLayout?.items?.length)
                 if (this.onlineBaseLayout) {
                     this.onlineBaseLayout.customized = false
+                }
+                const cp = this.profileManager?.getCurrent();
+                if (cp) {
+                    const prof = this.profileManager.getProfile(cp);
+                    if (prof && prof.useLayout && prof.layout && this.askingUser != prof) {
+                        this.checkNewerLayoutExists(prof);
+                    }
                 }
             }
         )();
@@ -242,6 +349,683 @@ export class LayoutManager {
                     this.ApplyStyles(c);
                 }
             }
+        }
+        if (changes.includes("TSHp") || changes.includes("TSMaxHp") || changes.includes("heroPortrait") || changes.includes("TSSpells")) {
+            this.updateHeroPortraitDamageState(changes.includes("TSHp"));
+        }
+        if (changes.includes("TSRoom")) {
+            this.areaPitchDark = false;
+        }
+        if (changes.includes("TSSettore") || changes.includes("TSRoom") || changes.includes("TSSpells") || changes.includes("areaLabel")) {
+            this.applyAreaAtmosphere();
+        }
+    }
+
+    public setAreaDayPhase(phase: string, opts?: { lis?: boolean }) {
+        if (phase === "alba" || phase === "giorno" || phase === "tramonto" || phase === "notte") {
+            this.areaDayPhase = phase;
+        }
+        if (opts && typeof opts.lis === "boolean") {
+            this.areaLisGlow = opts.lis;
+        } else if (phase === "giorno" || phase === "alba") {
+            this.areaLisGlow = false;
+        }
+        this.applyAreaAtmosphere();
+    }
+
+    public setAreaWeather(weather: string) {
+        const allowed = ["sereno", "nuvoloso", "pioggia", "temporale", "neve", "bufera", "sabbia"];
+        if (allowed.indexOf(weather) !== -1) {
+            this.areaWeather = weather;
+            this.applyAreaAtmosphere();
+        }
+    }
+
+    public setAreaSeason(season: string) {
+        const s = (season || "none").toLowerCase();
+        if (s === "primavera" || s === "autunno" || s === "none") {
+            this.areaSeason = s;
+            this.applyAreaAtmosphere();
+        }
+    }
+
+    public setAreaStatus(status: string | null) {
+        const allowed = ["sleep", "sleep_magic", "unconscious", "stunned", "blind", "paralyzed", "charmed"];
+        if (!status || status === "none" || status === "normale") {
+            this.areaStatus = null;
+        } else if (allowed.indexOf(status) !== -1) {
+            this.areaStatus = status;
+        }
+        this.applyAreaAtmosphere();
+    }
+
+    private detectAreaBiome(label: string, isIndoor: boolean): string {
+        if (this.areaAmbientOverride !== null) return this.areaAmbientOverride;
+        const s = (label || "").toLowerCase();
+        if (/vulcan|lava|infern|abiss|fucin|forgia|braci|fiamme/.test(s)) return "brace";
+        if (/ghiacci|artico|tundra|neve|polo|gelo|ghiacciaio/.test(s)) return "gelo";
+        if (/deserto|sabbia|dune|oasi|sahara/.test(s)) return "calore";
+        if (/mare|oceano|atlantid|spiaggia|costa|fondal|corall|porto|molo/.test(s)) return "mare";
+        if (/cripta|cimiter|tomba|catacomb|necropoli|ossario|mausoleo|sepolcr/.test(s)) return "cripta";
+        if (/sottosuolo|drow|underdark|cavern|grotta|miniera|sotterrane/.test(s)) return "sottosuolo";
+        if (/giungl|palud|stagno|foresta|bosco|morrowindl|selva/.test(s)) return "giungla";
+        if (!isIndoor && (this.areaDayPhase === "giorno" || this.areaDayPhase === "alba")) return "uccelli";
+        return "none";
+    }
+
+    public applyAreaAtmosphere() {
+        const box = document.querySelector('[data-ctrl-id="rpg_area_scene"]') as HTMLElement | null;
+        if (!box) return;
+        const sthis = this.getScriptThis();
+        const sector = String((sthis && sthis["TSSettore"] !== undefined) ? sthis["TSSettore"] : (this.scripting?.getVariableValue("TSSettore") || ""));
+        const spells = String((sthis && sthis["TSSpells"] !== undefined) ? sthis["TSSpells"] : (this.scripting?.getVariableValue("TSSpells") || ""));
+        const areaLbl = String((sthis && sthis["areaLabel"] !== undefined) ? sthis["areaLabel"] : (this.scripting?.getVariableValue("areaLabel") || ""));
+        const isIndoor = sector.toLowerCase() === "chiuso";
+        const hasTrueSight = spells.indexOf("T") !== -1 || spells.indexOf("O") !== -1;
+        const biome = this.detectAreaBiome(areaLbl, isIndoor);
+        const effWeather = isIndoor ? "sereno" : this.areaWeather;
+        const effSeason = isIndoor ? "none" : this.areaSeason;
+
+        box.dataset.phase = this.areaDayPhase;
+        box.dataset.indoor = isIndoor ? "1" : "0";
+        box.dataset.lis = (this.areaLisGlow && !isIndoor) ? "1" : "0";
+        box.dataset.truesight = hasTrueSight ? "1" : "0";
+        box.dataset.pitchdark = this.areaPitchDark ? "1" : "0";
+        box.dataset.weather = effWeather;
+        box.dataset.biome = biome;
+        box.dataset.season = effSeason;
+        box.dataset.status = this.areaStatus || "none";
+
+        let overlay = box.querySelector(".ts-area-atmo") as HTMLElement | null;
+        if (!overlay) {
+            overlay = document.createElement("div");
+            overlay.className = "ts-area-atmo";
+            box.appendChild(overlay);
+        }
+        let statusImg = box.querySelector("img.ts-area-status-img") as HTMLImageElement | null;
+        const statusImgMap: { [k: string]: string } = {
+            sleep: isIndoor ? "images/rpg/areas/status_sleep_indoor.jpg" : "images/rpg/areas/status_sleep_outdoor.jpg",
+            sleep_magic: "images/rpg/areas/status_sleep_magic.jpg",
+            unconscious: "images/rpg/areas/status_unconscious.jpg",
+            stunned: "images/rpg/areas/status_stunned.jpg",
+            blind: "images/rpg/areas/status_blind.jpg",
+            paralyzed: "images/rpg/areas/status_paralyzed.jpg",
+            charmed: "images/rpg/areas/status_charmed.jpg"
+        };
+        const targetStatusSrc = this.areaStatus ? statusImgMap[this.areaStatus] : null;
+        if (targetStatusSrc) {
+            if (!statusImg) {
+                statusImg = document.createElement("img");
+                statusImg.className = "ts-area-status-img";
+                statusImg.alt = "";
+                box.appendChild(statusImg);
+            }
+            if (statusImg.getAttribute("src") !== targetStatusSrc) {
+                statusImg.src = targetStatusSrc;
+            }
+            statusImg.classList.add("is-active");
+        } else if (statusImg) {
+            statusImg.classList.remove("is-active");
+        }
+
+        let wLayer = box.querySelector(".ts-area-weather") as HTMLElement | null;
+        if (wLayer) wLayer.remove();
+        this.syncAreaWeatherCanvas(box, effWeather, biome, effSeason);
+
+        let badge = box.querySelector(".ts-area-time-badge") as HTMLElement | null;
+        if (!badge) {
+            badge = document.createElement("div");
+            badge.className = "ts-area-time-badge";
+            box.appendChild(badge);
+        }
+        const statusLabels: { [k: string]: string } = {
+            sleep:       isIndoor ? "💤 Riposo (Locanda)" : "💤 Riposo (Campo)",
+            sleep_magic: "🌙 Sonno Magico",
+            unconscious: "💀 Svenuto",
+            stunned:     "💫 Stordito",
+            blind:       "🙈 Cieco",
+            paralyzed:   "🧊 Paralizzato",
+            charmed:     "💜 Ammaliato"
+        };
+        const phaseLabels: { [k: string]: string } = {
+            alba:     "🌅 Alba",
+            giorno:   "☀️ Giorno",
+            tramonto: isIndoor ? "🏮 Lanterne" : "🌇 Tramonto",
+            notte:    isIndoor ? "🏮 Lanterne" : (hasTrueSight ? "👁️ Notte (TS)" : (this.areaLisGlow ? "✨ Notte (Lis)" : "🌙 Notte"))
+        };
+        const weatherIcons: { [k: string]: string } = {
+            nuvoloso:  " · ☁️",
+            pioggia:   " · 🌧️",
+            temporale: " · ⛈️",
+            neve:      " · ❄️",
+            bufera:    " · 🌨️",
+            sabbia:    " · 🌪️"
+        };
+        if (this.areaStatus && statusLabels[this.areaStatus]) {
+            badge.textContent = statusLabels[this.areaStatus];
+        } else if (this.areaPitchDark) {
+            badge.textContent = "🌑 Buio pesto";
+        } else {
+            const wSuffix = (!isIndoor && weatherIcons[this.areaWeather]) ? weatherIcons[this.areaWeather] : "";
+            badge.textContent = (phaseLabels[this.areaDayPhase] || "☀️ Giorno") + wSuffix;
+        }
+    }
+
+    private stopAreaWeatherCanvas() {
+        if (this.areaWeatherRaf !== null) {
+            cancelAnimationFrame(this.areaWeatherRaf);
+            this.areaWeatherRaf = null;
+        }
+        this.areaWeatherMode = "sereno";
+        this.areaAmbientMode = "none";
+        this.areaSeasonMode = "none";
+    }
+
+    private drawSoftEllipse(ctx: CanvasRenderingContext2D, x: number, y: number, rx: number, ry: number, colorInner: string, colorOuter: string) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.scale(1, ry / rx);
+        const g = ctx.createRadialGradient(0, 0, 0, 0, 0, rx);
+        g.addColorStop(0, colorInner);
+        g.addColorStop(0.55, colorInner.replace(/[\d.]+\)$/, (m) => (parseFloat(m) * 0.45).toFixed(3) + ")"));
+        g.addColorStop(1, colorOuter);
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(0, 0, rx, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+    }
+
+    private syncAreaWeatherCanvas(box: HTMLElement, mode: string, biome: string, season: string = "none") {
+        let cv = box.querySelector("canvas.ts-area-weather-cv") as HTMLCanvasElement | null;
+        if (mode === "sereno" && biome === "none" && season === "none") {
+            this.stopAreaWeatherCanvas();
+            if (cv) cv.style.opacity = "0";
+            return;
+        }
+        if (!cv) {
+            cv = document.createElement("canvas");
+            cv.className = "ts-area-weather-cv";
+            cv.width = 320;
+            cv.height = 180;
+            box.appendChild(cv);
+        }
+        cv.style.opacity = "1";
+        if (this.areaWeatherMode === mode && this.areaAmbientMode === biome && this.areaSeasonMode === season && this.areaWeatherRaf !== null) return;
+
+        this.stopAreaWeatherCanvas();
+        this.areaWeatherMode = mode;
+        this.areaAmbientMode = biome;
+        this.areaSeasonMode = season;
+        const W = cv.width, H = cv.height;
+        const rnd = (a: number, b: number) => a + Math.random() * (b - a);
+
+        // Particelle Meteo
+        const parts: any[] = [];
+        if (mode === "pioggia" || mode === "temporale") {
+            const count = mode === "temporale" ? 95 : 58;
+            for (let i = 0; i < count; i++) {
+                const depth = rnd(0.35, 1.0);
+                parts.push({
+                    x: rnd(-40, W + 40), y: rnd(-H, H),
+                    len: (mode === "temporale" ? 13 : 9) * depth + rnd(2, 6),
+                    vy: (mode === "temporale" ? 7.2 : 5.0) * depth + rnd(0.5, 1.8),
+                    vx: (mode === "temporale" ? -2.4 : -1.1) * depth,
+                    alpha: (mode === "temporale" ? 0.34 : 0.24) * depth,
+                    width: depth > 0.78 ? 1.15 : 0.75
+                });
+            }
+            this.areaLightningAlpha = 0;
+            this.areaNextLightningAt = performance.now() + rnd(2200, 6500);
+        } else if (mode === "neve" || mode === "bufera") {
+            const count = mode === "bufera" ? 115 : 65;
+            for (let i = 0; i < count; i++) {
+                const depth = rnd(0.35, 1.0);
+                parts.push({
+                    x: rnd(0, W), y: rnd(0, H),
+                    r: rnd(0.9, mode === "bufera" ? 2.9 : 2.4) * depth,
+                    vx: mode === "bufera" ? rnd(-3.6, -1.6) * depth : 0,
+                    vy: (mode === "bufera" ? rnd(1.4, 3.0) : rnd(0.28, 0.85)) * depth,
+                    driftAmp: mode === "bufera" ? rnd(0.3, 0.8) : rnd(0.25, 0.75),
+                    driftFreq: rnd(0.0008, 0.0024),
+                    phase: rnd(0, Math.PI * 2),
+                    alpha: rnd(0.35, 0.85) * depth
+                });
+            }
+        } else if (mode === "sabbia") {
+            for (let i = 0; i < 70; i++) {
+                const depth = rnd(0.3, 1.0);
+                parts.push({ x: rnd(0, W), y: rnd(0, H), r: rnd(0.7, 1.8) * depth, vx: rnd(2.0, 4.8) * depth, vy: rnd(-0.2, 0.35), alpha: rnd(0.16, 0.42) * depth });
+            }
+            for (let i = 0; i < 4; i++) {
+                parts.push({ cloud: true, x: rnd(-100, W), y: rnd(30, H - 20), rx: rnd(85, 145), ry: rnd(28, 48), vx: rnd(0.35, 0.85), alpha: rnd(0.07, 0.13) });
+            }
+        } else if (mode === "nuvoloso") {
+            for (let i = 0; i < 4; i++) {
+                parts.push({ cloud: true, x: rnd(-90, W + 40), y: rnd(12, H * 0.42), rx: rnd(80, 140), ry: rnd(24, 42), vx: rnd(0.07, 0.18), alpha: rnd(0.09, 0.16) });
+            }
+        }
+        this.areaWeatherParticles = parts;
+
+        // Particelle Bioma / Ambiente
+        const amb: any[] = [];
+        this.areaBirds = [];
+        this.areaNextBirdAt = performance.now() + rnd(3000, 9000);
+        if (biome === "calore") {
+            for (let i = 0; i < 5; i++) {
+                amb.push({ cloud: true, x: rnd(20, W - 20), y: rnd(H * 0.65, H + 15), rx: rnd(60, 110), ry: rnd(18, 32), vy: rnd(-0.22, -0.45), phase: rnd(0, 6.28), alpha: rnd(0.05, 0.11) });
+            }
+        } else if (biome === "giungla") {
+            for (let i = 0; i < 18; i++) {
+                amb.push({ x: rnd(10, W - 10), y: rnd(25, H - 15), r: rnd(0.9, 1.9), vx: rnd(-0.22, 0.22), vy: rnd(-0.18, 0.14), phase: rnd(0, 6.28), freq: rnd(0.002, 0.005), glow: Math.random() < 0.55 });
+            }
+            for (let i = 0; i < 3; i++) {
+                amb.push({ mist: true, x: rnd(-60, W), y: rnd(H * 0.72, H), rx: rnd(90, 150), ry: rnd(24, 40), vx: rnd(0.06, 0.14), alpha: rnd(0.06, 0.12) });
+            }
+        } else if (biome === "gelo") {
+            for (let i = 0; i < 24; i++) {
+                amb.push({ x: rnd(0, W), y: rnd(0, H), r: rnd(0.8, 1.8), vy: rnd(0.08, 0.22), phase: rnd(0, 6.28), alpha: rnd(0.22, 0.55) });
+            }
+        } else if (biome === "brace") {
+            for (let i = 0; i < 26; i++) {
+                amb.push({ ember: true, x: rnd(10, W - 10), y: rnd(H * 0.4, H + 10), r: rnd(0.8, 2.0), vy: rnd(-0.45, -1.1), phase: rnd(0, 6.28), alpha: rnd(0.35, 0.85) });
+            }
+            for (let i = 0; i < 4; i++) {
+                amb.push({ smoke: true, x: rnd(20, W - 20), y: rnd(H * 0.5, H + 20), rx: rnd(55, 95), ry: rnd(22, 36), vy: rnd(-0.18, -0.35), alpha: rnd(0.06, 0.12) });
+            }
+        } else if (biome === "mare") {
+            for (let i = 0; i < 18; i++) {
+                amb.push({ bubble: true, x: rnd(10, W - 10), y: rnd(H * 0.25, H + 10), r: rnd(1.0, 2.8), vy: rnd(-0.18, -0.45), phase: rnd(0, 6.28), alpha: rnd(0.18, 0.45) });
+            }
+            for (let i = 0; i < 4; i++) {
+                amb.push({ caustic: true, x: rnd(35, W - 35), y: rnd(15, H * 0.45), rx: rnd(45, 85), ry: rnd(16, 28), phase: rnd(0, 6.28), alpha: rnd(0.05, 0.10) });
+            }
+        } else if (biome === "cripta") {
+            for (let i = 0; i < 4; i++) {
+                amb.push({ mist: true, x: rnd(-70, W), y: rnd(H * 0.72, H + 8), rx: rnd(90, 150), ry: rnd(24, 38), vx: rnd(0.05, 0.12), alpha: rnd(0.07, 0.14) });
+            }
+            for (let i = 0; i < 7; i++) {
+                amb.push({ wisp: true, x: rnd(20, W - 20), y: rnd(H * 0.28, H * 0.82), r: rnd(1.8, 3.2), vx: rnd(-0.12, 0.12), vy: rnd(-0.1, 0.1), phase: rnd(0, 6.28), freq: rnd(0.0012, 0.0028) });
+            }
+        } else if (biome === "sottosuolo") {
+            for (let i = 0; i < 24; i++) {
+                amb.push({ spore: true, x: rnd(8, W - 8), y: rnd(12, H - 10), r: rnd(1.0, 2.3), vx: rnd(-0.08, 0.08), vy: rnd(-0.12, -0.02), phase: rnd(0, 6.28), cyan: Math.random() < 0.42 });
+            }
+        }
+        this.areaAmbientParticles = amb;
+
+        // Particelle Stagionali
+        const seas: any[] = [];
+        if (season === "primavera") {
+            for (let i = 0; i < 22; i++) {
+                seas.push({ x: rnd(-20, W), y: rnd(-20, H), vx: rnd(0.22, 0.55), vy: rnd(0.22, 0.52), rx: rnd(1.6, 2.8), ry: rnd(0.9, 1.5), rot: rnd(0, 6.28), vrot: rnd(-0.03, 0.03), phase: rnd(0, 6.28), pink: Math.random() < 0.65, alpha: rnd(0.45, 0.82) });
+            }
+        } else if (season === "autunno") {
+            const leafCols = ["#d98a2b", "#c45b28", "#e0a93e", "#a84420"];
+            for (let i = 0; i < 20; i++) {
+                seas.push({ x: rnd(-20, W), y: rnd(-20, H), vx: rnd(0.25, 0.65), vy: rnd(0.28, 0.62), rx: rnd(2.2, 3.6), ry: rnd(1.1, 1.9), rot: rnd(0, 6.28), vrot: rnd(-0.04, 0.04), phase: rnd(0, 6.28), col: leafCols[i % leafCols.length], alpha: rnd(0.55, 0.88) });
+            }
+        }
+        this.areaSeasonParticles = seas;
+
+        const ctx = cv.getContext("2d");
+        if (!ctx) return;
+        const tick = (now: number) => {
+            if (!document.body.contains(cv)) { this.stopAreaWeatherCanvas(); return; }
+            ctx.clearRect(0, 0, W, H);
+
+            // 1. Disegna Meteo
+            if (mode === "pioggia" || mode === "temporale") {
+                const mist = ctx.createLinearGradient(0, H * 0.55, 0, H);
+                mist.addColorStop(0, "rgba(140, 170, 210, 0)");
+                mist.addColorStop(1, mode === "temporale" ? "rgba(95, 125, 165, 0.20)" : "rgba(130, 160, 195, 0.12)");
+                ctx.fillStyle = mist;
+                ctx.fillRect(0, H * 0.55, W, H * 0.45);
+                ctx.lineCap = "round";
+                for (const p of this.areaWeatherParticles) {
+                    p.x += p.vx; p.y += p.vy;
+                    if (p.y > H + 15 || p.x < -30) { p.x = rnd(-10, W + 45); p.y = rnd(-35, -5); }
+                    const grad = ctx.createLinearGradient(p.x, p.y, p.x - p.vx * 1.6, p.y - p.len);
+                    grad.addColorStop(0, `rgba(210, 232, 255, ${p.alpha.toFixed(2)})`);
+                    grad.addColorStop(1, "rgba(180, 210, 245, 0)");
+                    ctx.strokeStyle = grad; ctx.lineWidth = p.width;
+                    ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p.x - p.vx * 1.4, p.y - p.len); ctx.stroke();
+                }
+                if (mode === "temporale") {
+                    if (now >= this.areaNextLightningAt) {
+                        this.areaLightningAlpha = rnd(0.32, 0.58);
+                        this.areaNextLightningAt = now + (Math.random() < 0.3 ? rnd(160, 320) : rnd(4200, 10500));
+                    }
+                    if (this.areaLightningAlpha > 0.01) {
+                        this.drawSoftEllipse(ctx, W * 0.5, 12, W * 0.72, H * 0.85, `rgba(225, 240, 255, ${this.areaLightningAlpha.toFixed(2)})`, "rgba(140, 180, 255, 0)");
+                        this.areaLightningAlpha *= 0.84;
+                    }
+                }
+            } else if (mode === "neve" || mode === "bufera") {
+                for (const p of this.areaWeatherParticles) {
+                    p.y += p.vy;
+                    p.x += p.vx + Math.sin(now * p.driftFreq + p.phase) * p.driftAmp;
+                    if (p.y > H + 6) { p.y = -6; p.x = rnd(0, W + (mode === "bufera" ? 40 : 0)); }
+                    if (p.x < -8) p.x = W + 6;
+                    if (p.x > W + 8) p.x = -6;
+                    const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 1.6);
+                    g.addColorStop(0, `rgba(245, 250, 255, ${p.alpha.toFixed(2)})`);
+                    g.addColorStop(1, "rgba(220, 238, 255, 0)");
+                    ctx.fillStyle = g;
+                    ctx.beginPath(); ctx.arc(p.x, p.y, p.r * 1.6, 0, Math.PI * 2); ctx.fill();
+                }
+            } else if (mode === "sabbia") {
+                for (const p of this.areaWeatherParticles) {
+                    p.x += p.vx;
+                    if (p.cloud) {
+                        if (p.x - p.rx > W + 20) p.x = -p.rx - 20;
+                        this.drawSoftEllipse(ctx, p.x, p.y, p.rx, p.ry, `rgba(218, 168, 92, ${p.alpha.toFixed(3)})`, "rgba(180, 128, 56, 0)");
+                    } else {
+                        p.y += p.vy;
+                        if (p.x > W + 8) { p.x = -8; p.y = rnd(0, H); }
+                        ctx.fillStyle = `rgba(235, 192, 120, ${p.alpha.toFixed(2)})`;
+                        ctx.fillRect(p.x, p.y, p.r * 1.6, p.r * 0.7);
+                    }
+                }
+            } else if (mode === "nuvoloso") {
+                for (const p of this.areaWeatherParticles) {
+                    p.x += p.vx;
+                    if (p.x - p.rx > W + 20) p.x = -p.rx - 20;
+                    this.drawSoftEllipse(ctx, p.x, p.y, p.rx, p.ry, `rgba(115, 130, 152, ${p.alpha.toFixed(3)})`, "rgba(60, 72, 92, 0)");
+                }
+            }
+
+            // 2. Disegna Effetti Ambientali per Bioma
+            if (biome === "calore") {
+                for (const p of this.areaAmbientParticles) {
+                    p.y += p.vy;
+                    const waveX = p.x + Math.sin(now * 0.0014 + p.phase) * 14;
+                    if (p.y + p.ry < H * 0.35) { p.y = H + p.ry; p.x = rnd(20, W - 20); }
+                    this.drawSoftEllipse(ctx, waveX, p.y, p.rx, p.ry, `rgba(255, 200, 110, ${p.alpha.toFixed(3)})`, "rgba(255, 175, 70, 0)");
+                }
+            } else if (biome === "giungla") {
+                for (const p of this.areaAmbientParticles) {
+                    if (p.mist) {
+                        p.x += p.vx;
+                        if (p.x - p.rx > W + 20) p.x = -p.rx - 20;
+                        this.drawSoftEllipse(ctx, p.x, p.y, p.rx, p.ry, `rgba(120, 185, 145, ${p.alpha.toFixed(3)})`, "rgba(80, 140, 105, 0)");
+                    } else {
+                        p.x += p.vx + Math.sin(now * p.freq + p.phase) * 0.25;
+                        p.y += p.vy + Math.cos(now * p.freq * 1.2 + p.phase) * 0.18;
+                        if (p.x < 5) p.x = W - 5; if (p.x > W - 5) p.x = 5;
+                        if (p.y < 15) p.y = H - 15; if (p.y > H - 10) p.y = 20;
+                        const pulse = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(now * 0.003 + p.phase));
+                        const col = p.glow ? `rgba(205, 255, 130, ${(pulse * 0.72).toFixed(2)})` : `rgba(25, 22, 18, ${(pulse * 0.55).toFixed(2)})`;
+                        ctx.fillStyle = col;
+                        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+                    }
+                }
+            } else if (biome === "gelo") {
+                for (const p of this.areaAmbientParticles) {
+                    p.y += p.vy;
+                    p.x += Math.sin(now * 0.001 + p.phase) * 0.18;
+                    if (p.y > H + 4) { p.y = -4; p.x = rnd(0, W); }
+                    const shimmer = p.alpha * (0.55 + 0.45 * Math.sin(now * 0.004 + p.phase));
+                    ctx.fillStyle = `rgba(215, 242, 255, ${shimmer.toFixed(2)})`;
+                    ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+                }
+            } else if (biome === "brace") {
+                for (const p of this.areaAmbientParticles) {
+                    p.y += p.vy;
+                    if (p.smoke) {
+                        if (p.y + p.ry < 0) { p.y = H + p.ry; p.x = rnd(20, W - 20); }
+                        this.drawSoftEllipse(ctx, p.x + Math.sin(now * 0.0009 + p.y * 0.02) * 8, p.y, p.rx, p.ry, `rgba(90, 72, 66, ${p.alpha.toFixed(3)})`, "rgba(30, 22, 20, 0)");
+                    } else {
+                        p.x += Math.sin(now * 0.002 + p.phase) * 0.35;
+                        if (p.y < -6) { p.y = H + 6; p.x = rnd(10, W - 10); }
+                        const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 2);
+                        g.addColorStop(0, `rgba(255, 195, 85, ${p.alpha.toFixed(2)})`);
+                        g.addColorStop(1, "rgba(255, 90, 20, 0)");
+                        ctx.fillStyle = g;
+                        ctx.beginPath(); ctx.arc(p.x, p.y, p.r * 2, 0, Math.PI * 2); ctx.fill();
+                    }
+                }
+            } else if (biome === "uccelli" && mode === "sereno") {
+                if (now >= this.areaNextBirdAt && this.areaBirds.length === 0) {
+                    const dir = Math.random() < 0.5 ? 1 : -1;
+                    const baseY = rnd(18, 52);
+                    const cnt = Math.floor(rnd(2, 4));
+                    for (let i = 0; i < cnt; i++) {
+                        this.areaBirds.push({
+                            x: dir > 0 ? -15 - i * rnd(12, 22) : W + 15 + i * rnd(12, 22),
+                            y: baseY + rnd(-8, 10),
+                            vx: dir * rnd(0.85, 1.35),
+                            wingPhase: rnd(0, 6.28),
+                            size: rnd(2.8, 4.2)
+                        });
+                    }
+                    this.areaNextBirdAt = now + rnd(9000, 18000);
+                }
+                ctx.strokeStyle = "rgba(25, 22, 20, 0.55)";
+                ctx.lineWidth = 1.1;
+                for (let i = this.areaBirds.length - 1; i >= 0; i--) {
+                    const b = this.areaBirds[i];
+                    b.x += b.vx;
+                    b.y += Math.sin(now * 0.004 + b.wingPhase) * 0.12;
+                    const flap = Math.sin(now * 0.018 + b.wingPhase) * (b.size * 0.65);
+                    ctx.beginPath();
+                    ctx.moveTo(b.x - b.size, b.y - flap);
+                    ctx.quadraticCurveTo(b.x - b.size * 0.4, b.y - b.size * 0.4, b.x, b.y);
+                    ctx.quadraticCurveTo(b.x + b.size * 0.4, b.y - b.size * 0.4, b.x + b.size, b.y - flap);
+                    ctx.stroke();
+                    if (b.x < -30 || b.x > W + 30) this.areaBirds.splice(i, 1);
+                }
+            } else if (biome === "mare") {
+                for (const p of this.areaAmbientParticles) {
+                    if (p.caustic) {
+                        const sx = p.x + Math.sin(now * 0.0012 + p.phase) * 18;
+                        const a = p.alpha * (0.6 + 0.4 * Math.sin(now * 0.002 + p.phase));
+                        this.drawSoftEllipse(ctx, sx, p.y, p.rx, p.ry, `rgba(120, 225, 255, ${a.toFixed(3)})`, "rgba(60, 170, 220, 0)");
+                    } else {
+                        p.y += p.vy;
+                        const bx = p.x + Math.sin(now * 0.0025 + p.phase) * 3.5;
+                        if (p.y < -6) { p.y = H + 6; p.x = rnd(10, W - 10); }
+                        ctx.strokeStyle = `rgba(190, 240, 255, ${p.alpha.toFixed(2)})`;
+                        ctx.lineWidth = 0.85;
+                        ctx.beginPath(); ctx.arc(bx, p.y, p.r, 0, Math.PI * 2); ctx.stroke();
+                    }
+                }
+            } else if (biome === "cripta") {
+                for (const p of this.areaAmbientParticles) {
+                    if (p.mist) {
+                        p.x += p.vx;
+                        if (p.x - p.rx > W + 20) p.x = -p.rx - 20;
+                        this.drawSoftEllipse(ctx, p.x, p.y, p.rx, p.ry, `rgba(145, 168, 195, ${p.alpha.toFixed(3)})`, "rgba(90, 110, 135, 0)");
+                    } else {
+                        p.x += p.vx + Math.sin(now * p.freq + p.phase) * 0.18;
+                        p.y += p.vy + Math.cos(now * p.freq * 1.1 + p.phase) * 0.14;
+                        if (p.x < 10) p.x = W - 10; if (p.x > W - 10) p.x = 10;
+                        if (p.y < 20) p.y = H * 0.78; if (p.y > H - 15) p.y = H * 0.3;
+                        const pulse = 0.4 + 0.6 * (0.5 + 0.5 * Math.sin(now * 0.0028 + p.phase));
+                        const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 3.2);
+                        g.addColorStop(0, `rgba(170, 235, 255, ${(pulse * 0.75).toFixed(2)})`);
+                        g.addColorStop(1, "rgba(100, 180, 255, 0)");
+                        ctx.fillStyle = g;
+                        ctx.beginPath(); ctx.arc(p.x, p.y, p.r * 3.2, 0, Math.PI * 2); ctx.fill();
+                    }
+                }
+            } else if (biome === "sottosuolo") {
+                for (const p of this.areaAmbientParticles) {
+                    p.x += p.vx + Math.sin(now * 0.0016 + p.phase) * 0.12;
+                    p.y += p.vy;
+                    if (p.y < -5) { p.y = H + 5; p.x = rnd(8, W - 8); }
+                    if (p.x < 0) p.x = W; if (p.x > W) p.x = 0;
+                    const pulse = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(now * 0.0024 + p.phase));
+                    const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 2.4);
+                    g.addColorStop(0, p.cyan ? `rgba(110, 245, 255, ${(pulse * 0.72).toFixed(2)})` : `rgba(205, 130, 255, ${(pulse * 0.72).toFixed(2)})`);
+                    g.addColorStop(1, p.cyan ? "rgba(60, 190, 230, 0)" : "rgba(140, 60, 210, 0)");
+                    ctx.fillStyle = g;
+                    ctx.beginPath(); ctx.arc(p.x, p.y, p.r * 2.4, 0, Math.PI * 2); ctx.fill();
+                }
+            }
+
+            // 3. Disegna Stagioni (Petali / Foglie)
+            if (season === "primavera" || season === "autunno") {
+                for (const p of this.areaSeasonParticles) {
+                    p.x += p.vx + Math.sin(now * 0.0018 + p.phase) * 0.35;
+                    p.y += p.vy;
+                    p.rot += p.vrot;
+                    if (p.y > H + 8 || p.x > W + 12) { p.x = rnd(-25, W * 0.85); p.y = rnd(-18, -4); }
+                    ctx.save();
+                    ctx.translate(p.x, p.y);
+                    ctx.rotate(p.rot);
+                    ctx.globalAlpha = p.alpha;
+                    ctx.fillStyle = season === "primavera" ? (p.pink ? "#f7b8cc" : "#fff2f6") : p.col;
+                    ctx.beginPath();
+                    ctx.ellipse(0, 0, p.rx, p.ry, 0, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.restore();
+                }
+            }
+
+            this.areaWeatherRaf = requestAnimationFrame(tick);
+        };
+        this.areaWeatherRaf = requestAnimationFrame(tick);
+    }
+
+    private resolveHeroPortraitBase(el: HTMLElement): string | null {
+        if (el.className === this.heroPortraitLastClass && this.heroPortraitBase !== null) {
+            return this.heroPortraitBase;
+        }
+        const prevInline = el.style.backgroundImage;
+        if (prevInline) el.style.backgroundImage = "";
+        const computedBg = window.getComputedStyle(el).backgroundImage || "";
+        if (prevInline) el.style.backgroundImage = prevInline;
+
+        let base: string | null = null;
+        let isStatic = false;
+        const mPortrait = /images\/rpg\/portraits\/([a-z0-9_]+?)(?:_(?:dmg[1-4]|hit))?\.jpg/i.exec(computedBg);
+        if (mPortrait) {
+            base = mPortrait[1];
+            isStatic = false;
+        } else {
+            const mMob = /images\/rpg\/mobs\/([a-z0-9_]+?)(?:_hit)?\.jpg/i.exec(computedBg);
+            if (mMob) {
+                base = mMob[1];
+                isStatic = true;
+            }
+        }
+
+        this.heroPortraitLastClass = el.className;
+        this.heroPortraitBase = base;
+        this.heroPortraitIsStatic = isStatic;
+        if (base) {
+            const cacheKey = (isStatic ? "mob:" : "pg:") + base;
+            if (!LayoutManager.heroPortraitPreloaded.has(cacheKey)) {
+                LayoutManager.heroPortraitPreloaded.add(cacheKey);
+                if (isStatic) {
+                    const img = new Image();
+                    img.src = `images/rpg/mobs/${base}_hit.jpg`;
+                } else {
+                    ["_dmg1.jpg", "_dmg2.jpg", "_dmg3.jpg", "_dmg4.jpg", "_hit.jpg", "_hit_overlay.png"].forEach((sfx) => {
+                        const img = new Image();
+                        img.src = `images/rpg/portraits/${base}${sfx}`;
+                    });
+                }
+            }
+        }
+        return base;
+    }
+
+    private applyHeroPortraitVisual(el: HTMLElement) {
+        const base = this.resolveHeroPortraitBase(el);
+        if (!base) return;
+        el.dataset.dmgStage = this.heroPortraitIsStatic ? "static" : String(this.heroPortraitStage);
+        if (this.heroPortraitIsStatic) {
+            if (this.heroPortraitHitActive) {
+                el.style.backgroundImage = `url("images/rpg/mobs/${base}_hit.jpg")`;
+            } else {
+                el.style.backgroundImage = "";
+            }
+            return;
+        }
+        if (this.heroPortraitHitActive) {
+            if (this.heroPortraitStage > 0) {
+                el.style.backgroundImage = `url("images/rpg/portraits/${base}_hit_overlay.png"), url("images/rpg/portraits/${base}_dmg${this.heroPortraitStage}.jpg")`;
+            } else {
+                el.style.backgroundImage = `url("images/rpg/portraits/${base}_hit.jpg")`;
+            }
+        } else if (this.heroPortraitStage > 0) {
+            el.style.backgroundImage = `url("images/rpg/portraits/${base}_dmg${this.heroPortraitStage}.jpg")`;
+        } else {
+            el.style.backgroundImage = "";
+        }
+    }
+
+    public triggerHeroPortraitHitFlash(opts?: { durationMs?: number; force?: boolean }) {
+        const el = document.querySelector('[data-ctrl-id="hero_portrait"]') as HTMLElement | null;
+        if (!el) return;
+        const base = this.resolveHeroPortraitBase(el);
+        if (!base) return;
+        const now = Date.now();
+        const minGap = opts?.force ? 550 : 1800;
+        if (now - this.heroPortraitLastHitAt < minGap) return;
+        this.heroPortraitLastHitAt = now;
+        this.heroPortraitHitActive = true;
+        this.applyHeroPortraitVisual(el);
+        if (this.heroPortraitHitTimer) clearTimeout(this.heroPortraitHitTimer);
+        const duration = opts?.durationMs ?? 360;
+        this.heroPortraitHitTimer = setTimeout(() => {
+            this.heroPortraitHitActive = false;
+            this.heroPortraitHitTimer = null;
+            const cur = document.querySelector('[data-ctrl-id="hero_portrait"]') as HTMLElement | null;
+            if (cur) this.applyHeroPortraitVisual(cur);
+        }, duration);
+    }
+
+    public updateHeroPortraitDamageState(allowHitFlash: boolean) {
+        const el = document.querySelector('[data-ctrl-id="hero_portrait"]') as HTMLElement | null;
+        if (!el) return;
+        const sthis = this.getScriptThis();
+        const rawHp = (sthis && sthis["TSHp"] !== undefined) ? sthis["TSHp"] : this.scripting?.getVariableValue("TSHp");
+        const rawMax = (sthis && sthis["TSMaxHp"] !== undefined) ? sthis["TSMaxHp"] : this.scripting?.getVariableValue("TSMaxHp");
+        const spells = String((sthis && sthis["TSSpells"] !== undefined) ? sthis["TSSpells"] : (this.scripting?.getVariableValue("TSSpells") || ""));
+        const hp = parseInt(String(rawHp), 10);
+        const maxHp = parseInt(String(rawMax), 10);
+        const hasValidHp = Number.isFinite(hp) && Number.isFinite(maxHp) && maxHp > 0;
+        const hpPct = hasValidHp ? (hp / maxHp) * 100 : 100;
+
+        // Bordo ritratto reattivo (Sanctuary / HP critici <=30%)
+        el.dataset.sanc = spells.indexOf("S") !== -1 ? "1" : "0";
+        el.dataset.lowhp = (hasValidHp && hpPct <= 30) ? "1" : "0";
+
+        // Auto-stato svenuto quando HP <= 0
+        if (hasValidHp && hp <= 0 && this.areaStatus !== "unconscious") {
+            this.setAreaStatus("unconscious");
+        } else if (hasValidHp && hp > 0 && this.areaStatus === "unconscious") {
+            this.setAreaStatus(null);
+        }
+
+        // Soglie richieste: 100-81% (0), 80-61% (1), 60-31% (2), 30-5% (3), <5% o negativo (4)
+        let nextStage = 0;
+        if (hasValidHp && (hp <= 0 || hpPct < 5)) nextStage = 4;
+        else if (hpPct <= 30) nextStage = 3;
+        else if (hpPct <= 60) nextStage = 2;
+        else if (hpPct <= 80) nextStage = 1;
+
+        const prevStage = this.heroPortraitStage;
+        const prevHp = this.heroPortraitLastHp;
+        this.heroPortraitStage = nextStage;
+        if (hasValidHp) this.heroPortraitLastHp = hp;
+
+        // Attiva il frame "_hit" solo su colpi rilevanti (>=12% HP persi in un colpo o cambio fascia danno)
+        let shouldFlash = false;
+        if (allowHitFlash && hasValidHp && prevHp !== null && hp < prevHp) {
+            const dropPct = ((prevHp - hp) / maxHp) * 100;
+            if (dropPct >= 12 || nextStage > prevStage) {
+                shouldFlash = true;
+            }
+        }
+
+        if (shouldFlash) {
+            this.triggerHeroPortraitHitFlash({ durationMs: 340, force: false });
+        } else {
+            this.applyHeroPortraitVisual(el);
         }
     }
 
@@ -497,6 +1281,32 @@ export class LayoutManager {
         this.askingUser = prof
         const skipped = this.scripting.getScriptThis()["skipLayoutVersion"];
 
+        const wantMedieval = LayoutManager.isMedievalTheme();
+        const hasMedieval = LayoutManager.isMedievalLayoutDef(prof.layout);
+        const themeMismatch = wantMedieval !== hasMedieval;
+
+        if (themeMismatch) {
+            if (!prof.layout.customized) {
+                await this.updateLayout(prof, this.onlineBaseLayout);
+                setTimeout(() => {
+                    this.reloadLayout();
+                }, 100);
+                this.askingUser = null;
+                return;
+            } else {
+                const targetName = wantMedieval ? "Medievale RPG" : "Classico";
+                const r = await Messagebox.Question(`Il tema attivo richiede il layout ${targetName}, ma questo personaggio usa un layout personalizzato di un altro tema.\n\nVuoi passare al layout ${targetName} predefinito? (Scegli No per mantenere il tuo layout attuale)`);
+                if (r.button == Button.Ok) {
+                    await this.updateLayout(prof, this.onlineBaseLayout);
+                    setTimeout(() => {
+                        this.reloadLayout();
+                    }, 100);
+                }
+                this.askingUser = null;
+                return;
+            }
+        }
+
         if ((prof.layout.version||0) < this.onlineBaseLayout.version && (!skipped || skipped < this.onlineBaseLayout.version)) {
             if (prof.layout.customized) {
                 const r = await Messagebox.Question(`Questo personaggio sta usando una predisposizione schermo propria\n
@@ -588,6 +1398,16 @@ Se ora rispondi No dovrai aggiornare manualmente dalla finestra Disposizione sch
         this.variableChangedMap.clear();
         this.variableStyleChangedMap.clear();
         this.controls.clear();
+        this.heroPortraitBase = null;
+        this.heroPortraitLastClass = "";
+        this.heroPortraitStage = 0;
+        this.heroPortraitLastHp = null;
+        this.heroPortraitHitActive = false;
+        this.stopAreaWeatherCanvas();
+        if (this.heroPortraitHitTimer) {
+            clearTimeout(this.heroPortraitHitTimer);
+            this.heroPortraitHitTimer = null;
+        }
     }
 
     public exportToFile() {
@@ -685,6 +1505,8 @@ Se ora rispondi No dovrai aggiornare manualmente dalla finestra Disposizione sch
         }
 
         this.loadHierarchical();
+        this.updateHeroPortraitDamageState(false);
+        this.applyAreaAtmosphere();
     }
 
     static getForecolor(layout: LayoutDefinition) {
@@ -929,6 +1751,12 @@ Se ora rispondi No dovrai aggiornare manualmente dalla finestra Disposizione sch
         const el = ui[0] as HTMLElement;
         el.style.setProperty("--gauge-pct", `${percent}%`);
         el.style.background = `linear-gradient(90deg, ${color} 0 ${percent}%, rgba(0,0,0,0.3) ${percent}% ${percent}%, ${bcolor} ${percent+1}% 100%)`;
+        if (c.gauge && c.gauge.indexOf("TickRemaining") !== -1) {
+            el.dataset.tickSoon = (Number.isFinite(val) && val > 0 && val <= 5) ? "1" : "0";
+        }
+        if (c.gauge && c.gauge.indexOf("TSHp") !== -1) {
+            this.updateHeroPortraitDamageState(true);
+        }
     }
 
     checkVisible(c: Control) {
@@ -1924,7 +2752,12 @@ Se ora rispondi No dovrai aggiornare manualmente dalla finestra Disposizione sch
     }
 
     public async loadBaseLayout(prof:Profile) {
-        var ly = await $.ajax("./baseLayout.json?rnd="+Math.random());
+        let ly = null;
+        try {
+            ly = await $.ajax(LayoutManager.getBaseLayoutUrl() + "?rnd=" + Math.random());
+        } catch {
+            ly = await $.ajax("./baseLayout.json?rnd=" + Math.random());
+        }
         if ((denyClientVersion(ly))) {
             Messagebox.Show("Errore", `E' impossibile caricare questa versione.\nE' richiesta una versione piu' alta del client.\n\nAggiorna il client che usi per poter usare questa configurazione.\n\n<a href="https://temporasanguinis.github.io/TS2-Client/" target="_blank">Scarica l'ultima versione da qui</a>`)
             return;

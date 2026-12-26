@@ -834,10 +834,10 @@ export async function setupWorkers(clientConfig: clientConfig) {
 }
 
 export namespace TsClient {
-    let theme_name: string = "metro";
-    let theme_brightness: string = "light";
-    let theme_codemirror: string = "neat";
-    let theme_style: string = "";
+    let theme_name: string = "metrodark";
+    let theme_brightness: string = "dark";
+    let theme_codemirror: string = "material";
+    let theme_style: string = "theme-medieval";
 
     export let client: Client;
     export let baseConfig = new UserConfig();

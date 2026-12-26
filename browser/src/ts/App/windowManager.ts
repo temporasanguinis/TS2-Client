@@ -32,6 +32,7 @@ export interface WindowData {
     fontSize?:number;
     anchorWidth?:number;
     anchorHeight?:number;
+    displayTitle?:string;
 }
 
 export interface WindowDefinition {
@@ -45,6 +46,19 @@ export interface WindowDefinition {
 }
 
 export class WindowManager {
+    private static readonly DEFAULT_WINDOW_META: { [key: string]: { title: string; tooltip: string } } = {
+        "Social":     { title: "CHAT GLOBALE",  tooltip: "Messaggi e comunicazioni degli altri giocatori e degli NPC" },
+        "Gruppo":     { title: "STATUS GRUPPO", tooltip: "Status dei membri del gruppo" },
+        "Group Tell": { title: "CHAT GRUPPO",   tooltip: "Messaggi e comunicazioni dei giocatori che fanno parte del tuo gruppo" }
+    };
+
+    public static getDefaultTitle(name: string): string {
+        return WindowManager.DEFAULT_WINDOW_META[name]?.title || name;
+    }
+
+    public static getDefaultTooltip(name: string): string {
+        return WindowManager.DEFAULT_WINDOW_META[name]?.tooltip || "";
+    }
     
     private loading:boolean = false;
     private saving:boolean = false;
@@ -410,29 +424,31 @@ export class WindowManager {
 
     async showSettings(window: string, parent:JQuery) {
         const wnd = this.windows.get(window);
-        const r = await Messagebox.ShowMultiInput("Impostazioni finestra (campi vuoti per predefinito)", ["Font (nome o famiglia di font)", "Grandezza font (in pixel)", "Larghezza ancorata", "Altezza ancorata", "Cancella finestra!"], [wnd.data.font||"",wnd.data.fontSize?wnd.data.fontSize.toString():"",wnd.data.anchorWidth?wnd.data.anchorWidth.toString():"",wnd.data.anchorHeight?wnd.data.anchorHeight.toString():"", false])
+        const r = await Messagebox.ShowMultiInput("Impostazioni finestra (campi vuoti per predefinito)", ["Titolo visualizzato (lascia vuoto per nome predefinito)", "Font (nome o famiglia di font)", "Grandezza font (in pixel)", "Larghezza ancorata", "Altezza ancorata", "Cancella finestra!"], [wnd.data.displayTitle||"", wnd.data.font||"",wnd.data.fontSize?wnd.data.fontSize.toString():"",wnd.data.anchorWidth?wnd.data.anchorWidth.toString():"",wnd.data.anchorHeight?wnd.data.anchorHeight.toString():"", false])
         if (r.button == Button.Ok) {
-            if (r.results[0]) {
-                wnd.data.font = r.results[0]
+            const customTitle = (r.results[0] || "").trim();
+            wnd.data.displayTitle = customTitle ? customTitle : undefined;
+            if (r.results[1]) {
+                wnd.data.font = r.results[1]
             } else {
                 wnd.data.font = undefined
             }
-            if (r.results[1]) {
-                wnd.data.fontSize = Number(r.results[1])
+            if (r.results[2]) {
+                wnd.data.fontSize = Number(r.results[2])
             } else {
                 wnd.data.fontSize = undefined
             }
-            if (r.results[2]) {
-                wnd.data.anchorWidth = Number(r.results[2])
+            if (r.results[3]) {
+                wnd.data.anchorWidth = Number(r.results[3])
             } else {
                 wnd.data.anchorWidth = undefined
             }
-            if (r.results[3]) {
-                wnd.data.anchorHeight = Number(r.results[3])
+            if (r.results[4]) {
+                wnd.data.anchorHeight = Number(r.results[4])
             } else {
                 wnd.data.anchorHeight = undefined
             }
-            if (r.results[4]) {
+            if (r.results[5]) {
                 let r = await Messagebox.Question("Sei sicuro di voler cancellare questa finestra?")
                 if (r.button == Button.Ok) await this.destroyWindow(wnd.data.name, true)
             } else {
@@ -443,11 +459,30 @@ export class WindowManager {
     }
 
     private applySettings(wnd: WindowDefinition, parent: JQuery) {
-        if (!parent.length) return;
-        if (wnd.window.length) {
+        if (!wnd || !parent || !parent.length) return;
+        const shownTitle = wnd.data.displayTitle || WindowManager.getDefaultTitle(wnd.data.name);
+        const tip = WindowManager.getDefaultTooltip(wnd.data.name);
+        const titleSpan = parent.find(".ts-win-title");
+        if (titleSpan.length) {
+            titleSpan.text(shownTitle);
+            if (tip) titleSpan.attr("title", tip);
+        } else {
+            const hdrDiv = parent.find(".jqx-window-header > div").filter((_, el) => {
+                const cls = (el as HTMLElement).className || "";
+                return !cls.includes("button") && !cls.includes("jqx-window-");
+            }).first();
+            if (hdrDiv.length) {
+                hdrDiv.text(shownTitle);
+                if (tip) hdrDiv.attr("title", tip);
+            }
+        }
+        if (tip) {
+            parent.find(".jqx-window-header").attr("title", tip);
+        }
+        if (wnd.window && wnd.window.length) {
             this.applyDockSizes(wnd);
         }
-        if (wnd.window.length && (<any>$(wnd.window))[0] && (<any>$(wnd.window))[0].sizeChanged) {
+        if (wnd.window && wnd.window.length && (<any>$(wnd.window))[0] && (<any>$(wnd.window))[0].sizeChanged) {
             var duration = (<any>$(wnd.window)).jqxWindow('collapseAnimationDuration');
             setTimeout(() => {
                 if ((<any>$(wnd.window))[0]?.sizeChanged) {
@@ -617,9 +652,11 @@ export class WindowManager {
             win.className = "win-"+name.replace(/ /g,"-") + " customWindow";
             document.body.appendChild(win);
 
+            const defTitle = (createData && createData.displayTitle) || WindowManager.getDefaultTitle(name);
+            const defTip = WindowManager.getDefaultTooltip(name);
             win.innerHTML = `
             <!--header-->
-            <div>${name}</div>
+            <div><span class="ts-win-title" title="${defTip}">${defTitle}</span></div>
             <!--content-->
             <div>
                 <div class="${$("#winOutput")[0].classList} full scrollable" id="win-${name.replace(/ /g,"-")}"></div>
@@ -764,6 +801,10 @@ export class WindowManager {
             }
             data.visible = false;
             self.save();
+            self.updateWindowList();
+            if (!self.loading) {
+                self.showWindowToast(`Finestra "${data.displayTitle || name}" nascosta — riaprila dal menu Finestre`);
+            }
         });
 
         w.on('collapse', function (event:any) {
@@ -805,6 +846,7 @@ export class WindowManager {
                 fontSize: (createData?createData.fontSize:undefined)||(defaults?defaults.data.fontSize:undefined),
                 anchorWidth: (createData?createData.anchorWidth:undefined)||(defaults?defaults.data.anchorWidth:undefined),
                 anchorHeight: (createData?createData.anchorHeight:undefined)||(defaults?defaults.data.anchorHeight:undefined),
+                displayTitle: (createData?createData.displayTitle:undefined)||(defaults?defaults.data.displayTitle:undefined)||WindowManager.DEFAULT_WINDOW_META[name]?.title,
             }
         }
 
@@ -826,6 +868,7 @@ export class WindowManager {
         def.data.fontSize = ((defaults && defaults.data) ? defaults.data.fontSize : undefined);
         def.data.anchorWidth = ((defaults && defaults.data) ? defaults.data.anchorWidth : undefined);
         def.data.anchorHeight = ((defaults && defaults.data) ? defaults.data.anchorHeight : undefined);
+        def.data.displayTitle = ((defaults && defaults.data && defaults.data.displayTitle) ? defaults.data.displayTitle : WindowManager.DEFAULT_WINDOW_META[name]?.title);
 
         if ((defaults && defaults.data.visible)||!defaults) {
             if (autoOpen === undefined || autoOpen!=false) (async () => {await this.show(name);})()
@@ -868,8 +911,39 @@ export class WindowManager {
         }
     }
 
+    private showWindowToast(msg: string) {
+        const id = "ts2-win-toast";
+        let el = document.getElementById(id);
+        if (!el) {
+            el = document.createElement("div");
+            el.id = id;
+            el.style.cssText = "position:fixed;bottom:52px;right:18px;z-index:99999;background:rgba(18,16,14,0.94);color:#f0dec0;border:1px solid rgba(212,175,55,0.55);border-radius:6px;padding:8px 14px;font-size:12px;box-shadow:0 4px 16px rgba(0,0,0,0.55);pointer-events:none;transition:opacity 0.25s;";
+            document.body.appendChild(el);
+        }
+        el.textContent = msg;
+        el.style.opacity = "1";
+        clearTimeout((el as any)._tm);
+        (el as any)._tm = setTimeout(() => { if (el) el.style.opacity = "0"; }, 3400);
+    }
+
+    public async reopenAllClosed() {
+        let reopened = 0;
+        for (const [name, w] of this.windows) {
+            if (name === "Mapper") continue;
+            if (!w.data.visible) {
+                await this.show(name);
+                reopened++;
+            }
+        }
+        this.updateWindowList();
+        if (reopened > 0) {
+            this.showWindowToast(`Riapert${reopened === 1 ? "a 1 finestra" : "e " + reopened + " finestre"}!`);
+        }
+    }
+
     public async show(window:string) {
         var w = this.windows.get(window);
+        if (!w) return null;
         if (w.data) {
             w.data.visible = true
         }
@@ -890,6 +964,8 @@ export class WindowManager {
             w = this.createWindow(window, w.data, false, true);
         }
         if ((w && w.window) && !this.loading) {
+            // Rimuovi eventuale display:none !important lasciato da toggleWinVisibility/close su finestre ancorate
+            (w.window[0] as HTMLElement).style.removeProperty("display");
             w.window.css("visibility","visible")
             w.window.css("opacity",0)
             setTimeout(()=>{
@@ -898,7 +974,21 @@ export class WindowManager {
                 }
             }, 100)
             if (!(<any>w.window).jqxWindow('isOpen')) (<any>w.window).jqxWindow("open");
-            this.bringToFront(w);
+            if (w.data.docked) {
+                this.dock(window, $(".jqx-window-header", w.window));
+            } else {
+                // Evita che finestre flottanti restino fuori schermo dopo cambi di risoluzione
+                const maxX = Math.max(20, window.length ? (globalThis.innerWidth - 120) : 800);
+                const maxY = Math.max(20, globalThis.innerHeight - 80);
+                if (w.data.x < 0 || w.data.x > maxX || w.data.y < 0 || w.data.y > maxY) {
+                    w.data.x = Math.min(Math.max(40, w.data.x), maxX);
+                    w.data.y = Math.min(Math.max(40, w.data.y), maxY);
+                    (<any>w.window).jqxWindow("move", w.data.x, w.data.y);
+                }
+                this.bringToFront(w);
+            }
+            this.save();
+            this.updateWindowList();
         }
         return w;
     }

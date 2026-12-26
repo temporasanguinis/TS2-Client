@@ -107,7 +107,18 @@
       "waterAccent": "#3a6956",
       "mossy": true,
       "torchGlow": "rgba(154, 212, 128, 0.16)",
-      "tiles": {}
+      "tiles": {
+        "inside": [
+          "images/rpg/tilesets/ruins_inside_v1.png",
+          "images/rpg/tilesets/ruins_inside_v0.png",
+          "images/rpg/tilesets/ruins_inside_v1.png"
+        ],
+        "field": [
+          "images/rpg/tilesets/ruins_field_v1.png",
+          "images/rpg/tilesets/ruins_field_v0.png",
+          "images/rpg/tilesets/ruins_field_v1.png"
+        ]
+      }
     },
     "frost": {
       "label": "Ghiacci / Artica",
@@ -299,7 +310,13 @@
       "sand": "#5e573c",
       "mossy": true,
       "torchGlow": "rgba(130, 215, 125, 0.18)",
-      "tiles": {}
+      "tiles": {
+        "water": [
+          "images/rpg/tilesets/swamp_water_v1.png",
+          "images/rpg/tilesets/swamp_water_v0.png",
+          "images/rpg/tilesets/swamp_water_v1.png"
+        ]
+      }
     },
     "astral": {
       "label": "Astrale / Via Lattea / Portali",
@@ -355,7 +372,13 @@
       "torchGlow": "rgba(255, 224, 138, 0.22)",
       "bridgeColor": "#e6d2a1",
       "marble": true,
-      "tiles": {}
+      "tiles": {
+        "inside": [
+          "images/rpg/tilesets/temple_inside_v1.png",
+          "images/rpg/tilesets/temple_inside_v0.png",
+          "images/rpg/tilesets/temple_inside_v1.png"
+        ]
+      }
     },
     "atlantis": {
       "label": "Sottomarino / Atlantide",
@@ -391,8 +414,8 @@
       "background": "#140d0c",
       "gridTint": "rgba(235, 165, 135, 0.07)",
       "vignette": "rgba(14, 5, 5, 0.54)",
-      "wallTop": "#8a2924",
-      "wallSide": "#3d110e",
+      "wallTop": "#6e3b2e",
+      "wallSide": "#361a12",
       "wallHighlight": "#d9a252",
       "corridor": "#664d3b",
       "corridorEdge": "#291b14",
@@ -400,7 +423,7 @@
       "stone": "#6e5c4e",
       "stoneDark": "#45372e",
       "wood": "#6e3e24",
-      "roof": "#9e231f",
+      "roof": "#783c2c",
       "carpet": "#8c1e1e",
       "carpetTrim": "#e6b95c",
       "grass": "#355931",
@@ -496,7 +519,93 @@
       "sand": "#d9bd84",
       "torchGlow": "rgba(255, 214, 128, 0.20)",
       "bridgeColor": "#d9c298",
-      "tiles": {}
+      "tiles": {
+        "water": [
+          "images/rpg/tilesets/coastal_water_v1.png",
+          "images/rpg/tilesets/coastal_water_v0.png",
+          "images/rpg/tilesets/coastal_water_v1.png"
+        ]
+      }
+    },
+    "chessboard": {
+      "label": "Scacchiera in Marmo",
+      "inherits": "default",
+      "background": "#0d0e12",
+      "gridTint": "rgba(235, 220, 185, 0.08)",
+      "vignette": "rgba(5, 6, 10, 0.50)",
+      "wallTop": "#d9d1c0",
+      "wallSide": "#5e5a52",
+      "wallHighlight": "#ffffff",
+      "corridor": "#4a4d57",
+      "corridorEdge": "#181a20",
+      "path": "#bfb6a3",
+      "stone": "#dcd4c3",
+      "stoneDark": "#242730",
+      "wood": "#6b543b",
+      "roof": "#4f5563",
+      "bridgeColor": "#e6c88a",
+      "torchGlow": "rgba(255, 228, 160, 0.20)",
+      "marble": true,
+      "tiles": {
+        "inside": [
+          "images/rpg/tilesets/chessboard_inside_v0.png",
+          "images/rpg/tilesets/chessboard_inside_v1.png"
+        ]
+      }
+    },
+    "sewers": {
+      "label": "Fogne / Acquedotti Sotterranei",
+      "inherits": "cavern",
+      "background": "#070c0b",
+      "gridTint": "rgba(115, 195, 170, 0.07)",
+      "vignette": "rgba(2, 8, 7, 0.62)",
+      "wallTop": "#44524a",
+      "wallSide": "#1b241f",
+      "wallHighlight": "#6f8578",
+      "corridor": "#39453e",
+      "corridorEdge": "#121a16",
+      "path": "#4e5c52",
+      "stone": "#3d4741",
+      "stoneDark": "#242b27",
+      "water": "#143b3e",
+      "waterAccent": "#5cb8a8",
+      "mossy": true,
+      "crystals": false,
+      "torchGlow": "rgba(125, 220, 175, 0.20)",
+      "bridgeColor": "#8fa896",
+      "tiles": {
+        "underground": [
+          "images/rpg/tilesets/sewers_underground_v0.png",
+          "images/rpg/tilesets/sewers_underground_v1.png"
+        ]
+      }
+    },
+    "temple": {
+      "label": "Tempio / Santuario / Gilda",
+      "inherits": "default",
+      "background": "#14110c",
+      "gridTint": "rgba(245, 212, 138, 0.08)",
+      "vignette": "rgba(10, 8, 4, 0.44)",
+      "wallTop": "#d6cdb9",
+      "wallSide": "#827864",
+      "wallHighlight": "#fff8e8",
+      "corridor": "#c7bc9f",
+      "corridorEdge": "#5c523e",
+      "path": "#cfb98c",
+      "stone": "#d4cbb8",
+      "stoneDark": "#a69c88",
+      "wood": "#825b34",
+      "roof": "#9c7c3e",
+      "bridgeColor": "#ebd296",
+      "torchGlow": "rgba(255, 220, 135, 0.24)",
+      "marble": true,
+      "tiles": {
+        "inside": [
+          "images/rpg/tilesets/temple_inside_v1.png",
+          "images/rpg/tilesets/temple_inside_v0.png",
+          "images/rpg/tilesets/temple_inside_v1.png"
+        ]
+      }
     }
   },
   "zoneTilesets": {
@@ -504,6 +613,7 @@
     "3": "greek",
     "5": "castle",
     "7": "castle",
+    "8": "chessboard",
     "10": "castle",
     "11": "mountain",
     "12": "village",
@@ -513,26 +623,31 @@
     "18": "default",
     "19": "frost",
     "20": "forest",
-    "21": "cavern",
+    "21": "sewers",
     "22": "abyss",
     "23": "abyss",
     "24": "abyss",
     "25": "forest",
     "26": "forest",
+    "28": "coastal",
     "32": "ruins",
     "35": "coastal",
+    "36": "temple",
     "40": "darkcity",
     "41": "cavern",
     "42": "castle",
+    "43": "temple",
     "46": "swamp",
     "49": "darkcity",
     "50": "forest",
     "51": "forest",
     "52": "castle",
     "54": "desert",
+    "59": "temple",
     "63": "darkcity",
     "65": "oriental",
     "70": "ruins",
+    "71": "temple",
     "72": "astral",
     "73": "castle",
     "74": "castle",
@@ -568,11 +683,12 @@
     "123": "forest",
     "124": "abyss",
     "125": "greek",
-    "127": "cavern",
-    "128": "cavern",
-    "129": "cavern",
+    "127": "sewers",
+    "128": "sewers",
+    "129": "sewers",
     "130": "forest",
     "132": "cavern",
+    "134": "temple",
     "135": "ruins",
     "136": "forest",
     "137": "darkcity",
@@ -597,8 +713,9 @@
     "170": "forest",
     "177": "village",
     "179": "cavern",
-    "180": "cavern",
+    "180": "sewers",
     "183": "ruins",
+    "184": "temple",
     "186": "forest",
     "188": "astral",
     "194": "astral",
@@ -619,10 +736,16 @@
     "213": "cavern",
     "215": "castle",
     "216": "swamp",
+    "217": "temple",
     "219": "astral",
+    "220": "temple",
     "221": "castle",
     "222": "cavern",
     "223": "castle",
     "224": "castle"
+  },
+  "zoneBackgrounds": {},
+  "roomTiles": {
+    "3025": "pack:default:city:0"
   }
 }

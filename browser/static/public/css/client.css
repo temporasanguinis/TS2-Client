@@ -3261,3 +3261,274 @@ code.hljs {
         radial-gradient(ellipse at center, transparent 58%, rgba(120, 6, 12, 0.42) 86%, rgba(155, 8, 16, 0.72) 100%);
     animation: ts-blood-splatter-fade 4.2s ease-out 1 forwards;
 }
+
+/* ==========================================================================
+   Generic Death Eyelids Fade & Animated Blood Splatter/Drip FX
+   (Theme-agnostic & game-agnostic visual effects)
+   ========================================================================== */
+@keyframes ts-death-blur-fade {
+    0%   { filter: blur(0px) saturate(1) brightness(1); }
+    28%  { filter: blur(2.5px) saturate(0.62) brightness(0.72); }
+    44%  { filter: blur(1.4px) saturate(0.74) brightness(0.82); }
+    78%  { filter: blur(7px) saturate(0.25) brightness(0.28); }
+    100% { filter: blur(12px) saturate(0.08) brightness(0.06); }
+}
+
+@keyframes ts-eyelid-top {
+    0%   { transform: translateY(-100%); }
+    32%  { transform: translateY(-38%); }
+    45%  { transform: translateY(-54%); }
+    86%  { transform: translateY(0%); }
+    100% { transform: translateY(0%); }
+}
+
+@keyframes ts-eyelid-bottom {
+    0%   { transform: translateY(100%); }
+    32%  { transform: translateY(38%); }
+    45%  { transform: translateY(54%); }
+    86%  { transform: translateY(0%); }
+    100% { transform: translateY(0%); }
+}
+
+@keyframes ts-death-vignette {
+    0%   { opacity: 0; }
+    35%  { opacity: 0.65; }
+    100% { opacity: 1; }
+}
+
+.ts-death-fading {
+    animation: ts-death-blur-fade 1.85s ease-in forwards !important;
+}
+
+.ts-death-eyelids {
+    position: fixed;
+    inset: 0;
+    z-index: 9998;
+    pointer-events: none;
+    overflow: hidden;
+    background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0) 24%, rgba(0, 0, 0, 0.88) 82%, #000 100%);
+    animation: ts-death-vignette 1.85s ease-in forwards;
+}
+
+.ts-death-eyelids::before,
+.ts-death-eyelids::after {
+    content: "";
+    position: absolute;
+    left: -6%;
+    width: 112%;
+    height: 62%;
+    pointer-events: none;
+}
+
+.ts-death-eyelids::before {
+    top: 0;
+    background: linear-gradient(180deg, #000000 0%, #000000 72%, rgba(0, 0, 0, 0.92) 86%, rgba(0, 0, 0, 0) 100%);
+    border-bottom-left-radius: 50% 18%;
+    border-bottom-right-radius: 50% 18%;
+    animation: ts-eyelid-top 1.85s cubic-bezier(0.45, 0.05, 0.55, 0.95) forwards;
+}
+
+.ts-death-eyelids::after {
+    bottom: 0;
+    background: linear-gradient(0deg, #000000 0%, #000000 72%, rgba(0, 0, 0, 0.92) 86%, rgba(0, 0, 0, 0) 100%);
+    border-top-left-radius: 50% 18%;
+    border-top-right-radius: 50% 18%;
+    animation: ts-eyelid-bottom 1.85s cubic-bezier(0.45, 0.05, 0.55, 0.95) forwards;
+}
+
+/* Animated Blood Splatter & Dripping Layer */
+@keyframes ts-blood-spray-in {
+    0%   { opacity: 0; transform: scale(0.84); }
+    10%  { opacity: 0.96; transform: scale(1.03); }
+    22%  { opacity: 0.9; transform: scale(1); }
+    72%  { opacity: 0.62; transform: scale(1); }
+    100% { opacity: 0; transform: scale(1); }
+}
+
+@keyframes ts-blood-drip-fall {
+    0%   { opacity: 0; transform: translateY(-10px) scaleY(0.35); }
+    12%  { opacity: 0.92; transform: translateY(0px) scaleY(0.85); }
+    75%  { opacity: 0.72; transform: translateY(62px) scaleY(1.25); }
+    100% { opacity: 0; transform: translateY(88px) scaleY(1.35); }
+}
+
+@keyframes ts-blood-vignette-pulse {
+    0%   { opacity: 0; }
+    14%  { opacity: 0.85; }
+    38%  { opacity: 0.35; }
+    58%  { opacity: 0.68; }
+    100% { opacity: 0; }
+}
+
+.ts-blood-fx-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 35;
+    overflow: hidden;
+}
+
+.ts-blood-fx-vignette {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at center, transparent 52%, rgba(125, 6, 12, 0.42) 82%, rgba(165, 8, 16, 0.82) 100%);
+    animation: ts-blood-vignette-pulse 4.1s ease-out forwards;
+}
+
+.ts-blood-fx-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    animation: ts-blood-spray-in 4.2s ease-out forwards;
+}
+
+.ts-blood-drip {
+    transform-origin: top center;
+    animation: ts-blood-drip-fall 3.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+.ts-blood-drip.d2 { animation-duration: 4.1s; animation-delay: 0.14s; }
+.ts-blood-drip.d3 { animation-duration: 3.5s; animation-delay: 0.08s; }
+.ts-blood-drip.d4 { animation-duration: 4.2s; animation-delay: 0.22s; }
+.ts-blood-drip.d5 { animation-duration: 3.9s; animation-delay: 0.18s; }
+
+@media (prefers-reduced-motion: reduce) {
+    .ts-death-fading { animation-duration: 0.6s !important; }
+    .ts-death-eyelids::before, .ts-death-eyelids::after { animation-duration: 0.6s !important; }
+    .ts-blood-drip { animation: none; opacity: 0.7; }
+}
+
+/* ==========================================================================
+   Generic Painterly Texture VFX Overlays (Theme-agnostic & Game-agnostic)
+   Supports both alpha PNGs (blood, shadow) and black-bg screen-blend VFX
+   ========================================================================== */
+@keyframes ts-vfx-blood-frame {
+    0%   { opacity: 0; transform: scale(1.04) translateY(-6px); }
+    8%   { opacity: 0.96; transform: scale(1) translateY(0px); }
+    65%  { opacity: 0.78; transform: scale(1) translateY(10px); }
+    100% { opacity: 0; transform: scale(1) translateY(18px); }
+}
+
+@keyframes ts-vfx-hit-splatter {
+    0%   { opacity: 0; transform: scale(0.68) rotate(var(--fx-rot, 0deg)); }
+    10%  { opacity: 0.95; transform: scale(1.04) rotate(var(--fx-rot, 0deg)); }
+    24%  { opacity: 0.88; transform: scale(1) rotate(var(--fx-rot, 0deg)); }
+    72%  { opacity: 0.55; transform: scale(1) translateY(10px) rotate(var(--fx-rot, 0deg)); }
+    100% { opacity: 0; transform: scale(1) translateY(18px) rotate(var(--fx-rot, 0deg)); }
+}
+
+@keyframes ts-vfx-aura-pulse {
+    0%   { opacity: 0; transform: scale(1.03); }
+    16%  { opacity: 0.92; transform: scale(1); }
+    45%  { opacity: 0.55; transform: scale(1.01); }
+    70%  { opacity: 0.85; transform: scale(1); }
+    100% { opacity: 0; transform: scale(1.02); }
+}
+
+@keyframes ts-vfx-shock-flicker {
+    0%   { opacity: 0; }
+    6%   { opacity: 1; }
+    14%  { opacity: 0.25; }
+    22%  { opacity: 0.95; }
+    36%  { opacity: 0.35; }
+    48%  { opacity: 0.9; }
+    68%  { opacity: 0.2; }
+    80%  { opacity: 0.7; }
+    100% { opacity: 0; }
+}
+
+@keyframes ts-vfx-spell-burst {
+    0%   { opacity: 0; transform: scale(0.55) rotate(-12deg); }
+    18%  { opacity: 1; transform: scale(1.12) rotate(0deg); }
+    55%  { opacity: 0.82; transform: scale(1.02) rotate(8deg); }
+    100% { opacity: 0; transform: scale(1.22) rotate(18deg); }
+}
+
+.ts-vfx-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 36;
+    overflow: hidden;
+}
+
+.ts-vfx-frame {
+    position: absolute;
+    inset: 0;
+    background-size: 100% 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.ts-vfx-screen {
+    mix-blend-mode: screen;
+}
+
+.ts-vfx-blood-frame {
+    animation: ts-vfx-blood-frame 4.2s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+}
+
+.ts-vfx-aura {
+    animation: ts-vfx-aura-pulse 4.0s ease-in-out forwards;
+}
+
+.ts-vfx-shock {
+    animation: ts-vfx-shock-flicker 2.4s ease-out forwards;
+}
+
+.ts-vfx-splat {
+    position: absolute;
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+    animation: ts-vfx-hit-splatter 2.8s ease-out forwards;
+}
+
+.ts-vfx-burst {
+    position: absolute;
+    inset: -12%;
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+    mix-blend-mode: screen;
+    animation: ts-vfx-spell-burst 1.9s ease-out forwards;
+}
+
+/* Generic Sprite-Sheet Canvas VFX Overlay */
+.ts-aether-canvas {
+    position: absolute;
+    pointer-events: none;
+    z-index: 38;
+    image-rendering: auto;
+}
+
+@keyframes ts-vfx-micro-shake {
+    0%, 100% { transform: translate3d(0, 0, 0); }
+    20% { transform: translate3d(-2.5px, 1.5px, 0); }
+    40% { transform: translate3d(2.5px, -1.5px, 0); }
+    60% { transform: translate3d(-1.8px, -1px, 0); }
+    80% { transform: translate3d(1.5px, 1px, 0); }
+}
+
+@keyframes ts-vfx-border-glow {
+    0%   { box-shadow: inset 0 0 0 0 transparent, 0 0 0 0 transparent; }
+    18%  { box-shadow: inset 0 0 18px 2px var(--ts-vfx-glow, rgba(220,40,40,0.7)), 0 0 14px 2px var(--ts-vfx-glow, rgba(220,40,40,0.65)); }
+    72%  { box-shadow: inset 0 0 12px 1px var(--ts-vfx-glow, rgba(220,40,40,0.45)), 0 0 8px 1px var(--ts-vfx-glow, rgba(220,40,40,0.4)); }
+    100% { box-shadow: inset 0 0 0 0 transparent, 0 0 0 0 transparent; }
+}
+
+.ts-vfx-portrait-shake {
+    animation: ts-vfx-micro-shake 0.36s ease-in-out 1;
+}
+
+.ts-vfx-glow {
+    animation: ts-vfx-border-glow 1.35s ease-out 1;
+}
+
+.ts-aether-fixed {
+    position: fixed;
+    pointer-events: none;
+    z-index: 9990;
+    image-rendering: auto;
+}

@@ -1,0 +1,3002 @@
+[
+    {
+        "id":  "spada_corta_ruggine",
+        "sheet":  "items_01_armi_mischia",
+        "group":  "wield",
+        "file":  "images/rpg/items/spada_corta_ruggine.jpg"
+    },
+    {
+        "id":  "spada_lunga_acciaio",
+        "sheet":  "items_01_armi_mischia",
+        "group":  "wield",
+        "file":  "images/rpg/items/spada_lunga_acciaio.jpg"
+    },
+    {
+        "id":  "spadone_paladino",
+        "sheet":  "items_01_armi_mischia",
+        "group":  "wield",
+        "file":  "images/rpg/items/spadone_paladino.jpg"
+    },
+    {
+        "id":  "scimitarra",
+        "sheet":  "items_01_armi_mischia",
+        "group":  "wield",
+        "file":  "images/rpg/items/scimitarra.jpg"
+    },
+    {
+        "id":  "lama_runica_ossidiana",
+        "sheet":  "items_01_armi_mischia",
+        "group":  "wield",
+        "file":  "images/rpg/items/lama_runica_ossidiana.jpg"
+    },
+    {
+        "id":  "accetta_legno",
+        "sheet":  "items_01_armi_mischia",
+        "group":  "wield",
+        "file":  "images/rpg/items/accetta_legno.jpg"
+    },
+    {
+        "id":  "ascia_battaglia",
+        "sheet":  "items_01_armi_mischia",
+        "group":  "wield",
+        "file":  "images/rpg/items/ascia_battaglia.jpg"
+    },
+    {
+        "id":  "ascia_nanica_rune",
+        "sheet":  "items_01_armi_mischia",
+        "group":  "wield",
+        "file":  "images/rpg/items/ascia_nanica_rune.jpg"
+    },
+    {
+        "id":  "mannaia_orco",
+        "sheet":  "items_01_armi_mischia",
+        "group":  "wield",
+        "file":  "images/rpg/items/mannaia_orco.jpg"
+    },
+    {
+        "id":  "ascia_vulcanica",
+        "sheet":  "items_01_armi_mischia",
+        "group":  "wield",
+        "file":  "images/rpg/items/ascia_vulcanica.jpg"
+    },
+    {
+        "id":  "clava_chiodata",
+        "sheet":  "items_01_armi_mischia",
+        "group":  "wield",
+        "file":  "images/rpg/items/clava_chiodata.jpg"
+    },
+    {
+        "id":  "mazza_acciaio",
+        "sheet":  "items_01_armi_mischia",
+        "group":  "wield",
+        "file":  "images/rpg/items/mazza_acciaio.jpg"
+    },
+    {
+        "id":  "mazzafrusto_ferro",
+        "sheet":  "items_01_armi_mischia",
+        "group":  "wield",
+        "file":  "images/rpg/items/mazzafrusto_ferro.jpg"
+    },
+    {
+        "id":  "martello_guerra_oro",
+        "sheet":  "items_01_armi_mischia",
+        "group":  "wield",
+        "file":  "images/rpg/items/martello_guerra_oro.jpg"
+    },
+    {
+        "id":  "maglio_pietra_rune",
+        "sheet":  "items_01_armi_mischia",
+        "group":  "wield",
+        "file":  "images/rpg/items/maglio_pietra_rune.jpg"
+    },
+    {
+        "id":  "pugnale_ferro",
+        "sheet":  "items_01_armi_mischia",
+        "group":  "wield",
+        "file":  "images/rpg/items/pugnale_ferro.jpg"
+    },
+    {
+        "id":  "stiletto_assassino",
+        "sheet":  "items_01_armi_mischia",
+        "group":  "wield",
+        "file":  "images/rpg/items/stiletto_assassino.jpg"
+    },
+    {
+        "id":  "kris_veleno",
+        "sheet":  "items_01_armi_mischia",
+        "group":  "wield",
+        "file":  "images/rpg/items/kris_veleno.jpg"
+    },
+    {
+        "id":  "pugnale_cerimoniale",
+        "sheet":  "items_01_armi_mischia",
+        "group":  "wield",
+        "file":  "images/rpg/items/pugnale_cerimoniale.jpg"
+    },
+    {
+        "id":  "artigli_ombra",
+        "sheet":  "items_01_armi_mischia",
+        "group":  "wield",
+        "file":  "images/rpg/items/artigli_ombra.jpg"
+    },
+    {
+        "id":  "stocco_acciaio",
+        "sheet":  "items_01_armi_mischia",
+        "group":  "wield",
+        "file":  "images/rpg/items/stocco_acciaio.jpg"
+    },
+    {
+        "id":  "katana",
+        "sheet":  "items_01_armi_mischia",
+        "group":  "wield",
+        "file":  "images/rpg/items/katana.jpg"
+    },
+    {
+        "id":  "falce_negromante",
+        "sheet":  "items_01_armi_mischia",
+        "group":  "wield",
+        "file":  "images/rpg/items/falce_negromante.jpg"
+    },
+    {
+        "id":  "flagello_ferro",
+        "sheet":  "items_01_armi_mischia",
+        "group":  "wield",
+        "file":  "images/rpg/items/flagello_ferro.jpg"
+    },
+    {
+        "id":  "spadone_demoniaco",
+        "sheet":  "items_01_armi_mischia",
+        "group":  "wield",
+        "file":  "images/rpg/items/spadone_demoniaco.jpg"
+    },
+    {
+        "id":  "bastone_druido",
+        "sheet":  "items_02_armi_distanza_magia",
+        "group":  "wield_ranged",
+        "file":  "images/rpg/items/bastone_druido.jpg"
+    },
+    {
+        "id":  "bastone_mago_cristallo",
+        "sheet":  "items_02_armi_distanza_magia",
+        "group":  "wield_ranged",
+        "file":  "images/rpg/items/bastone_mago_cristallo.jpg"
+    },
+    {
+        "id":  "bastone_sole_chierico",
+        "sheet":  "items_02_armi_distanza_magia",
+        "group":  "wield_ranged",
+        "file":  "images/rpg/items/bastone_sole_chierico.jpg"
+    },
+    {
+        "id":  "bastone_teschio",
+        "sheet":  "items_02_armi_distanza_magia",
+        "group":  "wield_ranged",
+        "file":  "images/rpg/items/bastone_teschio.jpg"
+    },
+    {
+        "id":  "bacchetta_runica",
+        "sheet":  "items_02_armi_distanza_magia",
+        "group":  "wield_ranged",
+        "file":  "images/rpg/items/bacchetta_runica.jpg"
+    },
+    {
+        "id":  "lancia_caccia",
+        "sheet":  "items_02_armi_distanza_magia",
+        "group":  "wield_ranged",
+        "file":  "images/rpg/items/lancia_caccia.jpg"
+    },
+    {
+        "id":  "alabarda_acciaio",
+        "sheet":  "items_02_armi_distanza_magia",
+        "group":  "wield_ranged",
+        "file":  "images/rpg/items/alabarda_acciaio.jpg"
+    },
+    {
+        "id":  "falcione_elfico",
+        "sheet":  "items_02_armi_distanza_magia",
+        "group":  "wield_ranged",
+        "file":  "images/rpg/items/falcione_elfico.jpg"
+    },
+    {
+        "id":  "tridente_marino",
+        "sheet":  "items_02_armi_distanza_magia",
+        "group":  "wield_ranged",
+        "file":  "images/rpg/items/tridente_marino.jpg"
+    },
+    {
+        "id":  "lancia_cavaliere_nero",
+        "sheet":  "items_02_armi_distanza_magia",
+        "group":  "wield_ranged",
+        "file":  "images/rpg/items/lancia_cavaliere_nero.jpg"
+    },
+    {
+        "id":  "arco_corto",
+        "sheet":  "items_02_armi_distanza_magia",
+        "group":  "wield_ranged",
+        "file":  "images/rpg/items/arco_corto.jpg"
+    },
+    {
+        "id":  "arco_lungo_elfico",
+        "sheet":  "items_02_armi_distanza_magia",
+        "group":  "wield_ranged",
+        "file":  "images/rpg/items/arco_lungo_elfico.jpg"
+    },
+    {
+        "id":  "arco_composito_osso",
+        "sheet":  "items_02_armi_distanza_magia",
+        "group":  "wield_ranged",
+        "file":  "images/rpg/items/arco_composito_osso.jpg"
+    },
+    {
+        "id":  "balestra_ferro",
+        "sheet":  "items_02_armi_distanza_magia",
+        "group":  "wield_ranged",
+        "file":  "images/rpg/items/balestra_ferro.jpg"
+    },
+    {
+        "id":  "balestra_mano_drow",
+        "sheet":  "items_02_armi_distanza_magia",
+        "group":  "wield_ranged",
+        "file":  "images/rpg/items/balestra_mano_drow.jpg"
+    },
+    {
+        "id":  "coltelli_lancio",
+        "sheet":  "items_02_armi_distanza_magia",
+        "group":  "wield_ranged",
+        "file":  "images/rpg/items/coltelli_lancio.jpg"
+    },
+    {
+        "id":  "ascia_lancio",
+        "sheet":  "items_02_armi_distanza_magia",
+        "group":  "wield_ranged",
+        "file":  "images/rpg/items/ascia_lancio.jpg"
+    },
+    {
+        "id":  "giavellotto",
+        "sheet":  "items_02_armi_distanza_magia",
+        "group":  "wield_ranged",
+        "file":  "images/rpg/items/giavellotto.jpg"
+    },
+    {
+        "id":  "bomba_alchemica",
+        "sheet":  "items_02_armi_distanza_magia",
+        "group":  "wield_ranged",
+        "file":  "images/rpg/items/bomba_alchemica.jpg"
+    },
+    {
+        "id":  "shuriken_dardi",
+        "sheet":  "items_02_armi_distanza_magia",
+        "group":  "wield_ranged",
+        "file":  "images/rpg/items/shuriken_dardi.jpg"
+    },
+    {
+        "id":  "frecce_ferro",
+        "sheet":  "items_02_armi_distanza_magia",
+        "group":  "wield_ranged",
+        "file":  "images/rpg/items/frecce_ferro.jpg"
+    },
+    {
+        "id":  "frecce_fuoco",
+        "sheet":  "items_02_armi_distanza_magia",
+        "group":  "wield_ranged",
+        "file":  "images/rpg/items/frecce_fuoco.jpg"
+    },
+    {
+        "id":  "frecce_ghiaccio",
+        "sheet":  "items_02_armi_distanza_magia",
+        "group":  "wield_ranged",
+        "file":  "images/rpg/items/frecce_ghiaccio.jpg"
+    },
+    {
+        "id":  "dardi_veleno",
+        "sheet":  "items_02_armi_distanza_magia",
+        "group":  "wield_ranged",
+        "file":  "images/rpg/items/dardi_veleno.jpg"
+    },
+    {
+        "id":  "frecce_argento_sacro",
+        "sheet":  "items_02_armi_distanza_magia",
+        "group":  "wield_ranged",
+        "file":  "images/rpg/items/frecce_argento_sacro.jpg"
+    },
+    {
+        "id":  "tunica_contadino",
+        "sheet":  "items_03_armature_corpo",
+        "group":  "body",
+        "file":  "images/rpg/items/tunica_contadino.jpg"
+    },
+    {
+        "id":  "veste_apprendista_blu",
+        "sheet":  "items_03_armature_corpo",
+        "group":  "body",
+        "file":  "images/rpg/items/veste_apprendista_blu.jpg"
+    },
+    {
+        "id":  "veste_arcimago_stelle",
+        "sheet":  "items_03_armature_corpo",
+        "group":  "body",
+        "file":  "images/rpg/items/veste_arcimago_stelle.jpg"
+    },
+    {
+        "id":  "veste_stregone_cremisi",
+        "sheet":  "items_03_armature_corpo",
+        "group":  "body",
+        "file":  "images/rpg/items/veste_stregone_cremisi.jpg"
+    },
+    {
+        "id":  "sudario_negromante",
+        "sheet":  "items_03_armature_corpo",
+        "group":  "body",
+        "file":  "images/rpg/items/sudario_negromante.jpg"
+    },
+    {
+        "id":  "paramenti_chierico",
+        "sheet":  "items_03_armature_corpo",
+        "group":  "body",
+        "file":  "images/rpg/items/paramenti_chierico.jpg"
+    },
+    {
+        "id":  "corpetto_druido_foglie",
+        "sheet":  "items_03_armature_corpo",
+        "group":  "body",
+        "file":  "images/rpg/items/corpetto_druido_foglie.jpg"
+    },
+    {
+        "id":  "tunica_monaco",
+        "sheet":  "items_03_armature_corpo",
+        "group":  "body",
+        "file":  "images/rpg/items/tunica_monaco.jpg"
+    },
+    {
+        "id":  "farsetto_bardo",
+        "sheet":  "items_03_armature_corpo",
+        "group":  "body",
+        "file":  "images/rpg/items/farsetto_bardo.jpg"
+    },
+    {
+        "id":  "cappotto_inquisitore",
+        "sheet":  "items_03_armature_corpo",
+        "group":  "body",
+        "file":  "images/rpg/items/cappotto_inquisitore.jpg"
+    },
+    {
+        "id":  "giubba_cuoio",
+        "sheet":  "items_03_armature_corpo",
+        "group":  "body",
+        "file":  "images/rpg/items/giubba_cuoio.jpg"
+    },
+    {
+        "id":  "cuoio_borchiato_ladro",
+        "sheet":  "items_03_armature_corpo",
+        "group":  "body",
+        "file":  "images/rpg/items/cuoio_borchiato_ladro.jpg"
+    },
+    {
+        "id":  "corazza_cuoio_ranger",
+        "sheet":  "items_03_armature_corpo",
+        "group":  "body",
+        "file":  "images/rpg/items/corazza_cuoio_ranger.jpg"
+    },
+    {
+        "id":  "armatura_scaglie_lucertola",
+        "sheet":  "items_03_armature_corpo",
+        "group":  "body",
+        "file":  "images/rpg/items/armatura_scaglie_lucertola.jpg"
+    },
+    {
+        "id":  "armatura_drow_ragno",
+        "sheet":  "items_03_armature_corpo",
+        "group":  "body",
+        "file":  "images/rpg/items/armatura_drow_ragno.jpg"
+    },
+    {
+        "id":  "cotta_maglia",
+        "sheet":  "items_03_armature_corpo",
+        "group":  "body",
+        "file":  "images/rpg/items/cotta_maglia.jpg"
+    },
+    {
+        "id":  "armatura_scaglie_bronzo",
+        "sheet":  "items_03_armature_corpo",
+        "group":  "body",
+        "file":  "images/rpg/items/armatura_scaglie_bronzo.jpg"
+    },
+    {
+        "id":  "imbracatura_barbaro",
+        "sheet":  "items_03_armature_corpo",
+        "group":  "body",
+        "file":  "images/rpg/items/imbracatura_barbaro.jpg"
+    },
+    {
+        "id":  "armatura_elfica_foglie",
+        "sheet":  "items_03_armature_corpo",
+        "group":  "body",
+        "file":  "images/rpg/items/armatura_elfica_foglie.jpg"
+    },
+    {
+        "id":  "maglia_duergar",
+        "sheet":  "items_03_armature_corpo",
+        "group":  "body",
+        "file":  "images/rpg/items/maglia_duergar.jpg"
+    },
+    {
+        "id":  "corazza_piastre_acciaio",
+        "sheet":  "items_03_armature_corpo",
+        "group":  "body",
+        "file":  "images/rpg/items/corazza_piastre_acciaio.jpg"
+    },
+    {
+        "id":  "piastre_paladino",
+        "sheet":  "items_03_armature_corpo",
+        "group":  "body",
+        "file":  "images/rpg/items/piastre_paladino.jpg"
+    },
+    {
+        "id":  "armatura_antipaladino",
+        "sheet":  "items_03_armature_corpo",
+        "group":  "body",
+        "file":  "images/rpg/items/armatura_antipaladino.jpg"
+    },
+    {
+        "id":  "corazza_scaglie_drago",
+        "sheet":  "items_03_armature_corpo",
+        "group":  "body",
+        "file":  "images/rpg/items/corazza_scaglie_drago.jpg"
+    },
+    {
+        "id":  "piastre_celestiali",
+        "sheet":  "items_03_armature_corpo",
+        "group":  "body",
+        "file":  "images/rpg/items/piastre_celestiali.jpg"
+    },
+    {
+        "id":  "elmo_ferro_semplice",
+        "sheet":  "items_04_elmi_scudi",
+        "group":  "head_shield",
+        "file":  "images/rpg/items/elmo_ferro_semplice.jpg"
+    },
+    {
+        "id":  "elmo_chiuso_cavaliere",
+        "sheet":  "items_04_elmi_scudi",
+        "group":  "head_shield",
+        "file":  "images/rpg/items/elmo_chiuso_cavaliere.jpg"
+    },
+    {
+        "id":  "elmo_cornuto_barbaro",
+        "sheet":  "items_04_elmi_scudi",
+        "group":  "head_shield",
+        "file":  "images/rpg/items/elmo_cornuto_barbaro.jpg"
+    },
+    {
+        "id":  "elmo_alato_paladino",
+        "sheet":  "items_04_elmi_scudi",
+        "group":  "head_shield",
+        "file":  "images/rpg/items/elmo_alato_paladino.jpg"
+    },
+    {
+        "id":  "elmo_demoniaco",
+        "sheet":  "items_04_elmi_scudi",
+        "group":  "head_shield",
+        "file":  "images/rpg/items/elmo_demoniaco.jpg"
+    },
+    {
+        "id":  "cappello_mago_blu",
+        "sheet":  "items_04_elmi_scudi",
+        "group":  "head_shield",
+        "file":  "images/rpg/items/cappello_mago_blu.jpg"
+    },
+    {
+        "id":  "cappuccio_ranger",
+        "sheet":  "items_04_elmi_scudi",
+        "group":  "head_shield",
+        "file":  "images/rpg/items/cappuccio_ranger.jpg"
+    },
+    {
+        "id":  "berretto_piumato_bardo",
+        "sheet":  "items_04_elmi_scudi",
+        "group":  "head_shield",
+        "file":  "images/rpg/items/berretto_piumato_bardo.jpg"
+    },
+    {
+        "id":  "diadema_elfico_argento",
+        "sheet":  "items_04_elmi_scudi",
+        "group":  "head_shield",
+        "file":  "images/rpg/items/diadema_elfico_argento.jpg"
+    },
+    {
+        "id":  "corona_reale_oro",
+        "sheet":  "items_04_elmi_scudi",
+        "group":  "head_shield",
+        "file":  "images/rpg/items/corona_reale_oro.jpg"
+    },
+    {
+        "id":  "corona_corna_druido",
+        "sheet":  "items_04_elmi_scudi",
+        "group":  "head_shield",
+        "file":  "images/rpg/items/corona_corna_druido.jpg"
+    },
+    {
+        "id":  "tricorno_pirata",
+        "sheet":  "items_04_elmi_scudi",
+        "group":  "head_shield",
+        "file":  "images/rpg/items/tricorno_pirata.jpg"
+    },
+    {
+        "id":  "fascia_monaco",
+        "sheet":  "items_04_elmi_scudi",
+        "group":  "head_shield",
+        "file":  "images/rpg/items/fascia_monaco.jpg"
+    },
+    {
+        "id":  "scudo_legno_tondo",
+        "sheet":  "items_04_elmi_scudi",
+        "group":  "head_shield",
+        "file":  "images/rpg/items/scudo_legno_tondo.jpg"
+    },
+    {
+        "id":  "scudo_legno_ferro",
+        "sheet":  "items_04_elmi_scudi",
+        "group":  "head_shield",
+        "file":  "images/rpg/items/scudo_legno_ferro.jpg"
+    },
+    {
+        "id":  "scudo_cavaliere_leone",
+        "sheet":  "items_04_elmi_scudi",
+        "group":  "head_shield",
+        "file":  "images/rpg/items/scudo_cavaliere_leone.jpg"
+    },
+    {
+        "id":  "scudo_torre_nanico",
+        "sheet":  "items_04_elmi_scudi",
+        "group":  "head_shield",
+        "file":  "images/rpg/items/scudo_torre_nanico.jpg"
+    },
+    {
+        "id":  "scudo_sole_paladino",
+        "sheet":  "items_04_elmi_scudi",
+        "group":  "head_shield",
+        "file":  "images/rpg/items/scudo_sole_paladino.jpg"
+    },
+    {
+        "id":  "scudo_spuntoni_nero",
+        "sheet":  "items_04_elmi_scudi",
+        "group":  "head_shield",
+        "file":  "images/rpg/items/scudo_spuntoni_nero.jpg"
+    },
+    {
+        "id":  "scudo_mezzaluna_elfico",
+        "sheet":  "items_04_elmi_scudi",
+        "group":  "head_shield",
+        "file":  "images/rpg/items/scudo_mezzaluna_elfico.jpg"
+    },
+    {
+        "id":  "scudo_scaglie_drago",
+        "sheet":  "items_04_elmi_scudi",
+        "group":  "head_shield",
+        "file":  "images/rpg/items/scudo_scaglie_drago.jpg"
+    },
+    {
+        "id":  "scudo_energia_arcana",
+        "sheet":  "items_04_elmi_scudi",
+        "group":  "head_shield",
+        "file":  "images/rpg/items/scudo_energia_arcana.jpg"
+    },
+    {
+        "id":  "scudo_osso_orco",
+        "sheet":  "items_04_elmi_scudi",
+        "group":  "head_shield",
+        "file":  "images/rpg/items/scudo_osso_orco.jpg"
+    },
+    {
+        "id":  "scudo_ghiaccio",
+        "sheet":  "items_04_elmi_scudi",
+        "group":  "head_shield",
+        "file":  "images/rpg/items/scudo_ghiaccio.jpg"
+    },
+    {
+        "id":  "scudo_reliquia_antico",
+        "sheet":  "items_04_elmi_scudi",
+        "group":  "head_shield",
+        "file":  "images/rpg/items/scudo_reliquia_antico.jpg"
+    },
+    {
+        "id":  "guanti_cuoio",
+        "sheet":  "items_05_mani_piedi_gambe",
+        "group":  "hands_feet_legs",
+        "file":  "images/rpg/items/guanti_cuoio.jpg"
+    },
+    {
+        "id":  "guanti_ladro",
+        "sheet":  "items_05_mani_piedi_gambe",
+        "group":  "hands_feet_legs",
+        "file":  "images/rpg/items/guanti_ladro.jpg"
+    },
+    {
+        "id":  "manopole_acciaio",
+        "sheet":  "items_05_mani_piedi_gambe",
+        "group":  "hands_feet_legs",
+        "file":  "images/rpg/items/manopole_acciaio.jpg"
+    },
+    {
+        "id":  "guanti_seta_mago",
+        "sheet":  "items_05_mani_piedi_gambe",
+        "group":  "hands_feet_legs",
+        "file":  "images/rpg/items/guanti_seta_mago.jpg"
+    },
+    {
+        "id":  "manopole_spuntoni",
+        "sheet":  "items_05_mani_piedi_gambe",
+        "group":  "hands_feet_legs",
+        "file":  "images/rpg/items/manopole_spuntoni.jpg"
+    },
+    {
+        "id":  "fasce_mani_barbaro",
+        "sheet":  "items_05_mani_piedi_gambe",
+        "group":  "hands_feet_legs",
+        "file":  "images/rpg/items/fasce_mani_barbaro.jpg"
+    },
+    {
+        "id":  "manopole_oro_paladino",
+        "sheet":  "items_05_mani_piedi_gambe",
+        "group":  "hands_feet_legs",
+        "file":  "images/rpg/items/manopole_oro_paladino.jpg"
+    },
+    {
+        "id":  "guanti_foglie_druido",
+        "sheet":  "items_05_mani_piedi_gambe",
+        "group":  "hands_feet_legs",
+        "file":  "images/rpg/items/guanti_foglie_druido.jpg"
+    },
+    {
+        "id":  "artigli_demoniaci_guanti",
+        "sheet":  "items_05_mani_piedi_gambe",
+        "group":  "hands_feet_legs",
+        "file":  "images/rpg/items/artigli_demoniaci_guanti.jpg"
+    },
+    {
+        "id":  "stivali_cuoio",
+        "sheet":  "items_05_mani_piedi_gambe",
+        "group":  "hands_feet_legs",
+        "file":  "images/rpg/items/stivali_cuoio.jpg"
+    },
+    {
+        "id":  "stivali_silenziosi_ladro",
+        "sheet":  "items_05_mani_piedi_gambe",
+        "group":  "hands_feet_legs",
+        "file":  "images/rpg/items/stivali_silenziosi_ladro.jpg"
+    },
+    {
+        "id":  "stivali_piastre",
+        "sheet":  "items_05_mani_piedi_gambe",
+        "group":  "hands_feet_legs",
+        "file":  "images/rpg/items/stivali_piastre.jpg"
+    },
+    {
+        "id":  "stivali_pelliccia_ranger",
+        "sheet":  "items_05_mani_piedi_gambe",
+        "group":  "hands_feet_legs",
+        "file":  "images/rpg/items/stivali_pelliccia_ranger.jpg"
+    },
+    {
+        "id":  "stivali_alati_oro",
+        "sheet":  "items_05_mani_piedi_gambe",
+        "group":  "hands_feet_legs",
+        "file":  "images/rpg/items/stivali_alati_oro.jpg"
+    },
+    {
+        "id":  "sandali_monaco",
+        "sheet":  "items_05_mani_piedi_gambe",
+        "group":  "hands_feet_legs",
+        "file":  "images/rpg/items/sandali_monaco.jpg"
+    },
+    {
+        "id":  "babbucce_arcani",
+        "sheet":  "items_05_mani_piedi_gambe",
+        "group":  "hands_feet_legs",
+        "file":  "images/rpg/items/babbucce_arcani.jpg"
+    },
+    {
+        "id":  "stivali_spuntoni",
+        "sheet":  "items_05_mani_piedi_gambe",
+        "group":  "hands_feet_legs",
+        "file":  "images/rpg/items/stivali_spuntoni.jpg"
+    },
+    {
+        "id":  "pantaloni_stoffa",
+        "sheet":  "items_05_mani_piedi_gambe",
+        "group":  "hands_feet_legs",
+        "file":  "images/rpg/items/pantaloni_stoffa.jpg"
+    },
+    {
+        "id":  "gambali_cuoio_ranger",
+        "sheet":  "items_05_mani_piedi_gambe",
+        "group":  "hands_feet_legs",
+        "file":  "images/rpg/items/gambali_cuoio_ranger.jpg"
+    },
+    {
+        "id":  "cosciali_maglia",
+        "sheet":  "items_05_mani_piedi_gambe",
+        "group":  "hands_feet_legs",
+        "file":  "images/rpg/items/cosciali_maglia.jpg"
+    },
+    {
+        "id":  "schinieri_piastre",
+        "sheet":  "items_05_mani_piedi_gambe",
+        "group":  "hands_feet_legs",
+        "file":  "images/rpg/items/schinieri_piastre.jpg"
+    },
+    {
+        "id":  "schinieri_ossidiana",
+        "sheet":  "items_05_mani_piedi_gambe",
+        "group":  "hands_feet_legs",
+        "file":  "images/rpg/items/schinieri_ossidiana.jpg"
+    },
+    {
+        "id":  "cosciali_oro_paladino",
+        "sheet":  "items_05_mani_piedi_gambe",
+        "group":  "hands_feet_legs",
+        "file":  "images/rpg/items/cosciali_oro_paladino.jpg"
+    },
+    {
+        "id":  "gambali_pelliccia_barbaro",
+        "sheet":  "items_05_mani_piedi_gambe",
+        "group":  "hands_feet_legs",
+        "file":  "images/rpg/items/gambali_pelliccia_barbaro.jpg"
+    },
+    {
+        "id":  "pantaloni_seta_stregone",
+        "sheet":  "items_05_mani_piedi_gambe",
+        "group":  "hands_feet_legs",
+        "file":  "images/rpg/items/pantaloni_seta_stregone.jpg"
+    },
+    {
+        "id":  "mantello_viaggiatore",
+        "sheet":  "items_06_mantelli_braccia_vita",
+        "group":  "about_arms_waist",
+        "file":  "images/rpg/items/mantello_viaggiatore.jpg"
+    },
+    {
+        "id":  "mantello_ranger_verde",
+        "sheet":  "items_06_mantelli_braccia_vita",
+        "group":  "about_arms_waist",
+        "file":  "images/rpg/items/mantello_ranger_verde.jpg"
+    },
+    {
+        "id":  "mantello_velluto_cremisi",
+        "sheet":  "items_06_mantelli_braccia_vita",
+        "group":  "about_arms_waist",
+        "file":  "images/rpg/items/mantello_velluto_cremisi.jpg"
+    },
+    {
+        "id":  "pelliccia_lupo_barbaro",
+        "sheet":  "items_06_mantelli_braccia_vita",
+        "group":  "about_arms_waist",
+        "file":  "images/rpg/items/pelliccia_lupo_barbaro.jpg"
+    },
+    {
+        "id":  "mantello_stellato",
+        "sheet":  "items_06_mantelli_braccia_vita",
+        "group":  "about_arms_waist",
+        "file":  "images/rpg/items/mantello_stellato.jpg"
+    },
+    {
+        "id":  "mantello_ombra_assassino",
+        "sheet":  "items_06_mantelli_braccia_vita",
+        "group":  "about_arms_waist",
+        "file":  "images/rpg/items/mantello_ombra_assassino.jpg"
+    },
+    {
+        "id":  "mantello_vampiro",
+        "sheet":  "items_06_mantelli_braccia_vita",
+        "group":  "about_arms_waist",
+        "file":  "images/rpg/items/mantello_vampiro.jpg"
+    },
+    {
+        "id":  "mantello_paladino_bianco",
+        "sheet":  "items_06_mantelli_braccia_vita",
+        "group":  "about_arms_waist",
+        "file":  "images/rpg/items/mantello_paladino_bianco.jpg"
+    },
+    {
+        "id":  "mantello_piume_corvo",
+        "sheet":  "items_06_mantelli_braccia_vita",
+        "group":  "about_arms_waist",
+        "file":  "images/rpg/items/mantello_piume_corvo.jpg"
+    },
+    {
+        "id":  "parabraccia_cuoio",
+        "sheet":  "items_06_mantelli_braccia_vita",
+        "group":  "about_arms_waist",
+        "file":  "images/rpg/items/parabraccia_cuoio.jpg"
+    },
+    {
+        "id":  "bracciali_acciaio",
+        "sheet":  "items_06_mantelli_braccia_vita",
+        "group":  "about_arms_waist",
+        "file":  "images/rpg/items/bracciali_acciaio.jpg"
+    },
+    {
+        "id":  "bracciali_bronzo_gladiatore",
+        "sheet":  "items_06_mantelli_braccia_vita",
+        "group":  "about_arms_waist",
+        "file":  "images/rpg/items/bracciali_bronzo_gladiatore.jpg"
+    },
+    {
+        "id":  "maniche_mithril_rune",
+        "sheet":  "items_06_mantelli_braccia_vita",
+        "group":  "about_arms_waist",
+        "file":  "images/rpg/items/maniche_mithril_rune.jpg"
+    },
+    {
+        "id":  "fasce_braccia_monaco",
+        "sheet":  "items_06_mantelli_braccia_vita",
+        "group":  "about_arms_waist",
+        "file":  "images/rpg/items/fasce_braccia_monaco.jpg"
+    },
+    {
+        "id":  "parabraccia_spuntoni",
+        "sheet":  "items_06_mantelli_braccia_vita",
+        "group":  "about_arms_waist",
+        "file":  "images/rpg/items/parabraccia_spuntoni.jpg"
+    },
+    {
+        "id":  "bracciali_scaglie_drago",
+        "sheet":  "items_06_mantelli_braccia_vita",
+        "group":  "about_arms_waist",
+        "file":  "images/rpg/items/bracciali_scaglie_drago.jpg"
+    },
+    {
+        "id":  "bracciali_oro_celestiali",
+        "sheet":  "items_06_mantelli_braccia_vita",
+        "group":  "about_arms_waist",
+        "file":  "images/rpg/items/bracciali_oro_celestiali.jpg"
+    },
+    {
+        "id":  "cintura_cuoio",
+        "sheet":  "items_06_mantelli_braccia_vita",
+        "group":  "about_arms_waist",
+        "file":  "images/rpg/items/cintura_cuoio.jpg"
+    },
+    {
+        "id":  "cintura_nanica_ferro",
+        "sheet":  "items_06_mantelli_braccia_vita",
+        "group":  "about_arms_waist",
+        "file":  "images/rpg/items/cintura_nanica_ferro.jpg"
+    },
+    {
+        "id":  "cintura_tasche_ladro",
+        "sheet":  "items_06_mantelli_braccia_vita",
+        "group":  "about_arms_waist",
+        "file":  "images/rpg/items/cintura_tasche_ladro.jpg"
+    },
+    {
+        "id":  "cintura_campione_oro",
+        "sheet":  "items_06_mantelli_braccia_vita",
+        "group":  "about_arms_waist",
+        "file":  "images/rpg/items/cintura_campione_oro.jpg"
+    },
+    {
+        "id":  "fusciacca_mago",
+        "sheet":  "items_06_mantelli_braccia_vita",
+        "group":  "about_arms_waist",
+        "file":  "images/rpg/items/fusciacca_mago.jpg"
+    },
+    {
+        "id":  "cintura_teschio",
+        "sheet":  "items_06_mantelli_braccia_vita",
+        "group":  "about_arms_waist",
+        "file":  "images/rpg/items/cintura_teschio.jpg"
+    },
+    {
+        "id":  "cordone_monaco",
+        "sheet":  "items_06_mantelli_braccia_vita",
+        "group":  "about_arms_waist",
+        "file":  "images/rpg/items/cordone_monaco.jpg"
+    },
+    {
+        "id":  "fusciacca_deserto",
+        "sheet":  "items_06_mantelli_braccia_vita",
+        "group":  "about_arms_waist",
+        "file":  "images/rpg/items/fusciacca_deserto.jpg"
+    },
+    {
+        "id":  "anello_ferro",
+        "sheet":  "items_07_gioielli_polsi_orecchie",
+        "group":  "jewelry",
+        "file":  "images/rpg/items/anello_ferro.jpg"
+    },
+    {
+        "id":  "anello_sigillo_oro",
+        "sheet":  "items_07_gioielli_polsi_orecchie",
+        "group":  "jewelry",
+        "file":  "images/rpg/items/anello_sigillo_oro.jpg"
+    },
+    {
+        "id":  "anello_zaffiro",
+        "sheet":  "items_07_gioielli_polsi_orecchie",
+        "group":  "jewelry",
+        "file":  "images/rpg/items/anello_zaffiro.jpg"
+    },
+    {
+        "id":  "anello_rubino_vampiro",
+        "sheet":  "items_07_gioielli_polsi_orecchie",
+        "group":  "jewelry",
+        "file":  "images/rpg/items/anello_rubino_vampiro.jpg"
+    },
+    {
+        "id":  "anello_smeraldo_elfico",
+        "sheet":  "items_07_gioielli_polsi_orecchie",
+        "group":  "jewelry",
+        "file":  "images/rpg/items/anello_smeraldo_elfico.jpg"
+    },
+    {
+        "id":  "anello_teschio_ossidiana",
+        "sheet":  "items_07_gioielli_polsi_orecchie",
+        "group":  "jewelry",
+        "file":  "images/rpg/items/anello_teschio_ossidiana.jpg"
+    },
+    {
+        "id":  "anello_serpente_bronzo",
+        "sheet":  "items_07_gioielli_polsi_orecchie",
+        "group":  "jewelry",
+        "file":  "images/rpg/items/anello_serpente_bronzo.jpg"
+    },
+    {
+        "id":  "anello_diamante_celeste",
+        "sheet":  "items_07_gioielli_polsi_orecchie",
+        "group":  "jewelry",
+        "file":  "images/rpg/items/anello_diamante_celeste.jpg"
+    },
+    {
+        "id":  "anello_runico_nano",
+        "sheet":  "items_07_gioielli_polsi_orecchie",
+        "group":  "jewelry",
+        "file":  "images/rpg/items/anello_runico_nano.jpg"
+    },
+    {
+        "id":  "anello_ametista_maledetto",
+        "sheet":  "items_07_gioielli_polsi_orecchie",
+        "group":  "jewelry",
+        "file":  "images/rpg/items/anello_ametista_maledetto.jpg"
+    },
+    {
+        "id":  "medaglione_sole_oro",
+        "sheet":  "items_07_gioielli_polsi_orecchie",
+        "group":  "jewelry",
+        "file":  "images/rpg/items/medaglione_sole_oro.jpg"
+    },
+    {
+        "id":  "amuleto_smeraldo",
+        "sheet":  "items_07_gioielli_polsi_orecchie",
+        "group":  "jewelry",
+        "file":  "images/rpg/items/amuleto_smeraldo.jpg"
+    },
+    {
+        "id":  "collana_zanne_lupo",
+        "sheet":  "items_07_gioielli_polsi_orecchie",
+        "group":  "jewelry",
+        "file":  "images/rpg/items/collana_zanne_lupo.jpg"
+    },
+    {
+        "id":  "choker_rubino",
+        "sheet":  "items_07_gioielli_polsi_orecchie",
+        "group":  "jewelry",
+        "file":  "images/rpg/items/choker_rubino.jpg"
+    },
+    {
+        "id":  "rosario_monaco",
+        "sheet":  "items_07_gioielli_polsi_orecchie",
+        "group":  "jewelry",
+        "file":  "images/rpg/items/rosario_monaco.jpg"
+    },
+    {
+        "id":  "pendente_ragno_drow",
+        "sheet":  "items_07_gioielli_polsi_orecchie",
+        "group":  "jewelry",
+        "file":  "images/rpg/items/pendente_ragno_drow.jpg"
+    },
+    {
+        "id":  "talismano_runa_pietra",
+        "sheet":  "items_07_gioielli_polsi_orecchie",
+        "group":  "jewelry",
+        "file":  "images/rpg/items/talismano_runa_pietra.jpg"
+    },
+    {
+        "id":  "polsino_cuoio",
+        "sheet":  "items_07_gioielli_polsi_orecchie",
+        "group":  "jewelry",
+        "file":  "images/rpg/items/polsino_cuoio.jpg"
+    },
+    {
+        "id":  "bracciale_argento",
+        "sheet":  "items_07_gioielli_polsi_orecchie",
+        "group":  "jewelry",
+        "file":  "images/rpg/items/bracciale_argento.jpg"
+    },
+    {
+        "id":  "bracciale_oro_lapislazzuli",
+        "sheet":  "items_07_gioielli_polsi_orecchie",
+        "group":  "jewelry",
+        "file":  "images/rpg/items/bracciale_oro_lapislazzuli.jpg"
+    },
+    {
+        "id":  "manetta_spuntoni",
+        "sheet":  "items_07_gioielli_polsi_orecchie",
+        "group":  "jewelry",
+        "file":  "images/rpg/items/manetta_spuntoni.jpg"
+    },
+    {
+        "id":  "orecchino_cerchio_pirata",
+        "sheet":  "items_07_gioielli_polsi_orecchie",
+        "group":  "jewelry",
+        "file":  "images/rpg/items/orecchino_cerchio_pirata.jpg"
+    },
+    {
+        "id":  "orecchino_elfico_argento",
+        "sheet":  "items_07_gioielli_polsi_orecchie",
+        "group":  "jewelry",
+        "file":  "images/rpg/items/orecchino_elfico_argento.jpg"
+    },
+    {
+        "id":  "orecchino_osso_tribale",
+        "sheet":  "items_07_gioielli_polsi_orecchie",
+        "group":  "jewelry",
+        "file":  "images/rpg/items/orecchino_osso_tribale.jpg"
+    },
+    {
+        "id":  "orecchino_cristallo_viola",
+        "sheet":  "items_07_gioielli_polsi_orecchie",
+        "group":  "jewelry",
+        "file":  "images/rpg/items/orecchino_cristallo_viola.jpg"
+    },
+    {
+        "id":  "benda_occhio_cuoio",
+        "sheet":  "items_08_occhi_schiena_tenuto_reliquie",
+        "group":  "eye_back_hold_relic",
+        "file":  "images/rpg/items/benda_occhio_cuoio.jpg"
+    },
+    {
+        "id":  "occhiali_artificiere",
+        "sheet":  "items_08_occhi_schiena_tenuto_reliquie",
+        "group":  "eye_back_hold_relic",
+        "file":  "images/rpg/items/occhiali_artificiere.jpg"
+    },
+    {
+        "id":  "monocolo_oro",
+        "sheet":  "items_08_occhi_schiena_tenuto_reliquie",
+        "group":  "eye_back_hold_relic",
+        "file":  "images/rpg/items/monocolo_oro.jpg"
+    },
+    {
+        "id":  "maschera_porcellana",
+        "sheet":  "items_08_occhi_schiena_tenuto_reliquie",
+        "group":  "eye_back_hold_relic",
+        "file":  "images/rpg/items/maschera_porcellana.jpg"
+    },
+    {
+        "id":  "visiera_acciaio",
+        "sheet":  "items_08_occhi_schiena_tenuto_reliquie",
+        "group":  "eye_back_hold_relic",
+        "file":  "images/rpg/items/visiera_acciaio.jpg"
+    },
+    {
+        "id":  "benda_occhi_runa",
+        "sheet":  "items_08_occhi_schiena_tenuto_reliquie",
+        "group":  "eye_back_hold_relic",
+        "file":  "images/rpg/items/benda_occhi_runa.jpg"
+    },
+    {
+        "id":  "zaino_avventuriero",
+        "sheet":  "items_08_occhi_schiena_tenuto_reliquie",
+        "group":  "eye_back_hold_relic",
+        "file":  "images/rpg/items/zaino_avventuriero.jpg"
+    },
+    {
+        "id":  "faretra_frecce",
+        "sheet":  "items_08_occhi_schiena_tenuto_reliquie",
+        "group":  "eye_back_hold_relic",
+        "file":  "images/rpg/items/faretra_frecce.jpg"
+    },
+    {
+        "id":  "liuto_bardo",
+        "sheet":  "items_08_occhi_schiena_tenuto_reliquie",
+        "group":  "eye_back_hold_relic",
+        "file":  "images/rpg/items/liuto_bardo.jpg"
+    },
+    {
+        "id":  "ali_angeliche_reliquia",
+        "sheet":  "items_08_occhi_schiena_tenuto_reliquie",
+        "group":  "eye_back_hold_relic",
+        "file":  "images/rpg/items/ali_angeliche_reliquia.jpg"
+    },
+    {
+        "id":  "ali_demoniache_reliquia",
+        "sheet":  "items_08_occhi_schiena_tenuto_reliquie",
+        "group":  "eye_back_hold_relic",
+        "file":  "images/rpg/items/ali_demoniache_reliquia.jpg"
+    },
+    {
+        "id":  "stendardo_guerra",
+        "sheet":  "items_08_occhi_schiena_tenuto_reliquie",
+        "group":  "eye_back_hold_relic",
+        "file":  "images/rpg/items/stendardo_guerra.jpg"
+    },
+    {
+        "id":  "lanterna_ottone",
+        "sheet":  "items_08_occhi_schiena_tenuto_reliquie",
+        "group":  "eye_back_hold_relic",
+        "file":  "images/rpg/items/lanterna_ottone.jpg"
+    },
+    {
+        "id":  "torcia_accesa",
+        "sheet":  "items_08_occhi_schiena_tenuto_reliquie",
+        "group":  "eye_back_hold_relic",
+        "file":  "images/rpg/items/torcia_accesa.jpg"
+    },
+    {
+        "id":  "sfera_arcana",
+        "sheet":  "items_08_occhi_schiena_tenuto_reliquie",
+        "group":  "eye_back_hold_relic",
+        "file":  "images/rpg/items/sfera_arcana.jpg"
+    },
+    {
+        "id":  "grimorio_incantesimi",
+        "sheet":  "items_08_occhi_schiena_tenuto_reliquie",
+        "group":  "eye_back_hold_relic",
+        "file":  "images/rpg/items/grimorio_incantesimi.jpg"
+    },
+    {
+        "id":  "calice_sacro",
+        "sheet":  "items_08_occhi_schiena_tenuto_reliquie",
+        "group":  "eye_back_hold_relic",
+        "file":  "images/rpg/items/calice_sacro.jpg"
+    },
+    {
+        "id":  "teschio_candela",
+        "sheet":  "items_08_occhi_schiena_tenuto_reliquie",
+        "group":  "eye_back_hold_relic",
+        "file":  "images/rpg/items/teschio_candela.jpg"
+    },
+    {
+        "id":  "bussola_astrolabio",
+        "sheet":  "items_08_occhi_schiena_tenuto_reliquie",
+        "group":  "eye_back_hold_relic",
+        "file":  "images/rpg/items/bussola_astrolabio.jpg"
+    },
+    {
+        "id":  "scrigno_sigilli_divini",
+        "sheet":  "items_08_occhi_schiena_tenuto_reliquie",
+        "group":  "eye_back_hold_relic",
+        "file":  "images/rpg/items/scrigno_sigilli_divini.jpg"
+    },
+    {
+        "id":  "reliquiario_santo",
+        "sheet":  "items_08_occhi_schiena_tenuto_reliquie",
+        "group":  "eye_back_hold_relic",
+        "file":  "images/rpg/items/reliquiario_santo.jpg"
+    },
+    {
+        "id":  "idolo_maledetto",
+        "sheet":  "items_08_occhi_schiena_tenuto_reliquie",
+        "group":  "eye_back_hold_relic",
+        "file":  "images/rpg/items/idolo_maledetto.jpg"
+    },
+    {
+        "id":  "cuore_drago_cristallo",
+        "sheet":  "items_08_occhi_schiena_tenuto_reliquie",
+        "group":  "eye_back_hold_relic",
+        "file":  "images/rpg/items/cuore_drago_cristallo.jpg"
+    },
+    {
+        "id":  "totem_natura",
+        "sheet":  "items_08_occhi_schiena_tenuto_reliquie",
+        "group":  "eye_back_hold_relic",
+        "file":  "images/rpg/items/totem_natura.jpg"
+    },
+    {
+        "id":  "clessidra_dorata",
+        "sheet":  "items_08_occhi_schiena_tenuto_reliquie",
+        "group":  "eye_back_hold_relic",
+        "file":  "images/rpg/items/clessidra_dorata.jpg"
+    },
+    {
+        "id":  "pozione_vita_piccola",
+        "sheet":  "items_09_pozioni_pergamene_alchimia",
+        "group":  "consumable",
+        "file":  "images/rpg/items/pozione_vita_piccola.jpg"
+    },
+    {
+        "id":  "pozione_vita_grande",
+        "sheet":  "items_09_pozioni_pergamene_alchimia",
+        "group":  "consumable",
+        "file":  "images/rpg/items/pozione_vita_grande.jpg"
+    },
+    {
+        "id":  "pozione_mana",
+        "sheet":  "items_09_pozioni_pergamene_alchimia",
+        "group":  "consumable",
+        "file":  "images/rpg/items/pozione_mana.jpg"
+    },
+    {
+        "id":  "pozione_antidoto",
+        "sheet":  "items_09_pozioni_pergamene_alchimia",
+        "group":  "consumable",
+        "file":  "images/rpg/items/pozione_antidoto.jpg"
+    },
+    {
+        "id":  "elisir_oro",
+        "sheet":  "items_09_pozioni_pergamene_alchimia",
+        "group":  "consumable",
+        "file":  "images/rpg/items/elisir_oro.jpg"
+    },
+    {
+        "id":  "pozione_invisibilita",
+        "sheet":  "items_09_pozioni_pergamene_alchimia",
+        "group":  "consumable",
+        "file":  "images/rpg/items/pozione_invisibilita.jpg"
+    },
+    {
+        "id":  "fiala_veleno",
+        "sheet":  "items_09_pozioni_pergamene_alchimia",
+        "group":  "consumable",
+        "file":  "images/rpg/items/fiala_veleno.jpg"
+    },
+    {
+        "id":  "pozione_fuoco",
+        "sheet":  "items_09_pozioni_pergamene_alchimia",
+        "group":  "consumable",
+        "file":  "images/rpg/items/pozione_fuoco.jpg"
+    },
+    {
+        "id":  "pozione_gelo",
+        "sheet":  "items_09_pozioni_pergamene_alchimia",
+        "group":  "consumable",
+        "file":  "images/rpg/items/pozione_gelo.jpg"
+    },
+    {
+        "id":  "ampolla_vuota",
+        "sheet":  "items_09_pozioni_pergamene_alchimia",
+        "group":  "consumable",
+        "file":  "images/rpg/items/ampolla_vuota.jpg"
+    },
+    {
+        "id":  "pergamena_sigillo",
+        "sheet":  "items_09_pozioni_pergamene_alchimia",
+        "group":  "consumable",
+        "file":  "images/rpg/items/pergamena_sigillo.jpg"
+    },
+    {
+        "id":  "pergamena_arcana_blu",
+        "sheet":  "items_09_pozioni_pergamene_alchimia",
+        "group":  "consumable",
+        "file":  "images/rpg/items/pergamena_arcana_blu.jpg"
+    },
+    {
+        "id":  "pergamena_divina_oro",
+        "sheet":  "items_09_pozioni_pergamene_alchimia",
+        "group":  "consumable",
+        "file":  "images/rpg/items/pergamena_divina_oro.jpg"
+    },
+    {
+        "id":  "pergamena_maledetta",
+        "sheet":  "items_09_pozioni_pergamene_alchimia",
+        "group":  "consumable",
+        "file":  "images/rpg/items/pergamena_maledetta.jpg"
+    },
+    {
+        "id":  "tomo_antico",
+        "sheet":  "items_09_pozioni_pergamene_alchimia",
+        "group":  "consumable",
+        "file":  "images/rpg/items/tomo_antico.jpg"
+    },
+    {
+        "id":  "erbe_curative",
+        "sheet":  "items_09_pozioni_pergamene_alchimia",
+        "group":  "consumable",
+        "file":  "images/rpg/items/erbe_curative.jpg"
+    },
+    {
+        "id":  "funghi_luminosi",
+        "sheet":  "items_09_pozioni_pergamene_alchimia",
+        "group":  "consumable",
+        "file":  "images/rpg/items/funghi_luminosi.jpg"
+    },
+    {
+        "id":  "belladonna_erbe",
+        "sheet":  "items_09_pozioni_pergamene_alchimia",
+        "group":  "consumable",
+        "file":  "images/rpg/items/belladonna_erbe.jpg"
+    },
+    {
+        "id":  "polvere_arcana",
+        "sheet":  "items_09_pozioni_pergamene_alchimia",
+        "group":  "consumable",
+        "file":  "images/rpg/items/polvere_arcana.jpg"
+    },
+    {
+        "id":  "mortaio_pestello",
+        "sheet":  "items_09_pozioni_pergamene_alchimia",
+        "group":  "consumable",
+        "file":  "images/rpg/items/mortaio_pestello.jpg"
+    },
+    {
+        "id":  "piuma_fenice",
+        "sheet":  "items_09_pozioni_pergamene_alchimia",
+        "group":  "consumable",
+        "file":  "images/rpg/items/piuma_fenice.jpg"
+    },
+    {
+        "id":  "scheggia_rubino_fuoco",
+        "sheet":  "items_09_pozioni_pergamene_alchimia",
+        "group":  "consumable",
+        "file":  "images/rpg/items/scheggia_rubino_fuoco.jpg"
+    },
+    {
+        "id":  "ectoplasma_ampolla",
+        "sheet":  "items_09_pozioni_pergamene_alchimia",
+        "group":  "consumable",
+        "file":  "images/rpg/items/ectoplasma_ampolla.jpg"
+    },
+    {
+        "id":  "zanna_basilisco",
+        "sheet":  "items_09_pozioni_pergamene_alchimia",
+        "group":  "consumable",
+        "file":  "images/rpg/items/zanna_basilisco.jpg"
+    },
+    {
+        "id":  "tavoletta_runica",
+        "sheet":  "items_09_pozioni_pergamene_alchimia",
+        "group":  "consumable",
+        "file":  "images/rpg/items/tavoletta_runica.jpg"
+    },
+    {
+        "id":  "monete_rame",
+        "sheet":  "items_10_tesori_monete_chiavi",
+        "group":  "treasure",
+        "file":  "images/rpg/items/monete_rame.jpg"
+    },
+    {
+        "id":  "monete_argento",
+        "sheet":  "items_10_tesori_monete_chiavi",
+        "group":  "treasure",
+        "file":  "images/rpg/items/monete_argento.jpg"
+    },
+    {
+        "id":  "monete_oro",
+        "sheet":  "items_10_tesori_monete_chiavi",
+        "group":  "treasure",
+        "file":  "images/rpg/items/monete_oro.jpg"
+    },
+    {
+        "id":  "sacchetto_oro",
+        "sheet":  "items_10_tesori_monete_chiavi",
+        "group":  "treasure",
+        "file":  "images/rpg/items/sacchetto_oro.jpg"
+    },
+    {
+        "id":  "lingotto_oro",
+        "sheet":  "items_10_tesori_monete_chiavi",
+        "group":  "treasure",
+        "file":  "images/rpg/items/lingotto_oro.jpg"
+    },
+    {
+        "id":  "gemma_rubino",
+        "sheet":  "items_10_tesori_monete_chiavi",
+        "group":  "treasure",
+        "file":  "images/rpg/items/gemma_rubino.jpg"
+    },
+    {
+        "id":  "gemma_zaffiro",
+        "sheet":  "items_10_tesori_monete_chiavi",
+        "group":  "treasure",
+        "file":  "images/rpg/items/gemma_zaffiro.jpg"
+    },
+    {
+        "id":  "gemma_smeraldo",
+        "sheet":  "items_10_tesori_monete_chiavi",
+        "group":  "treasure",
+        "file":  "images/rpg/items/gemma_smeraldo.jpg"
+    },
+    {
+        "id":  "gemma_diamante",
+        "sheet":  "items_10_tesori_monete_chiavi",
+        "group":  "treasure",
+        "file":  "images/rpg/items/gemma_diamante.jpg"
+    },
+    {
+        "id":  "gemma_ametista",
+        "sheet":  "items_10_tesori_monete_chiavi",
+        "group":  "treasure",
+        "file":  "images/rpg/items/gemma_ametista.jpg"
+    },
+    {
+        "id":  "calice_gemme",
+        "sheet":  "items_10_tesori_monete_chiavi",
+        "group":  "treasure",
+        "file":  "images/rpg/items/calice_gemme.jpg"
+    },
+    {
+        "id":  "corona_tesoro",
+        "sheet":  "items_10_tesori_monete_chiavi",
+        "group":  "treasure",
+        "file":  "images/rpg/items/corona_tesoro.jpg"
+    },
+    {
+        "id":  "sigillo_divino",
+        "sheet":  "items_10_tesori_monete_chiavi",
+        "group":  "treasure",
+        "file":  "images/rpg/items/sigillo_divino.jpg"
+    },
+    {
+        "id":  "cristallo_elementale",
+        "sheet":  "items_10_tesori_monete_chiavi",
+        "group":  "treasure",
+        "file":  "images/rpg/items/cristallo_elementale.jpg"
+    },
+    {
+        "id":  "orologio_taschino",
+        "sheet":  "items_10_tesori_monete_chiavi",
+        "group":  "treasure",
+        "file":  "images/rpg/items/orologio_taschino.jpg"
+    },
+    {
+        "id":  "chiave_ferro_ruggine",
+        "sheet":  "items_10_tesori_monete_chiavi",
+        "group":  "treasure",
+        "file":  "images/rpg/items/chiave_ferro_ruggine.jpg"
+    },
+    {
+        "id":  "chiave_ottone",
+        "sheet":  "items_10_tesori_monete_chiavi",
+        "group":  "treasure",
+        "file":  "images/rpg/items/chiave_ottone.jpg"
+    },
+    {
+        "id":  "chiave_oro",
+        "sheet":  "items_10_tesori_monete_chiavi",
+        "group":  "treasure",
+        "file":  "images/rpg/items/chiave_oro.jpg"
+    },
+    {
+        "id":  "chiave_osso",
+        "sheet":  "items_10_tesori_monete_chiavi",
+        "group":  "treasure",
+        "file":  "images/rpg/items/chiave_osso.jpg"
+    },
+    {
+        "id":  "chiave_cristallo",
+        "sheet":  "items_10_tesori_monete_chiavi",
+        "group":  "treasure",
+        "file":  "images/rpg/items/chiave_cristallo.jpg"
+    },
+    {
+        "id":  "forziere_legno",
+        "sheet":  "items_10_tesori_monete_chiavi",
+        "group":  "treasure",
+        "file":  "images/rpg/items/forziere_legno.jpg"
+    },
+    {
+        "id":  "forziere_oro",
+        "sheet":  "items_10_tesori_monete_chiavi",
+        "group":  "treasure",
+        "file":  "images/rpg/items/forziere_oro.jpg"
+    },
+    {
+        "id":  "cassetta_ferro",
+        "sheet":  "items_10_tesori_monete_chiavi",
+        "group":  "treasure",
+        "file":  "images/rpg/items/cassetta_ferro.jpg"
+    },
+    {
+        "id":  "cofanetto_gioielli",
+        "sheet":  "items_10_tesori_monete_chiavi",
+        "group":  "treasure",
+        "file":  "images/rpg/items/cofanetto_gioielli.jpg"
+    },
+    {
+        "id":  "mappa_tesoro",
+        "sheet":  "items_10_tesori_monete_chiavi",
+        "group":  "treasure",
+        "file":  "images/rpg/items/mappa_tesoro.jpg"
+    },
+    {
+        "id":  "pane_rustico",
+        "sheet":  "items_11_cibo_taverna_avventura",
+        "group":  "misc",
+        "file":  "images/rpg/items/pane_rustico.jpg"
+    },
+    {
+        "id":  "formaggio",
+        "sheet":  "items_11_cibo_taverna_avventura",
+        "group":  "misc",
+        "file":  "images/rpg/items/formaggio.jpg"
+    },
+    {
+        "id":  "coscia_arrosto",
+        "sheet":  "items_11_cibo_taverna_avventura",
+        "group":  "misc",
+        "file":  "images/rpg/items/coscia_arrosto.jpg"
+    },
+    {
+        "id":  "mela_rossa",
+        "sheet":  "items_11_cibo_taverna_avventura",
+        "group":  "misc",
+        "file":  "images/rpg/items/mela_rossa.jpg"
+    },
+    {
+        "id":  "razioni_viaggio",
+        "sheet":  "items_11_cibo_taverna_avventura",
+        "group":  "misc",
+        "file":  "images/rpg/items/razioni_viaggio.jpg"
+    },
+    {
+        "id":  "otre_acqua",
+        "sheet":  "items_11_cibo_taverna_avventura",
+        "group":  "misc",
+        "file":  "images/rpg/items/otre_acqua.jpg"
+    },
+    {
+        "id":  "boccale_birra",
+        "sheet":  "items_11_cibo_taverna_avventura",
+        "group":  "misc",
+        "file":  "images/rpg/items/boccale_birra.jpg"
+    },
+    {
+        "id":  "bottiglia_vino",
+        "sheet":  "items_11_cibo_taverna_avventura",
+        "group":  "misc",
+        "file":  "images/rpg/items/bottiglia_vino.jpg"
+    },
+    {
+        "id":  "fiaschetta_argento",
+        "sheet":  "items_11_cibo_taverna_avventura",
+        "group":  "misc",
+        "file":  "images/rpg/items/fiaschetta_argento.jpg"
+    },
+    {
+        "id":  "tazza_tisana",
+        "sheet":  "items_11_cibo_taverna_avventura",
+        "group":  "misc",
+        "file":  "images/rpg/items/tazza_tisana.jpg"
+    },
+    {
+        "id":  "sacco_iuta",
+        "sheet":  "items_11_cibo_taverna_avventura",
+        "group":  "misc",
+        "file":  "images/rpg/items/sacco_iuta.jpg"
+    },
+    {
+        "id":  "borsello_cuoio",
+        "sheet":  "items_11_cibo_taverna_avventura",
+        "group":  "misc",
+        "file":  "images/rpg/items/borsello_cuoio.jpg"
+    },
+    {
+        "id":  "borsa_conservante",
+        "sheet":  "items_11_cibo_taverna_avventura",
+        "group":  "misc",
+        "file":  "images/rpg/items/borsa_conservante.jpg"
+    },
+    {
+        "id":  "cassa_legno",
+        "sheet":  "items_11_cibo_taverna_avventura",
+        "group":  "misc",
+        "file":  "images/rpg/items/cassa_legno.jpg"
+    },
+    {
+        "id":  "cesto_erbe",
+        "sheet":  "items_11_cibo_taverna_avventura",
+        "group":  "misc",
+        "file":  "images/rpg/items/cesto_erbe.jpg"
+    },
+    {
+        "id":  "corda_canapa",
+        "sheet":  "items_11_cibo_taverna_avventura",
+        "group":  "misc",
+        "file":  "images/rpg/items/corda_canapa.jpg"
+    },
+    {
+        "id":  "rampino_ferro",
+        "sheet":  "items_11_cibo_taverna_avventura",
+        "group":  "misc",
+        "file":  "images/rpg/items/rampino_ferro.jpg"
+    },
+    {
+        "id":  "grimaldelli",
+        "sheet":  "items_11_cibo_taverna_avventura",
+        "group":  "misc",
+        "file":  "images/rpg/items/grimaldelli.jpg"
+    },
+    {
+        "id":  "piccone_minatore",
+        "sheet":  "items_11_cibo_taverna_avventura",
+        "group":  "misc",
+        "file":  "images/rpg/items/piccone_minatore.jpg"
+    },
+    {
+        "id":  "martello_tenaglie",
+        "sheet":  "items_11_cibo_taverna_avventura",
+        "group":  "misc",
+        "file":  "images/rpg/items/martello_tenaglie.jpg"
+    },
+    {
+        "id":  "acciarino",
+        "sheet":  "items_11_cibo_taverna_avventura",
+        "group":  "misc",
+        "file":  "images/rpg/items/acciarino.jpg"
+    },
+    {
+        "id":  "sacco_pelo",
+        "sheet":  "items_11_cibo_taverna_avventura",
+        "group":  "misc",
+        "file":  "images/rpg/items/sacco_pelo.jpg"
+    },
+    {
+        "id":  "pentola_campo",
+        "sheet":  "items_11_cibo_taverna_avventura",
+        "group":  "misc",
+        "file":  "images/rpg/items/pentola_campo.jpg"
+    },
+    {
+        "id":  "corno_caccia",
+        "sheet":  "items_11_cibo_taverna_avventura",
+        "group":  "misc",
+        "file":  "images/rpg/items/corno_caccia.jpg"
+    },
+    {
+        "id":  "dadi_carte",
+        "sheet":  "items_11_cibo_taverna_avventura",
+        "group":  "misc",
+        "file":  "images/rpg/items/dadi_carte.jpg"
+    },
+    {
+        "id":  "corpo_guerriero",
+        "sheet":  "items_12_corpi_trofei_mondo",
+        "group":  "world",
+        "file":  "images/rpg/items/corpo_guerriero.jpg"
+    },
+    {
+        "id":  "ossa_teschio",
+        "sheet":  "items_12_corpi_trofei_mondo",
+        "group":  "world",
+        "file":  "images/rpg/items/ossa_teschio.jpg"
+    },
+    {
+        "id":  "carcassa_bestia",
+        "sheet":  "items_12_corpi_trofei_mondo",
+        "group":  "world",
+        "file":  "images/rpg/items/carcassa_bestia.jpg"
+    },
+    {
+        "id":  "cenere_braci",
+        "sheet":  "items_12_corpi_trofei_mondo",
+        "group":  "world",
+        "file":  "images/rpg/items/cenere_braci.jpg"
+    },
+    {
+        "id":  "spirito_anima",
+        "sheet":  "items_12_corpi_trofei_mondo",
+        "group":  "world",
+        "file":  "images/rpg/items/spirito_anima.jpg"
+    },
+    {
+        "id":  "pelle_lupo",
+        "sheet":  "items_12_corpi_trofei_mondo",
+        "group":  "world",
+        "file":  "images/rpg/items/pelle_lupo.jpg"
+    },
+    {
+        "id":  "corno_drago",
+        "sheet":  "items_12_corpi_trofei_mondo",
+        "group":  "world",
+        "file":  "images/rpg/items/corno_drago.jpg"
+    },
+    {
+        "id":  "collana_trofei",
+        "sheet":  "items_12_corpi_trofei_mondo",
+        "group":  "world",
+        "file":  "images/rpg/items/collana_trofei.jpg"
+    },
+    {
+        "id":  "carapace_ragno",
+        "sheet":  "items_12_corpi_trofei_mondo",
+        "group":  "world",
+        "file":  "images/rpg/items/carapace_ragno.jpg"
+    },
+    {
+        "id":  "teschio_demone",
+        "sheet":  "items_12_corpi_trofei_mondo",
+        "group":  "world",
+        "file":  "images/rpg/items/teschio_demone.jpg"
+    },
+    {
+        "id":  "fontana_pietra",
+        "sheet":  "items_12_corpi_trofei_mondo",
+        "group":  "world",
+        "file":  "images/rpg/items/fontana_pietra.jpg"
+    },
+    {
+        "id":  "bacheca_citta",
+        "sheet":  "items_12_corpi_trofei_mondo",
+        "group":  "world",
+        "file":  "images/rpg/items/bacheca_citta.jpg"
+    },
+    {
+        "id":  "altare_tempio",
+        "sheet":  "items_12_corpi_trofei_mondo",
+        "group":  "world",
+        "file":  "images/rpg/items/altare_tempio.jpg"
+    },
+    {
+        "id":  "portale_magico",
+        "sheet":  "items_12_corpi_trofei_mondo",
+        "group":  "world",
+        "file":  "images/rpg/items/portale_magico.jpg"
+    },
+    {
+        "id":  "braciere_ferro",
+        "sheet":  "items_12_corpi_trofei_mondo",
+        "group":  "world",
+        "file":  "images/rpg/items/braciere_ferro.jpg"
+    },
+    {
+        "id":  "tagliola_orso",
+        "sheet":  "items_12_corpi_trofei_mondo",
+        "group":  "world",
+        "file":  "images/rpg/items/tagliola_orso.jpg"
+    },
+    {
+        "id":  "trappola_dardi",
+        "sheet":  "items_12_corpi_trofei_mondo",
+        "group":  "world",
+        "file":  "images/rpg/items/trappola_dardi.jpg"
+    },
+    {
+        "id":  "mina_runica",
+        "sheet":  "items_12_corpi_trofei_mondo",
+        "group":  "world",
+        "file":  "images/rpg/items/mina_runica.jpg"
+    },
+    {
+        "id":  "catene_prigione",
+        "sheet":  "items_12_corpi_trofei_mondo",
+        "group":  "world",
+        "file":  "images/rpg/items/catene_prigione.jpg"
+    },
+    {
+        "id":  "cartello_pericolo",
+        "sheet":  "items_12_corpi_trofei_mondo",
+        "group":  "world",
+        "file":  "images/rpg/items/cartello_pericolo.jpg"
+    },
+    {
+        "id":  "sella_cavallo",
+        "sheet":  "items_12_corpi_trofei_mondo",
+        "group":  "world",
+        "file":  "images/rpg/items/sella_cavallo.jpg"
+    },
+    {
+        "id":  "barca_remi",
+        "sheet":  "items_12_corpi_trofei_mondo",
+        "group":  "world",
+        "file":  "images/rpg/items/barca_remi.jpg"
+    },
+    {
+        "id":  "lettera_quest",
+        "sheet":  "items_12_corpi_trofei_mondo",
+        "group":  "world",
+        "file":  "images/rpg/items/lettera_quest.jpg"
+    },
+    {
+        "id":  "lapide_pietra",
+        "sheet":  "items_12_corpi_trofei_mondo",
+        "group":  "world",
+        "file":  "images/rpg/items/lapide_pietra.jpg"
+    },
+    {
+        "id":  "monolite_ossidiana",
+        "sheet":  "items_12_corpi_trofei_mondo",
+        "group":  "world",
+        "file":  "images/rpg/items/monolite_ossidiana.jpg"
+    },
+    {
+        "id":  "base_testa_berretto",
+        "sheet":  "items_13_segnaposti_basso_livello",
+        "group":  "fallback",
+        "file":  "images/rpg/items/base_testa_berretto.jpg"
+    },
+    {
+        "id":  "base_corpo_camicia",
+        "sheet":  "items_13_segnaposti_basso_livello",
+        "group":  "fallback",
+        "file":  "images/rpg/items/base_corpo_camicia.jpg"
+    },
+    {
+        "id":  "base_gambe_pantaloni",
+        "sheet":  "items_13_segnaposti_basso_livello",
+        "group":  "fallback",
+        "file":  "images/rpg/items/base_gambe_pantaloni.jpg"
+    },
+    {
+        "id":  "base_piedi_scarpe",
+        "sheet":  "items_13_segnaposti_basso_livello",
+        "group":  "fallback",
+        "file":  "images/rpg/items/base_piedi_scarpe.jpg"
+    },
+    {
+        "id":  "base_mani_guanti",
+        "sheet":  "items_13_segnaposti_basso_livello",
+        "group":  "fallback",
+        "file":  "images/rpg/items/base_mani_guanti.jpg"
+    },
+    {
+        "id":  "base_braccia_fasce",
+        "sheet":  "items_13_segnaposti_basso_livello",
+        "group":  "fallback",
+        "file":  "images/rpg/items/base_braccia_fasce.jpg"
+    },
+    {
+        "id":  "base_scudo_legno",
+        "sheet":  "items_13_segnaposti_basso_livello",
+        "group":  "fallback",
+        "file":  "images/rpg/items/base_scudo_legno.jpg"
+    },
+    {
+        "id":  "base_mantello_lana",
+        "sheet":  "items_13_segnaposti_basso_livello",
+        "group":  "fallback",
+        "file":  "images/rpg/items/base_mantello_lana.jpg"
+    },
+    {
+        "id":  "base_vita_cintura",
+        "sheet":  "items_13_segnaposti_basso_livello",
+        "group":  "fallback",
+        "file":  "images/rpg/items/base_vita_cintura.jpg"
+    },
+    {
+        "id":  "base_polso_corda",
+        "sheet":  "items_13_segnaposti_basso_livello",
+        "group":  "fallback",
+        "file":  "images/rpg/items/base_polso_corda.jpg"
+    },
+    {
+        "id":  "base_dito_anello",
+        "sheet":  "items_13_segnaposti_basso_livello",
+        "group":  "fallback",
+        "file":  "images/rpg/items/base_dito_anello.jpg"
+    },
+    {
+        "id":  "base_collo_amuleto",
+        "sheet":  "items_13_segnaposti_basso_livello",
+        "group":  "fallback",
+        "file":  "images/rpg/items/base_collo_amuleto.jpg"
+    },
+    {
+        "id":  "base_orecchio_borchia",
+        "sheet":  "items_13_segnaposti_basso_livello",
+        "group":  "fallback",
+        "file":  "images/rpg/items/base_orecchio_borchia.jpg"
+    },
+    {
+        "id":  "base_occhi_benda",
+        "sheet":  "items_13_segnaposti_basso_livello",
+        "group":  "fallback",
+        "file":  "images/rpg/items/base_occhi_benda.jpg"
+    },
+    {
+        "id":  "base_schiena_zaino",
+        "sheet":  "items_13_segnaposti_basso_livello",
+        "group":  "fallback",
+        "file":  "images/rpg/items/base_schiena_zaino.jpg"
+    },
+    {
+        "id":  "base_impugnato_pugnale",
+        "sheet":  "items_13_segnaposti_basso_livello",
+        "group":  "fallback",
+        "file":  "images/rpg/items/base_impugnato_pugnale.jpg"
+    },
+    {
+        "id":  "base_tenuto_candela",
+        "sheet":  "items_13_segnaposti_basso_livello",
+        "group":  "fallback",
+        "file":  "images/rpg/items/base_tenuto_candela.jpg"
+    },
+    {
+        "id":  "base_lancio_sassi",
+        "sheet":  "items_13_segnaposti_basso_livello",
+        "group":  "fallback",
+        "file":  "images/rpg/items/base_lancio_sassi.jpg"
+    },
+    {
+        "id":  "base_incoccato_frecce",
+        "sheet":  "items_13_segnaposti_basso_livello",
+        "group":  "fallback",
+        "file":  "images/rpg/items/base_incoccato_frecce.jpg"
+    },
+    {
+        "id":  "base_reliquia_legno",
+        "sheet":  "items_13_segnaposti_basso_livello",
+        "group":  "fallback",
+        "file":  "images/rpg/items/base_reliquia_legno.jpg"
+    },
+    {
+        "id":  "base_zaino_pozione",
+        "sheet":  "items_13_segnaposti_basso_livello",
+        "group":  "fallback",
+        "file":  "images/rpg/items/base_zaino_pozione.jpg"
+    },
+    {
+        "id":  "base_zaino_foglio",
+        "sheet":  "items_13_segnaposti_basso_livello",
+        "group":  "fallback",
+        "file":  "images/rpg/items/base_zaino_foglio.jpg"
+    },
+    {
+        "id":  "base_zaino_cibo",
+        "sheet":  "items_13_segnaposti_basso_livello",
+        "group":  "fallback",
+        "file":  "images/rpg/items/base_zaino_cibo.jpg"
+    },
+    {
+        "id":  "base_zaino_chiave",
+        "sheet":  "items_13_segnaposti_basso_livello",
+        "group":  "fallback",
+        "file":  "images/rpg/items/base_zaino_chiave.jpg"
+    },
+    {
+        "id":  "base_zaino_vario",
+        "sheet":  "items_13_segnaposti_basso_livello",
+        "group":  "fallback",
+        "file":  "images/rpg/items/base_zaino_vario.jpg"
+    },
+    {
+        "id":  "scudo_elem_fuoco",
+        "sheet":  "items_14_elementali_e_scudi",
+        "group":  "elemental",
+        "file":  "images/rpg/items/scudo_elem_fuoco.jpg"
+    },
+    {
+        "id":  "scudo_elem_ghiaccio",
+        "sheet":  "items_14_elementali_e_scudi",
+        "group":  "elemental",
+        "file":  "images/rpg/items/scudo_elem_ghiaccio.jpg"
+    },
+    {
+        "id":  "scudo_elem_elettricita",
+        "sheet":  "items_14_elementali_e_scudi",
+        "group":  "elemental",
+        "file":  "images/rpg/items/scudo_elem_elettricita.jpg"
+    },
+    {
+        "id":  "scudo_elem_acido",
+        "sheet":  "items_14_elementali_e_scudi",
+        "group":  "elemental",
+        "file":  "images/rpg/items/scudo_elem_acido.jpg"
+    },
+    {
+        "id":  "scudo_elem_energia",
+        "sheet":  "items_14_elementali_e_scudi",
+        "group":  "elemental",
+        "file":  "images/rpg/items/scudo_elem_energia.jpg"
+    },
+    {
+        "id":  "spada_elem_fuoco",
+        "sheet":  "items_14_elementali_e_scudi",
+        "group":  "elemental",
+        "file":  "images/rpg/items/spada_elem_fuoco.jpg"
+    },
+    {
+        "id":  "ascia_elem_ghiaccio",
+        "sheet":  "items_14_elementali_e_scudi",
+        "group":  "elemental",
+        "file":  "images/rpg/items/ascia_elem_ghiaccio.jpg"
+    },
+    {
+        "id":  "martello_elem_elettricita",
+        "sheet":  "items_14_elementali_e_scudi",
+        "group":  "elemental",
+        "file":  "images/rpg/items/martello_elem_elettricita.jpg"
+    },
+    {
+        "id":  "lancia_elem_acido",
+        "sheet":  "items_14_elementali_e_scudi",
+        "group":  "elemental",
+        "file":  "images/rpg/items/lancia_elem_acido.jpg"
+    },
+    {
+        "id":  "bastone_elem_energia",
+        "sheet":  "items_14_elementali_e_scudi",
+        "group":  "elemental",
+        "file":  "images/rpg/items/bastone_elem_energia.jpg"
+    },
+    {
+        "id":  "corazza_elem_fuoco",
+        "sheet":  "items_14_elementali_e_scudi",
+        "group":  "elemental",
+        "file":  "images/rpg/items/corazza_elem_fuoco.jpg"
+    },
+    {
+        "id":  "corazza_elem_ghiaccio",
+        "sheet":  "items_14_elementali_e_scudi",
+        "group":  "elemental",
+        "file":  "images/rpg/items/corazza_elem_ghiaccio.jpg"
+    },
+    {
+        "id":  "armatura_elem_elettricita",
+        "sheet":  "items_14_elementali_e_scudi",
+        "group":  "elemental",
+        "file":  "images/rpg/items/armatura_elem_elettricita.jpg"
+    },
+    {
+        "id":  "cuoio_elem_acido",
+        "sheet":  "items_14_elementali_e_scudi",
+        "group":  "elemental",
+        "file":  "images/rpg/items/cuoio_elem_acido.jpg"
+    },
+    {
+        "id":  "veste_elem_energia",
+        "sheet":  "items_14_elementali_e_scudi",
+        "group":  "elemental",
+        "file":  "images/rpg/items/veste_elem_energia.jpg"
+    },
+    {
+        "id":  "elmo_elem_fuoco",
+        "sheet":  "items_14_elementali_e_scudi",
+        "group":  "elemental",
+        "file":  "images/rpg/items/elmo_elem_fuoco.jpg"
+    },
+    {
+        "id":  "elmo_elem_ghiaccio",
+        "sheet":  "items_14_elementali_e_scudi",
+        "group":  "elemental",
+        "file":  "images/rpg/items/elmo_elem_ghiaccio.jpg"
+    },
+    {
+        "id":  "mantello_elem_elettricita",
+        "sheet":  "items_14_elementali_e_scudi",
+        "group":  "elemental",
+        "file":  "images/rpg/items/mantello_elem_elettricita.jpg"
+    },
+    {
+        "id":  "mantello_elem_acido",
+        "sheet":  "items_14_elementali_e_scudi",
+        "group":  "elemental",
+        "file":  "images/rpg/items/mantello_elem_acido.jpg"
+    },
+    {
+        "id":  "mantello_elem_energia",
+        "sheet":  "items_14_elementali_e_scudi",
+        "group":  "elemental",
+        "file":  "images/rpg/items/mantello_elem_energia.jpg"
+    },
+    {
+        "id":  "anello_elem_fuoco",
+        "sheet":  "items_14_elementali_e_scudi",
+        "group":  "elemental",
+        "file":  "images/rpg/items/anello_elem_fuoco.jpg"
+    },
+    {
+        "id":  "amuleto_elem_ghiaccio",
+        "sheet":  "items_14_elementali_e_scudi",
+        "group":  "elemental",
+        "file":  "images/rpg/items/amuleto_elem_ghiaccio.jpg"
+    },
+    {
+        "id":  "anello_elem_elettricita",
+        "sheet":  "items_14_elementali_e_scudi",
+        "group":  "elemental",
+        "file":  "images/rpg/items/anello_elem_elettricita.jpg"
+    },
+    {
+        "id":  "amuleto_elem_acido",
+        "sheet":  "items_14_elementali_e_scudi",
+        "group":  "elemental",
+        "file":  "images/rpg/items/amuleto_elem_acido.jpg"
+    },
+    {
+        "id":  "talismano_elem_energia",
+        "sheet":  "items_14_elementali_e_scudi",
+        "group":  "elemental",
+        "file":  "images/rpg/items/talismano_elem_energia.jpg"
+    },
+    {
+        "id":  "atl_tridente_perle",
+        "sheet":  "items_15_atlantide",
+        "group":  "atlantis",
+        "file":  "images/rpg/items/atl_tridente_perle.jpg"
+    },
+    {
+        "id":  "atl_scimitarra_corallo",
+        "sheet":  "items_15_atlantide",
+        "group":  "atlantis",
+        "file":  "images/rpg/items/atl_scimitarra_corallo.jpg"
+    },
+    {
+        "id":  "atl_lancia_squalo",
+        "sheet":  "items_15_atlantide",
+        "group":  "atlantis",
+        "file":  "images/rpg/items/atl_lancia_squalo.jpg"
+    },
+    {
+        "id":  "atl_bastone_acqua",
+        "sheet":  "items_15_atlantide",
+        "group":  "atlantis",
+        "file":  "images/rpg/items/atl_bastone_acqua.jpg"
+    },
+    {
+        "id":  "atl_arpione_conchiglia",
+        "sheet":  "items_15_atlantide",
+        "group":  "atlantis",
+        "file":  "images/rpg/items/atl_arpione_conchiglia.jpg"
+    },
+    {
+        "id":  "atl_corazza_madreperla",
+        "sheet":  "items_15_atlantide",
+        "group":  "atlantis",
+        "file":  "images/rpg/items/atl_corazza_madreperla.jpg"
+    },
+    {
+        "id":  "atl_scudo_tartaruga",
+        "sheet":  "items_15_atlantide",
+        "group":  "atlantis",
+        "file":  "images/rpg/items/atl_scudo_tartaruga.jpg"
+    },
+    {
+        "id":  "atl_scudo_conchiglia",
+        "sheet":  "items_15_atlantide",
+        "group":  "atlantis",
+        "file":  "images/rpg/items/atl_scudo_conchiglia.jpg"
+    },
+    {
+        "id":  "atl_mantello_scaglie",
+        "sheet":  "items_15_atlantide",
+        "group":  "atlantis",
+        "file":  "images/rpg/items/atl_mantello_scaglie.jpg"
+    },
+    {
+        "id":  "atl_spallacci_corallo",
+        "sheet":  "items_15_atlantide",
+        "group":  "atlantis",
+        "file":  "images/rpg/items/atl_spallacci_corallo.jpg"
+    },
+    {
+        "id":  "atl_corona_corallo",
+        "sheet":  "items_15_atlantide",
+        "group":  "atlantis",
+        "file":  "images/rpg/items/atl_corona_corallo.jpg"
+    },
+    {
+        "id":  "atl_elmo_nautilus",
+        "sheet":  "items_15_atlantide",
+        "group":  "atlantis",
+        "file":  "images/rpg/items/atl_elmo_nautilus.jpg"
+    },
+    {
+        "id":  "atl_guanti_marini",
+        "sheet":  "items_15_atlantide",
+        "group":  "atlantis",
+        "file":  "images/rpg/items/atl_guanti_marini.jpg"
+    },
+    {
+        "id":  "atl_stivali_corallo",
+        "sheet":  "items_15_atlantide",
+        "group":  "atlantis",
+        "file":  "images/rpg/items/atl_stivali_corallo.jpg"
+    },
+    {
+        "id":  "atl_schinieri_perla",
+        "sheet":  "items_15_atlantide",
+        "group":  "atlantis",
+        "file":  "images/rpg/items/atl_schinieri_perla.jpg"
+    },
+    {
+        "id":  "atl_anello_cavalluccio",
+        "sheet":  "items_15_atlantide",
+        "group":  "atlantis",
+        "file":  "images/rpg/items/atl_anello_cavalluccio.jpg"
+    },
+    {
+        "id":  "atl_collana_perle",
+        "sheet":  "items_15_atlantide",
+        "group":  "atlantis",
+        "file":  "images/rpg/items/atl_collana_perle.jpg"
+    },
+    {
+        "id":  "atl_orecchino_conchiglia",
+        "sheet":  "items_15_atlantide",
+        "group":  "atlantis",
+        "file":  "images/rpg/items/atl_orecchino_conchiglia.jpg"
+    },
+    {
+        "id":  "atl_occhiali_abissi",
+        "sheet":  "items_15_atlantide",
+        "group":  "atlantis",
+        "file":  "images/rpg/items/atl_occhiali_abissi.jpg"
+    },
+    {
+        "id":  "atl_cintura_alghe",
+        "sheet":  "items_15_atlantide",
+        "group":  "atlantis",
+        "file":  "images/rpg/items/atl_cintura_alghe.jpg"
+    },
+    {
+        "id":  "atl_lanterna_medusa",
+        "sheet":  "items_15_atlantide",
+        "group":  "atlantis",
+        "file":  "images/rpg/items/atl_lanterna_medusa.jpg"
+    },
+    {
+        "id":  "atl_corno_conchiglia",
+        "sheet":  "items_15_atlantide",
+        "group":  "atlantis",
+        "file":  "images/rpg/items/atl_corno_conchiglia.jpg"
+    },
+    {
+        "id":  "atl_anfora_sommersa",
+        "sheet":  "items_15_atlantide",
+        "group":  "atlantis",
+        "file":  "images/rpg/items/atl_anfora_sommersa.jpg"
+    },
+    {
+        "id":  "atl_reliquia_perla",
+        "sheet":  "items_15_atlantide",
+        "group":  "atlantis",
+        "file":  "images/rpg/items/atl_reliquia_perla.jpg"
+    },
+    {
+        "id":  "atl_astrolabio_bronzo",
+        "sheet":  "items_15_atlantide",
+        "group":  "atlantis",
+        "file":  "images/rpg/items/atl_astrolabio_bronzo.jpg"
+    },
+    {
+        "id":  "mor_lama_smeraldo",
+        "sheet":  "items_16_elfici_morrowindl",
+        "group":  "morrowindl",
+        "file":  "images/rpg/items/mor_lama_smeraldo.jpg"
+    },
+    {
+        "id":  "mor_arco_giada",
+        "sheet":  "items_16_elfici_morrowindl",
+        "group":  "morrowindl",
+        "file":  "images/rpg/items/mor_arco_giada.jpg"
+    },
+    {
+        "id":  "mor_pugnali_elfici",
+        "sheet":  "items_16_elfici_morrowindl",
+        "group":  "morrowindl",
+        "file":  "images/rpg/items/mor_pugnali_elfici.jpg"
+    },
+    {
+        "id":  "mor_falcione_foglia",
+        "sheet":  "items_16_elfici_morrowindl",
+        "group":  "morrowindl",
+        "file":  "images/rpg/items/mor_falcione_foglia.jpg"
+    },
+    {
+        "id":  "mor_bastone_cristallo_verde",
+        "sheet":  "items_16_elfici_morrowindl",
+        "group":  "morrowindl",
+        "file":  "images/rpg/items/mor_bastone_cristallo_verde.jpg"
+    },
+    {
+        "id":  "mor_corazza_foglie_verdi",
+        "sheet":  "items_16_elfici_morrowindl",
+        "group":  "morrowindl",
+        "file":  "images/rpg/items/mor_corazza_foglie_verdi.jpg"
+    },
+    {
+        "id":  "mor_tunica_velluto_verde",
+        "sheet":  "items_16_elfici_morrowindl",
+        "group":  "morrowindl",
+        "file":  "images/rpg/items/mor_tunica_velluto_verde.jpg"
+    },
+    {
+        "id":  "mor_scudo_argento_smeraldo",
+        "sheet":  "items_16_elfici_morrowindl",
+        "group":  "morrowindl",
+        "file":  "images/rpg/items/mor_scudo_argento_smeraldo.jpg"
+    },
+    {
+        "id":  "mor_mantello_muschio",
+        "sheet":  "items_16_elfici_morrowindl",
+        "group":  "morrowindl",
+        "file":  "images/rpg/items/mor_mantello_muschio.jpg"
+    },
+    {
+        "id":  "mor_spallacci_argento",
+        "sheet":  "items_16_elfici_morrowindl",
+        "group":  "morrowindl",
+        "file":  "images/rpg/items/mor_spallacci_argento.jpg"
+    },
+    {
+        "id":  "mor_diadema_smeraldo",
+        "sheet":  "items_16_elfici_morrowindl",
+        "group":  "morrowindl",
+        "file":  "images/rpg/items/mor_diadema_smeraldo.jpg"
+    },
+    {
+        "id":  "mor_cappuccio_verde",
+        "sheet":  "items_16_elfici_morrowindl",
+        "group":  "morrowindl",
+        "file":  "images/rpg/items/mor_cappuccio_verde.jpg"
+    },
+    {
+        "id":  "mor_guanti_arciere",
+        "sheet":  "items_16_elfici_morrowindl",
+        "group":  "morrowindl",
+        "file":  "images/rpg/items/mor_guanti_arciere.jpg"
+    },
+    {
+        "id":  "mor_stivali_silenziosi",
+        "sheet":  "items_16_elfici_morrowindl",
+        "group":  "morrowindl",
+        "file":  "images/rpg/items/mor_stivali_silenziosi.jpg"
+    },
+    {
+        "id":  "mor_schinieri_argento",
+        "sheet":  "items_16_elfici_morrowindl",
+        "group":  "morrowindl",
+        "file":  "images/rpg/items/mor_schinieri_argento.jpg"
+    },
+    {
+        "id":  "mor_anello_smeraldo",
+        "sheet":  "items_16_elfici_morrowindl",
+        "group":  "morrowindl",
+        "file":  "images/rpg/items/mor_anello_smeraldo.jpg"
+    },
+    {
+        "id":  "mor_pendente_rugiada",
+        "sheet":  "items_16_elfici_morrowindl",
+        "group":  "morrowindl",
+        "file":  "images/rpg/items/mor_pendente_rugiada.jpg"
+    },
+    {
+        "id":  "mor_orecchino_vite",
+        "sheet":  "items_16_elfici_morrowindl",
+        "group":  "morrowindl",
+        "file":  "images/rpg/items/mor_orecchino_vite.jpg"
+    },
+    {
+        "id":  "mor_faretra_smeraldo",
+        "sheet":  "items_16_elfici_morrowindl",
+        "group":  "morrowindl",
+        "file":  "images/rpg/items/mor_faretra_smeraldo.jpg"
+    },
+    {
+        "id":  "mor_cintura_foglia",
+        "sheet":  "items_16_elfici_morrowindl",
+        "group":  "morrowindl",
+        "file":  "images/rpg/items/mor_cintura_foglia.jpg"
+    },
+    {
+        "id":  "mor_liuto_argento",
+        "sheet":  "items_16_elfici_morrowindl",
+        "group":  "morrowindl",
+        "file":  "images/rpg/items/mor_liuto_argento.jpg"
+    },
+    {
+        "id":  "mor_fiala_luce_bosco",
+        "sheet":  "items_16_elfici_morrowindl",
+        "group":  "morrowindl",
+        "file":  "images/rpg/items/mor_fiala_luce_bosco.jpg"
+    },
+    {
+        "id":  "mor_pergamena_verde",
+        "sheet":  "items_16_elfici_morrowindl",
+        "group":  "morrowindl",
+        "file":  "images/rpg/items/mor_pergamena_verde.jpg"
+    },
+    {
+        "id":  "mor_reliquia_cuore_bosco",
+        "sheet":  "items_16_elfici_morrowindl",
+        "group":  "morrowindl",
+        "file":  "images/rpg/items/mor_reliquia_cuore_bosco.jpg"
+    },
+    {
+        "id":  "mor_chiave_quercia",
+        "sheet":  "items_16_elfici_morrowindl",
+        "group":  "morrowindl",
+        "file":  "images/rpg/items/mor_chiave_quercia.jpg"
+    },
+    {
+        "id":  "dem_spadone_lava",
+        "sheet":  "items_17_demoniaci",
+        "group":  "demonic",
+        "file":  "images/rpg/items/dem_spadone_lava.jpg"
+    },
+    {
+        "id":  "dem_ascia_cornuta",
+        "sheet":  "items_17_demoniaci",
+        "group":  "demonic",
+        "file":  "images/rpg/items/dem_ascia_cornuta.jpg"
+    },
+    {
+        "id":  "dem_flagello_catena",
+        "sheet":  "items_17_demoniaci",
+        "group":  "demonic",
+        "file":  "images/rpg/items/dem_flagello_catena.jpg"
+    },
+    {
+        "id":  "dem_pugnale_sacrificale",
+        "sheet":  "items_17_demoniaci",
+        "group":  "demonic",
+        "file":  "images/rpg/items/dem_pugnale_sacrificale.jpg"
+    },
+    {
+        "id":  "dem_bastone_teschio_fuoco",
+        "sheet":  "items_17_demoniaci",
+        "group":  "demonic",
+        "file":  "images/rpg/items/dem_bastone_teschio_fuoco.jpg"
+    },
+    {
+        "id":  "dem_piastre_ossidiana",
+        "sheet":  "items_17_demoniaci",
+        "group":  "demonic",
+        "file":  "images/rpg/items/dem_piastre_ossidiana.jpg"
+    },
+    {
+        "id":  "dem_corpetto_cultista",
+        "sheet":  "items_17_demoniaci",
+        "group":  "demonic",
+        "file":  "images/rpg/items/dem_corpetto_cultista.jpg"
+    },
+    {
+        "id":  "dem_scudo_gargoyle",
+        "sheet":  "items_17_demoniaci",
+        "group":  "demonic",
+        "file":  "images/rpg/items/dem_scudo_gargoyle.jpg"
+    },
+    {
+        "id":  "dem_mantello_braci",
+        "sheet":  "items_17_demoniaci",
+        "group":  "demonic",
+        "file":  "images/rpg/items/dem_mantello_braci.jpg"
+    },
+    {
+        "id":  "dem_spallacci_corna",
+        "sheet":  "items_17_demoniaci",
+        "group":  "demonic",
+        "file":  "images/rpg/items/dem_spallacci_corna.jpg"
+    },
+    {
+        "id":  "dem_elmo_corna_nere",
+        "sheet":  "items_17_demoniaci",
+        "group":  "demonic",
+        "file":  "images/rpg/items/dem_elmo_corna_nere.jpg"
+    },
+    {
+        "id":  "dem_maschera_cultista",
+        "sheet":  "items_17_demoniaci",
+        "group":  "demonic",
+        "file":  "images/rpg/items/dem_maschera_cultista.jpg"
+    },
+    {
+        "id":  "dem_guanti_artigli",
+        "sheet":  "items_17_demoniaci",
+        "group":  "demonic",
+        "file":  "images/rpg/items/dem_guanti_artigli.jpg"
+    },
+    {
+        "id":  "dem_stivali_catene",
+        "sheet":  "items_17_demoniaci",
+        "group":  "demonic",
+        "file":  "images/rpg/items/dem_stivali_catene.jpg"
+    },
+    {
+        "id":  "dem_schinieri_ossidiana",
+        "sheet":  "items_17_demoniaci",
+        "group":  "demonic",
+        "file":  "images/rpg/items/dem_schinieri_ossidiana.jpg"
+    },
+    {
+        "id":  "dem_anello_artiglio_rubino",
+        "sheet":  "items_17_demoniaci",
+        "group":  "demonic",
+        "file":  "images/rpg/items/dem_anello_artiglio_rubino.jpg"
+    },
+    {
+        "id":  "dem_amuleto_pentagramma",
+        "sheet":  "items_17_demoniaci",
+        "group":  "demonic",
+        "file":  "images/rpg/items/dem_amuleto_pentagramma.jpg"
+    },
+    {
+        "id":  "dem_cintura_catena_lava",
+        "sheet":  "items_17_demoniaci",
+        "group":  "demonic",
+        "file":  "images/rpg/items/dem_cintura_catena_lava.jpg"
+    },
+    {
+        "id":  "dem_manette_spuntoni",
+        "sheet":  "items_17_demoniaci",
+        "group":  "demonic",
+        "file":  "images/rpg/items/dem_manette_spuntoni.jpg"
+    },
+    {
+        "id":  "dem_orecchino_corno",
+        "sheet":  "items_17_demoniaci",
+        "group":  "demonic",
+        "file":  "images/rpg/items/dem_orecchino_corno.jpg"
+    },
+    {
+        "id":  "dem_grimorio_incatenato",
+        "sheet":  "items_17_demoniaci",
+        "group":  "demonic",
+        "file":  "images/rpg/items/dem_grimorio_incatenato.jpg"
+    },
+    {
+        "id":  "dem_calice_sangue",
+        "sheet":  "items_17_demoniaci",
+        "group":  "demonic",
+        "file":  "images/rpg/items/dem_calice_sangue.jpg"
+    },
+    {
+        "id":  "dem_idolo_alato",
+        "sheet":  "items_17_demoniaci",
+        "group":  "demonic",
+        "file":  "images/rpg/items/dem_idolo_alato.jpg"
+    },
+    {
+        "id":  "dem_lanterna_anima",
+        "sheet":  "items_17_demoniaci",
+        "group":  "demonic",
+        "file":  "images/rpg/items/dem_lanterna_anima.jpg"
+    },
+    {
+        "id":  "dem_gemma_anima_nera",
+        "sheet":  "items_17_demoniaci",
+        "group":  "demonic",
+        "file":  "images/rpg/items/dem_gemma_anima_nera.jpg"
+    },
+    {
+        "id":  "cristallo_fuoco",
+        "sheet":  "items_18_cristalli_gemme_rune_glifi",
+        "group":  "runes_gems",
+        "file":  "images/rpg/items/cristallo_fuoco.jpg"
+    },
+    {
+        "id":  "cristallo_ghiaccio",
+        "sheet":  "items_18_cristalli_gemme_rune_glifi",
+        "group":  "runes_gems",
+        "file":  "images/rpg/items/cristallo_ghiaccio.jpg"
+    },
+    {
+        "id":  "cristallo_fulmine",
+        "sheet":  "items_18_cristalli_gemme_rune_glifi",
+        "group":  "runes_gems",
+        "file":  "images/rpg/items/cristallo_fulmine.jpg"
+    },
+    {
+        "id":  "cristallo_acido",
+        "sheet":  "items_18_cristalli_gemme_rune_glifi",
+        "group":  "runes_gems",
+        "file":  "images/rpg/items/cristallo_acido.jpg"
+    },
+    {
+        "id":  "cristallo_celeste",
+        "sheet":  "items_18_cristalli_gemme_rune_glifi",
+        "group":  "runes_gems",
+        "file":  "images/rpg/items/cristallo_celeste.jpg"
+    },
+    {
+        "id":  "cristallo_vuoto",
+        "sheet":  "items_18_cristalli_gemme_rune_glifi",
+        "group":  "runes_gems",
+        "file":  "images/rpg/items/cristallo_vuoto.jpg"
+    },
+    {
+        "id":  "gemma_rubino_goccia",
+        "sheet":  "items_18_cristalli_gemme_rune_glifi",
+        "group":  "runes_gems",
+        "file":  "images/rpg/items/gemma_rubino_goccia.jpg"
+    },
+    {
+        "id":  "gemma_zaffiro_stella",
+        "sheet":  "items_18_cristalli_gemme_rune_glifi",
+        "group":  "runes_gems",
+        "file":  "images/rpg/items/gemma_zaffiro_stella.jpg"
+    },
+    {
+        "id":  "gemma_opale_fuoco",
+        "sheet":  "items_18_cristalli_gemme_rune_glifi",
+        "group":  "runes_gems",
+        "file":  "images/rpg/items/gemma_opale_fuoco.jpg"
+    },
+    {
+        "id":  "gemma_occhio_gatto",
+        "sheet":  "items_18_cristalli_gemme_rune_glifi",
+        "group":  "runes_gems",
+        "file":  "images/rpg/items/gemma_occhio_gatto.jpg"
+    },
+    {
+        "id":  "gemma_onice_nero",
+        "sheet":  "items_18_cristalli_gemme_rune_glifi",
+        "group":  "runes_gems",
+        "file":  "images/rpg/items/gemma_onice_nero.jpg"
+    },
+    {
+        "id":  "gemma_ambra_oro",
+        "sheet":  "items_18_cristalli_gemme_rune_glifi",
+        "group":  "runes_gems",
+        "file":  "images/rpg/items/gemma_ambra_oro.jpg"
+    },
+    {
+        "id":  "runa_sole",
+        "sheet":  "items_18_cristalli_gemme_rune_glifi",
+        "group":  "runes_gems",
+        "file":  "images/rpg/items/runa_sole.jpg"
+    },
+    {
+        "id":  "runa_buio",
+        "sheet":  "items_18_cristalli_gemme_rune_glifi",
+        "group":  "runes_gems",
+        "file":  "images/rpg/items/runa_buio.jpg"
+    },
+    {
+        "id":  "runa_lava",
+        "sheet":  "items_18_cristalli_gemme_rune_glifi",
+        "group":  "runes_gems",
+        "file":  "images/rpg/items/runa_lava.jpg"
+    },
+    {
+        "id":  "runa_sabbia",
+        "sheet":  "items_18_cristalli_gemme_rune_glifi",
+        "group":  "runes_gems",
+        "file":  "images/rpg/items/runa_sabbia.jpg"
+    },
+    {
+        "id":  "runa_vento",
+        "sheet":  "items_18_cristalli_gemme_rune_glifi",
+        "group":  "runes_gems",
+        "file":  "images/rpg/items/runa_vento.jpg"
+    },
+    {
+        "id":  "runa_ghiaccio",
+        "sheet":  "items_18_cristalli_gemme_rune_glifi",
+        "group":  "runes_gems",
+        "file":  "images/rpg/items/runa_ghiaccio.jpg"
+    },
+    {
+        "id":  "glifo_arcano",
+        "sheet":  "items_18_cristalli_gemme_rune_glifi",
+        "group":  "runes_gems",
+        "file":  "images/rpg/items/glifo_arcano.jpg"
+    },
+    {
+        "id":  "glifo_sacro",
+        "sheet":  "items_18_cristalli_gemme_rune_glifi",
+        "group":  "runes_gems",
+        "file":  "images/rpg/items/glifo_sacro.jpg"
+    },
+    {
+        "id":  "glifo_morte",
+        "sheet":  "items_18_cristalli_gemme_rune_glifi",
+        "group":  "runes_gems",
+        "file":  "images/rpg/items/glifo_morte.jpg"
+    },
+    {
+        "id":  "glifo_psionico",
+        "sheet":  "items_18_cristalli_gemme_rune_glifi",
+        "group":  "runes_gems",
+        "file":  "images/rpg/items/glifo_psionico.jpg"
+    },
+    {
+        "id":  "glifo_natura",
+        "sheet":  "items_18_cristalli_gemme_rune_glifi",
+        "group":  "runes_gems",
+        "file":  "images/rpg/items/glifo_natura.jpg"
+    },
+    {
+        "id":  "glifo_caos",
+        "sheet":  "items_18_cristalli_gemme_rune_glifi",
+        "group":  "runes_gems",
+        "file":  "images/rpg/items/glifo_caos.jpg"
+    },
+    {
+        "id":  "glifo_tempo",
+        "sheet":  "items_18_cristalli_gemme_rune_glifi",
+        "group":  "runes_gems",
+        "file":  "images/rpg/items/glifo_tempo.jpg"
+    },
+    {
+        "id":  "leg_spadone_ammazzadraghi",
+        "sheet":  "items_19_pregio_classi",
+        "group":  "legendary",
+        "file":  "images/rpg/items/leg_spadone_ammazzadraghi.jpg"
+    },
+    {
+        "id":  "leg_ascia_mammut",
+        "sheet":  "items_19_pregio_classi",
+        "group":  "legendary",
+        "file":  "images/rpg/items/leg_ascia_mammut.jpg"
+    },
+    {
+        "id":  "leg_stendardo_paladino",
+        "sheet":  "items_19_pregio_classi",
+        "group":  "legendary",
+        "file":  "images/rpg/items/leg_stendardo_paladino.jpg"
+    },
+    {
+        "id":  "leg_lama_divoranime",
+        "sheet":  "items_19_pregio_classi",
+        "group":  "legendary",
+        "file":  "images/rpg/items/leg_lama_divoranime.jpg"
+    },
+    {
+        "id":  "leg_rosario_giada_chi",
+        "sheet":  "items_19_pregio_classi",
+        "group":  "legendary",
+        "file":  "images/rpg/items/leg_rosario_giada_chi.jpg"
+    },
+    {
+        "id":  "leg_grimorio_astrale",
+        "sheet":  "items_19_pregio_classi",
+        "group":  "legendary",
+        "file":  "images/rpg/items/leg_grimorio_astrale.jpg"
+    },
+    {
+        "id":  "leg_sfera_sangue_drago",
+        "sheet":  "items_19_pregio_classi",
+        "group":  "legendary",
+        "file":  "images/rpg/items/leg_sfera_sangue_drago.jpg"
+    },
+    {
+        "id":  "leg_diadema_psionico",
+        "sheet":  "items_19_pregio_classi",
+        "group":  "legendary",
+        "file":  "images/rpg/items/leg_diadema_psionico.jpg"
+    },
+    {
+        "id":  "leg_incensiere_cattedrale",
+        "sheet":  "items_19_pregio_classi",
+        "group":  "legendary",
+        "file":  "images/rpg/items/leg_incensiere_cattedrale.jpg"
+    },
+    {
+        "id":  "leg_corona_druido_fiori",
+        "sheet":  "items_19_pregio_classi",
+        "group":  "legendary",
+        "file":  "images/rpg/items/leg_corona_druido_fiori.jpg"
+    },
+    {
+        "id":  "leg_lame_ombra_gemelle",
+        "sheet":  "items_19_pregio_classi",
+        "group":  "legendary",
+        "file":  "images/rpg/items/leg_lame_ombra_gemelle.jpg"
+    },
+    {
+        "id":  "leg_arco_lupo_argento",
+        "sheet":  "items_19_pregio_classi",
+        "group":  "legendary",
+        "file":  "images/rpg/items/leg_arco_lupo_argento.jpg"
+    },
+    {
+        "id":  "leg_liuto_reale_oro",
+        "sheet":  "items_19_pregio_classi",
+        "group":  "legendary",
+        "file":  "images/rpg/items/leg_liuto_reale_oro.jpg"
+    },
+    {
+        "id":  "leg_corno_alato",
+        "sheet":  "items_19_pregio_classi",
+        "group":  "legendary",
+        "file":  "images/rpg/items/leg_corno_alato.jpg"
+    },
+    {
+        "id":  "leg_anello_imperatore_drago",
+        "sheet":  "items_19_pregio_classi",
+        "group":  "legendary",
+        "file":  "images/rpg/items/leg_anello_imperatore_drago.jpg"
+    },
+    {
+        "id":  "leg_piastre_fenice",
+        "sheet":  "items_19_pregio_classi",
+        "group":  "legendary",
+        "file":  "images/rpg/items/leg_piastre_fenice.jpg"
+    },
+    {
+        "id":  "leg_scudo_titano_gelo",
+        "sheet":  "items_19_pregio_classi",
+        "group":  "legendary",
+        "file":  "images/rpg/items/leg_scudo_titano_gelo.jpg"
+    },
+    {
+        "id":  "leg_mantello_arcimago",
+        "sheet":  "items_19_pregio_classi",
+        "group":  "legendary",
+        "file":  "images/rpg/items/leg_mantello_arcimago.jpg"
+    },
+    {
+        "id":  "leg_mantello_signore_corvi",
+        "sheet":  "items_19_pregio_classi",
+        "group":  "legendary",
+        "file":  "images/rpg/items/leg_mantello_signore_corvi.jpg"
+    },
+    {
+        "id":  "leg_elmo_leone_oro",
+        "sheet":  "items_19_pregio_classi",
+        "group":  "legendary",
+        "file":  "images/rpg/items/leg_elmo_leone_oro.jpg"
+    },
+    {
+        "id":  "leg_medaglione_sigillo_divino",
+        "sheet":  "items_19_pregio_classi",
+        "group":  "legendary",
+        "file":  "images/rpg/items/leg_medaglione_sigillo_divino.jpg"
+    },
+    {
+        "id":  "leg_calice_tempora_sanguinis",
+        "sheet":  "items_19_pregio_classi",
+        "group":  "legendary",
+        "file":  "images/rpg/items/leg_calice_tempora_sanguinis.jpg"
+    },
+    {
+        "id":  "leg_corona_quattro_elementi",
+        "sheet":  "items_19_pregio_classi",
+        "group":  "legendary",
+        "file":  "images/rpg/items/leg_corona_quattro_elementi.jpg"
+    },
+    {
+        "id":  "leg_scrigno_sigillato_oro",
+        "sheet":  "items_19_pregio_classi",
+        "group":  "legendary",
+        "file":  "images/rpg/items/leg_scrigno_sigillato_oro.jpg"
+    },
+    {
+        "id":  "leg_lanterna_fiamma_eterna",
+        "sheet":  "items_19_pregio_classi",
+        "group":  "legendary",
+        "file":  "images/rpg/items/leg_lanterna_fiamma_eterna.jpg"
+    },
+    {
+        "id":  "ext_spada_usurata",
+        "sheet":  "items_20_extra_avventura",
+        "group":  "extra",
+        "file":  "images/rpg/items/ext_spada_usurata.jpg"
+    },
+    {
+        "id":  "ext_spada_nobile_oro",
+        "sheet":  "items_20_extra_avventura",
+        "group":  "extra",
+        "file":  "images/rpg/items/ext_spada_nobile_oro.jpg"
+    },
+    {
+        "id":  "ext_ascia_runica",
+        "sheet":  "items_20_extra_avventura",
+        "group":  "extra",
+        "file":  "images/rpg/items/ext_ascia_runica.jpg"
+    },
+    {
+        "id":  "ext_martello_chiodato",
+        "sheet":  "items_20_extra_avventura",
+        "group":  "extra",
+        "file":  "images/rpg/items/ext_martello_chiodato.jpg"
+    },
+    {
+        "id":  "ext_pugnale_ossidiana",
+        "sheet":  "items_20_extra_avventura",
+        "group":  "extra",
+        "file":  "images/rpg/items/ext_pugnale_ossidiana.jpg"
+    },
+    {
+        "id":  "ext_elmo_cornuto_scuro",
+        "sheet":  "items_20_extra_avventura",
+        "group":  "extra",
+        "file":  "images/rpg/items/ext_elmo_cornuto_scuro.jpg"
+    },
+    {
+        "id":  "ext_corazza_acciaio",
+        "sheet":  "items_20_extra_avventura",
+        "group":  "extra",
+        "file":  "images/rpg/items/ext_corazza_acciaio.jpg"
+    },
+    {
+        "id":  "ext_parabraccia_borchiati",
+        "sheet":  "items_20_extra_avventura",
+        "group":  "extra",
+        "file":  "images/rpg/items/ext_parabraccia_borchiati.jpg"
+    },
+    {
+        "id":  "ext_scudo_caos",
+        "sheet":  "items_20_extra_avventura",
+        "group":  "extra",
+        "file":  "images/rpg/items/ext_scudo_caos.jpg"
+    },
+    {
+        "id":  "ext_cappuccio_bosco",
+        "sheet":  "items_20_extra_avventura",
+        "group":  "extra",
+        "file":  "images/rpg/items/ext_cappuccio_bosco.jpg"
+    },
+    {
+        "id":  "ext_bastone_cristallo_blu",
+        "sheet":  "items_20_extra_avventura",
+        "group":  "extra",
+        "file":  "images/rpg/items/ext_bastone_cristallo_blu.jpg"
+    },
+    {
+        "id":  "ext_grimorio_catene",
+        "sheet":  "items_20_extra_avventura",
+        "group":  "extra",
+        "file":  "images/rpg/items/ext_grimorio_catene.jpg"
+    },
+    {
+        "id":  "ext_sfera_galassia",
+        "sheet":  "items_20_extra_avventura",
+        "group":  "extra",
+        "file":  "images/rpg/items/ext_sfera_galassia.jpg"
+    },
+    {
+        "id":  "ext_incensiere_oro",
+        "sheet":  "items_20_extra_avventura",
+        "group":  "extra",
+        "file":  "images/rpg/items/ext_incensiere_oro.jpg"
+    },
+    {
+        "id":  "ext_pergamena_verde",
+        "sheet":  "items_20_extra_avventura",
+        "group":  "extra",
+        "file":  "images/rpg/items/ext_pergamena_verde.jpg"
+    },
+    {
+        "id":  "ext_anello_teschio",
+        "sheet":  "items_20_extra_avventura",
+        "group":  "extra",
+        "file":  "images/rpg/items/ext_anello_teschio.jpg"
+    },
+    {
+        "id":  "ext_medaglione_sole",
+        "sheet":  "items_20_extra_avventura",
+        "group":  "extra",
+        "file":  "images/rpg/items/ext_medaglione_sole.jpg"
+    },
+    {
+        "id":  "ext_chiave_antica",
+        "sheet":  "items_20_extra_avventura",
+        "group":  "extra",
+        "file":  "images/rpg/items/ext_chiave_antica.jpg"
+    },
+    {
+        "id":  "ext_collana_teschio_lupo",
+        "sheet":  "items_20_extra_avventura",
+        "group":  "extra",
+        "file":  "images/rpg/items/ext_collana_teschio_lupo.jpg"
+    },
+    {
+        "id":  "ext_astrolabio_oro",
+        "sheet":  "items_20_extra_avventura",
+        "group":  "extra",
+        "file":  "images/rpg/items/ext_astrolabio_oro.jpg"
+    },
+    {
+        "id":  "ext_pozione_rossa_oro",
+        "sheet":  "items_20_extra_avventura",
+        "group":  "extra",
+        "file":  "images/rpg/items/ext_pozione_rossa_oro.jpg"
+    },
+    {
+        "id":  "ext_fiala_mana_stella",
+        "sheet":  "items_20_extra_avventura",
+        "group":  "extra",
+        "file":  "images/rpg/items/ext_fiala_mana_stella.jpg"
+    },
+    {
+        "id":  "ext_rubino_tagliato",
+        "sheet":  "items_20_extra_avventura",
+        "group":  "extra",
+        "file":  "images/rpg/items/ext_rubino_tagliato.jpg"
+    },
+    {
+        "id":  "ext_sacco_monete",
+        "sheet":  "items_20_extra_avventura",
+        "group":  "extra",
+        "file":  "images/rpg/items/ext_sacco_monete.jpg"
+    },
+    {
+        "id":  "ext_forziere_oro",
+        "sheet":  "items_20_extra_avventura",
+        "group":  "extra",
+        "file":  "images/rpg/items/ext_forziere_oro.jpg"
+    }
+]

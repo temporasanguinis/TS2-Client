@@ -727,6 +727,10 @@
       "name": "La Reception",
       "image": ""
     },
+    "3030": {
+      "name": "La Discarica",
+      "image": "images/rpg/areas/room-3030-discarica.jpg"
+    },
     "15000": {
       "name": "Il sentiero meridionale",
       "image": "https://cdn.temporasanguinis.it/Toewin/toewin31.jpg"
